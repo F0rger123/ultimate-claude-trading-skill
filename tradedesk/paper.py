@@ -118,7 +118,7 @@ def retired_books(state_dir):
 
 
 def retire(state_dir, book_id, reason, now=None):
-    """Move an account out of the roster into paper/retired/. Its result stays in the 'All accounts' total."""
+    """Move an account out of the roster into paper/retired/. Its result leaves the "All accounts" total (owner, 2026-11-10)."""
     bk = load_book(state_dir, book_id)
     if bk is None:
         return None

@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-11-30: phone alerts, weekly summary, live trade chart
+
+- New `tradedesk/alerts.py`. After each paper update the desk writes `state/alerts.json`, which the phone app turns into notifications. It alerts on:
+  - a closed trade that made 2% or more of its account;
+  - a closed trade that lost 1.25% or more, which only happens when a stop slipped or the price gapped past it;
+  - an open trade that is up 2.5% or more, once per trade.
+- When sister accounts take the same trade, they share one alert. The first scan only records existing trades, so it sends nothing. Trades that closed more than 6 hours ago never alert.
+- The weekly summary is written after the Monday shake-up (or 3 hours after its time slot if the shake-up did not run) to `state/weekly/<week>.json`, and it sends one alert. It covers:
+  - the week's change, trades, win rate and fees;
+  - the best and worst accounts, and the biggest win and loss;
+  - which strategies were cut or added, and what the desk learned.
+- The weekly totals count only the accounts running now. Accounts retired that week are listed separately and are not counted.
+- New `tradedesk/livechart.py` gives the phone the candles around one trade, plus its entry, stop and take-profit. It reads the latest Coinbase spot price from public data, with no keys.
+- New API routes: `/api/alerts`, `/api/weekly`, `/api/trade_chart` and `/api/price`. An unknown account or trade now returns 404 with a reason instead of "desk busy".
+- None of this can place an order or change a rule.
+
 ## 2026-11-27: realistic spot fees, $100 pilot mirror, phone check-in
 
 - Spot fees raised to 1.20% taker / 0.60% maker, the highest published Coinbase Advanced rate for the lowest volume tier (published 2026 figures range from 0.60% to 1.20% taker). Perp fees stay at 0.06% or $0.15 per contract, above every published rate.

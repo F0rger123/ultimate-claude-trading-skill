@@ -126,6 +126,13 @@ class Desk:
                 self.dd = s["drawdown"]
             except Exception as e:
                 self.j.event("error", "paper update (fast) failed: %s" % str(e)[:300])
+        if t - getattr(self, "_alert_t", 0) >= 120:  # phone alerts: big trades, weekly summary (read only)
+            self._alert_t = t
+            try:
+                from . import alerts as AL
+                AL.tick(self.dir, t)
+            except Exception as e:
+                self.j.event("error", "alerts failed: %s" % str(e)[:200])
         self.maybe_rotate(t)
         self.maybe_study(t)
 

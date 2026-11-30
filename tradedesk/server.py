@@ -184,6 +184,37 @@ class Api:
                             "history": v.get("history", [])[-5:]})
         return {"stages": L.STAGES, "gates": L.GATES, "strategies": out}
 
+    def alerts(self, q):
+        from . import alerts as AL
+        try:
+            after = int((q.get("after") or ["0"])[0])
+        except ValueError:
+            after = 0
+        return AL.since(self.dir, after)
+
+    def weekly(self, q):
+        """A finished week by key ("2026-W49"), or the list of weeks, the latest one and this week so far."""
+        from . import alerts as AL
+        wk = (q.get("week") or [""])[0]
+        if wk:
+            r = AL.weekly_load(self.dir, wk)
+            if r is None:
+                raise ValueError("no summary for that week")
+            return r
+        weeks = AL.weekly_list(self.dir)
+        return {"weeks": weeks, "latest": AL.weekly_load(self.dir, weeks[0]) if weeks else None,
+                "so_far": AL.week_so_far(self.dir)}
+
+    def trade_chart(self, q):
+        from . import livechart as LC
+        g = lambda k: (q.get(k) or [""])[0]  # noqa: E731
+        return LC.trade_chart(self.dir, g("account"), g("sym"), int(g("t0") or 0))
+
+    def price(self, q):
+        from . import livechart as LC
+        sym = (q.get("sym") or [""])[0]
+        return {"sym": sym, "price": LC.price(sym), "t": int(time.time())}
+
     def get_rules(self, q):
         r = R.load_rules(self.rules_path)
         r["exchange_max_leverage"] = R.EXCHANGE_MAX_LEV
@@ -214,7 +245,8 @@ def make_handler(api, token):
     routes = {"/api/summary": api.summary, "/api/trades": api.trades, "/api/equity": api.equity,
               "/api/calendar": api.calendar, "/api/strategies": api.strategies, "/api/rules": api.get_rules,
               "/api/accounts": api.accounts, "/api/rotation": api.rotation,
-              "/api/charts": api.charts, "/api/account": api.account}
+              "/api/charts": api.charts, "/api/account": api.account, "/api/alerts": api.alerts,
+              "/api/weekly": api.weekly, "/api/trade_chart": api.trade_chart, "/api/price": api.price}
 
     class H(BaseHTTPRequestHandler):
         def _auth(self):
@@ -286,6 +318,8 @@ def make_handler(api, token):
                 return self._send(404, {"error": "not found"})
             try:
                 self._send(200, fn(parse_qs(u.query)))
+            except ValueError as e:  # bad or unknown id from the phone: say what, keep the connection
+                self._send(404, {"error": str(e)[:200]})
             except Exception as e:  # never drop the connection silently: the app shows "empty response"
                 self._send(503, {"error": "desk busy, retrying (%s)" % e.__class__.__name__})
 
