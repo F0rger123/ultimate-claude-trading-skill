@@ -45,8 +45,8 @@ class RotationTest(unittest.TestCase):
             "ret_pct": 2.0 if cls.id == "donchian_4h" else 0.5, "max_dd_pct": 1.0, "trades": 9, "days": 21,
             "enough": True, "score": (5.0 if cls.id == "donchian_4h" else 1.0) + len(params) * 0.01}
         self.orig_year = R.long_check
-        self.year = {}  # cls id -> 1-year % for the fake year check (default +5%)
-        R.long_check = lambda cls, params, markets, now, skip=None: self.year.get(cls.id, 5.0)
+        self.year = {}  # cls id -> yearly % for the fake 2-year check (default +20%)
+        R.long_check = lambda cls, params, markets, now, skip=None, cadence="fast": self.year.get(cls.id, 20.0)
 
     def tearDown(self):
         R.screen = self.orig
@@ -63,6 +63,21 @@ class RotationTest(unittest.TestCase):
         added = [s["cls"] for s in e["added"]]
         self.assertNotIn("donchian_4h", added)
         self.assertTrue(added)
+
+    def test_pick_must_beat_the_sp500_by_a_margin(self):
+        # averaging 12% a year is about what the S&P 500 makes: not worth crypto's risk (owner, 2026-12-01)
+        self.year["donchian_4h"] = 12.0
+        added = [s["cls"] for s in self.run_once(dry=True)["added"]]
+        self.assertNotIn("donchian_4h", added)
+        self.year["donchian_4h"] = R.MIN_YEARLY_PCT
+        added = [s["cls"] for s in self.run_once(dry=True)["added"]]
+        self.assertIn("donchian_4h", added)
+
+    def test_slow_picks_face_the_same_bar(self):
+        for cls in R.SLOW:
+            self.year[cls.id] = 9.0
+        e = self.run_once(dry=True)
+        self.assertFalse([s for s in e["added"] if s["cadence"] == "slow"])
 
     def test_pick_never_copies_a_running_account(self):
         e = self.run_once(dry=True)
@@ -155,7 +170,7 @@ class LongCheckTest(unittest.TestCase):
         R.P.run, R.PA._variants = fake_run, lambda markets, b, params: {}
         try:
             cls = R.PA.REGISTRY["mtf_quick"]
-            self.assertEqual(R.long_check(cls, {}, {}, 10 ** 9), 10.0)
+            self.assertEqual(R.long_check(cls, {}, {}, 10 ** 9), 4.88)  # +10% over two years = 4.88% a year
         finally:
             R.P.run, R.PA._variants = orig_run, orig_var
         self.assertIs(seen["dd"], False)

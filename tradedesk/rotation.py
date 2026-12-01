@@ -17,6 +17,9 @@ Once a week (Monday 14:00 UTC, 9 AM Eastern in winter; later if the PC was aslee
    365 days of hourly bars), with costs. Score = return % - 0.5 x worst drawdown %, plus the family's
    paper memory. A replacement keeps the cut account's speed (fast for fast, slow for slow), and
    families already running are skipped when another family is available.
+   Every pick must also beat the S&P 500 by a margin over the last two years with costs: at least
+   MIN_YEARLY_PCT (15%) a year on average. The S&P averages about 10% a year, and a crypto strategy that
+   makes about the same is not worth its extra risk (owner, 2026-12-01).
 5. Start. The three best start as new $10,000 paper accounts. A good recent test is weak evidence (picking
    the best of many tests flatters the winner), which is exactly why new picks only go to paper.
 """
@@ -44,9 +47,12 @@ SIZE = {S.Scalp10.id: {"risk": 0.0025, "pos_lev": 0.1, "gross_lev": 0.1}}  # sma
 CUT = 3
 TRIAL_DAYS = {"fast": 6, "slow": 27}
 SCREEN = {"fast": (21, 5), "slow": (365, 3)}  # test window in days, minimum trades
-# A fast pick must also make money over the last full year with costs. The 21-day test alone once chose
-# 5-minute strategies that lost 51-82% over a year to fees (sweep of 2026-11-19).
-LONG_CHECK_DAYS = 365
+# Every pick must also average at least MIN_YEARLY_PCT a year over the last two years with costs. The 21-day
+# test alone once chose 5-minute strategies that lost 51-82% over a year to fees (sweep of 2026-11-19), and the
+# owner does not want strategies that make about what the S&P 500 does (~10% a year) for far more risk
+# (2026-12-01).
+LONG_CHECK_DAYS = 730
+MIN_YEARLY_PCT = 15.0
 PER_CLASS = 3  # parameter settings tested per strategy family each week
 COOLDOWN_WEEKS = 8
 LEARN_WEIGHT = 1.0  # % of family paper memory added to the test score
@@ -195,9 +201,9 @@ def live_memory(ranks):
     return out
 
 
-def long_check(cls, params, markets, now, skip=None):
-    """One-year test with costs for a fast candidate. Returns the year's return in %, or None."""
-    b = _book(cls, params, "fast")
+def long_check(cls, params, markets, now, skip=None, cadence="fast"):
+    """Two-year test with costs. Returns the average yearly return in % (compounded), or None."""
+    b = _book(cls, params, cadence)
     if skip:
         b["skip"] = skip
     # No drawdown brake here: with the paper brake on, the first 10% dip froze the test for the rest of the
@@ -211,7 +217,10 @@ def long_check(cls, params, markets, now, skip=None):
     except Exception:
         return None
     c = r["curve"]
-    return round(100.0 * (c[-1][1] - b["equity"]) / b["equity"], 2) if c else None
+    if not c:
+        return None
+    growth = max(c[-1][1], 0.0) / b["equity"]
+    return round(100.0 * (growth ** (365.0 / LONG_CHECK_DAYS) - 1), 2)
 
 
 def pick(need, keep, led, now, log=print, markets_for=None, live=None, improved=None):
@@ -266,20 +275,22 @@ def pick(need, keep, led, now, log=print, markets_for=None, live=None, improved=
         long_mk = []
 
         def ok(r):
-            """A pick must have made money on its test, must not copy a running account, and a fast pick
-            must also have made money over the last year."""
+            """A pick must have made money on its test, must not copy a running account, and must average
+            at least MIN_YEARLY_PCT a year over the last two years (beat the S&P 500 by a margin)."""
             if r["screen"]["ret_pct"] <= 0 or key(r["cls"], r["params"]) in running:
                 return False
-            if cadence != "fast":
-                return True
             if "year_pct" not in r:
                 if not long_mk:
-                    long_mk.append(markets_for("fast_year") if markets_for else PA._markets(
-                        300, now, True, now - (LONG_CHECK_DAYS + PA.FAST_WARMUP_DAYS) * DAY)[0])
-                r["year_pct"] = long_check(PA.REGISTRY[r["cls"]], r["params"], long_mk[0], now, r.get("skip"))
-                log("  year check %-24s %-30s %s" % (r["cls"], json.dumps(r["params"])[:30],
-                                                     "no data" if r["year_pct"] is None else "%+.1f%%" % r["year_pct"]))
-            return r["year_pct"] is not None and r["year_pct"] > 0
+                    if cadence != "fast":
+                        long_mk.append(markets)  # slow markets already hold the full hourly history
+                    else:
+                        long_mk.append(markets_for("fast_long") if markets_for else PA._markets(
+                            300, now, True, now - (LONG_CHECK_DAYS + PA.FAST_WARMUP_DAYS) * DAY)[0])
+                r["year_pct"] = long_check(PA.REGISTRY[r["cls"]], r["params"], long_mk[0], now, r.get("skip"),
+                                           cadence=cadence)
+                log("  2-year check %-22s %-30s %s" % (r["cls"], json.dumps(r["params"])[:30],
+                                                       "no data" if r["year_pct"] is None else "%+.1f%%/yr" % r["year_pct"]))
+            return r["year_pct"] is not None and r["year_pct"] >= MIN_YEARLY_PCT
         chosen, used = [], set()
         for pass_ in (0, 1):  # first pass: families not running now (improved versions exempt); then anything
             for r in rows:

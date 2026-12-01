@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-12-01: S&P 500 bar (owner)
+
+- The owner does not want strategies that make about what the S&P 500 does (~10% a year) for crypto's extra risk.
+- `tradedesk/rotation.py`: every weekly pick, fast or slow, must now average at least `MIN_YEARLY_PCT` (15%) a year over the last two years with fees. `long_check` now runs two years and returns the compounded yearly rate. Before this, only fast picks were checked, and only for a positive last year.
+- All accounts were re-tested over two years with fees. Nine averaged under 15% a year and were retired (their paper P&L, about +$100 in total, leaves the totals):
+  - month-boundary continuation 0.7%;
+  - vol-managed trend 1.0%;
+  - trend ensemble 2.4%;
+  - vol-filtered breakout 2.7%;
+  - hourly momentum 4.4%;
+  - US-hours follow-through 8.0%;
+  - the 7-strategy basket 11.9%;
+  - your method with chop + 4h trend + wide stop + exit confirm 12.0%;
+  - 4h Donchian 13.6%.
+- Not cut, and flagged to the owner instead:
+  - the owner's original 5-minute method (-83% a year in the test);
+  - EMA pullback (-55% a year), which the owner chose to restore;
+  - the $100 pilot mirror (3% a year), which is outside the budget split.
+- With 19 accounts sharing the $50,000 instead of 28, each account's dollar figures scale up by about 1.47x. Percentages are unchanged.
+- Tests: two new rotation tests (an S&P-like 12% a year is rejected; slow picks face the same bar). 67 pass.
+
 ## 2026-12-01: rebound plan (basket account, quiet-market filters, stop-streak pause)
 
 - The losing week was sideways chop after a big fall. 88 of the last 95 trades were shorts, and stops were hit 40 times (-$721), against 14 the week before.
