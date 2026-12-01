@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-01: rebound plan (basket account, quiet-market filters, stop-streak pause)
+
+- The losing week was sideways chop after a big fall. 88 of the last 95 trades were shorts, and stops were hit 40 times (-$721), against 14 the week before.
+- New `tradedesk/basket.py`: one account runs several slow strategies. On each coin the first member to signal opens the trade, and that member's own exit rule and stop manage it.
+- Seven daily and 4-hour accounts traded almost never, holding about $12,500 idle. They now run inside one basket, "Basket: 7 slow trend strategies". 2-year test with fees: +12.9% last year, +10.7% the year before, worst drop 7.5%. Their old accounts are retired; all seven had $0 results.
+- New backtester option `stop_streak` / `streak_pause_h`: after N stops in a row on one coin, the account opens nothing new on that coin for a while. Tested on 12 fast accounts over 2 years with fees. It helped little: the best setting (2 stops, 48 h) beat the original in both years on 7 of 12 accounts, mostly by small margins. Only one new account uses it.
+- The six freed shares went to new paper accounts. Each beat its parent in both years of the 2-year test with fees and made fewer trades (so less fee drag). Five of the six are versions of the strong-trend (ADX 30) method:
+  - strong trend + 2-bar exit + skip quiet markets;
+  - safe spin-off + skip quiet markets;
+  - strong trend + 2-bar exit, weekdays only;
+  - strong trend + stop 2.5 + skip quiet markets;
+  - strong trend + stop 2.5, weekdays only;
+  - strong trend + stop 2.5 + pause after 2 stops.
+- "Skip quiet markets" means `min_atr_frac` 0.005: no new trade when bars are under 0.5% of price.
+- The account count stays at 28 sharing the budget, so no existing account's dollar history changed.
+- The EMA pullback account is back on paper at the owner's request, with its history kept.
+
 ## 2026-11-30: phone alerts, weekly summary, live trade chart
 
 - New `tradedesk/alerts.py`. After each paper update the desk writes `state/alerts.json`, which the phone app turns into notifications. It alerts on:

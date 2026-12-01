@@ -10,6 +10,17 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 EXPLAIN = {
+    "basket": {
+        "summary": "Seven slow strategies (daily momentum, daily breakouts, a 4-hour EMA cross) sharing one account's "
+                   "money. Each trades only a few times a year, so on their own most of their money sat idle.",
+        "entry": "On each coin, the first of the seven to give a buy or sell signal opens the trade.",
+        "exit": "The strategy that opened the trade decides when to get out, using its own exit rule and time limit.",
+        "stop": "That strategy's own stop (based on ATR, the average bar size), sized so a stop loses at most 1% of "
+                "the account.",
+        "why": "Slow trend signals catch the big multi-week moves. One shared account keeps that edge without "
+               "locking up seven shares of the budget.",
+        "struggles": "Sideways months, when breakouts fail and momentum flips back and forth.",
+    },
     "mtf_quick": {
         "summary": "Your own method. It only trades when four chart timeframes (1 hour, 30, 15 and 5 minutes) all "
                    "point the same way, and volume confirms.",

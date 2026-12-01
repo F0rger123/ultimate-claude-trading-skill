@@ -69,7 +69,9 @@ BOOKS = [
 ]
 SEED_IDS = {b["id"] for b in BOOKS}
 from . import library as LIB  # noqa: E402  strategies added from the research bank
-REGISTRY = {c.id: c for c in S.ALL + [S.Scalp10] + C.ALL + LIB.ALL}
+from . import basket as BK  # noqa: E402
+
+REGISTRY = {c.id: c for c in S.ALL + [S.Scalp10] + C.ALL + LIB.ALL + [BK.Basket]}
 FAST_WARMUP_DAYS = 30
 _SAFE_ID = re.compile(r"^pb_[a-z0-9_]{1,60}$")
 
@@ -166,14 +168,15 @@ def _cfg(book, rules=None):
     risk = min(RISK, (rules or {}).get("risk_pct", RISK), book.get("risk", RISK))
     cap = (rules or {}).get("max_trades_per_day")
     cap_from = (rules or {}).get("_cap_from")
+    pause = {"stop_streak": book.get("stop_streak"), "streak_pause_s": int(3600 * book.get("streak_pause_h", 24))}
     if book["mode"] == "spot":
         return P.Config("spot", equity=book["equity"], risk=risk, pos_lev=1.0, gross_lev=1.0, dd_policy=PAPER_DD_BRAKE,
-                        resume_days=10 ** 6, min_notional=1.0, max_trades_day=cap, cap_from=cap_from)
+                        resume_days=10 ** 6, min_notional=1.0, max_trades_day=cap, cap_from=cap_from, **pause)
     # a book may only set smaller risk or leverage than the defaults, never larger
     return P.Config("perp", equity=book["equity"], risk=risk,
                     pos_lev=min(1.5, book.get("pos_lev", 1.5)), gross_lev=min(1.5, book.get("gross_lev", 1.5)),
                     dd_policy=PAPER_DD_BRAKE, resume_days=10 ** 6, funding_per_h=FUNDING, max_trades_day=cap,
-                    cap_from=cap_from)
+                    cap_from=cap_from, **pause)
 
 
 PILOT = "pb_pilot_spot50"  # mirrors a real $100 pilot: keeps its own $100, outside the split
@@ -548,6 +551,14 @@ def _longterm(state_dir, book_id):
         return None
 
 
+def _readable(params):
+    """Basket members as names for the phone, instead of raw strategy ids."""
+    if "members" in (params or {}):
+        names = [REGISTRY[c].name if c in REGISTRY else c for c, _ in params["members"]]
+        return dict({k: v for k, v in params.items() if k != "members"}, strategies=", ".join(names))
+    return params
+
+
 def account_detail(state_dir, book_id):
     """Everything the phone's account screen shows: explanation, settings, stats, breakdowns, study."""
     from . import explain as EX
@@ -590,7 +601,7 @@ def account_detail(state_dir, book_id):
         "family": getattr(cls, "family", ""), "cadence": spec["cadence"], "mode": spec["mode"],
         "note": spec.get("note", ""), "protected": bool(spec.get("protected")),
         "improved_from": spec.get("parent"), "improved_why": spec.get("improved_why"), "skip": spec.get("skip") or [],
-        "added": spec.get("added"), "start": bk["start"], "explain": EX.explain(cls), "settings": params,
+        "added": spec.get("added"), "start": bk["start"], "explain": EX.explain(cls), "settings": _readable(params),
         "risk": {"risk_per_trade": min(RISK, spec.get("risk", RISK)), "max_leverage": min(1.5, spec.get("pos_lev", 1.5))},
         "stats": {
             "start_equity": bk["start_equity"], "equity": bk["equity"], "pnl": bk["pnl"],

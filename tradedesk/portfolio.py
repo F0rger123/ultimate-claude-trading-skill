@@ -40,7 +40,7 @@ class Config:
     def __init__(self, mode="spot", equity=10000.0, risk=0.01, pos_lev=1.0, gross_lev=1.0,
                  costs=None, funding_per_h=0.0, contracts=None, min_notional=1.0, dd_policy=False,
                  dd_warn=0.075, dd_block=0.10, dd_flat=0.15, resume_days=30, cost_mult=1.0, max_trades_day=None,
-                 cap_from=None):
+                 cap_from=None, stop_streak=None, streak_pause_s=86400):
         self.mode = mode
         self.equity = equity
         self.risk = risk
@@ -57,6 +57,10 @@ class Config:
         self.resume_days = resume_days
         self.max_trades_day = max_trades_day  # new entries per UTC day for this account (owner's rule)
         self.cap_from = cap_from  # the cap applies from this time on; earlier trades are never removed
+        # sideways pause: after this many stop-outs in a row on one coin, open nothing new on that coin for
+        # streak_pause_s seconds (None = off). Exits and stops of open trades are never affected.
+        self.stop_streak = stop_streak
+        self.streak_pause_s = streak_pause_s
 
 
 class Position:
@@ -132,9 +136,17 @@ def run(markets, variants, cfg, start_t=None, end_t=None, active=None, log=None,
                        "R": net / p.risk_usd if p.risk_usd > 0 else 0.0, "risk_usd": p.risk_usd,
                        "hours": (t - p.t0) / 3600.0, "mae": p.mae, "size_mult": p.size_mult, "feat": p.feat})
         del pos[p.sym]
+        if cfg.stop_streak:
+            streak[p.sym] = streak.get(p.sym, 0) + 1 if why in ("stop", "stop_gap") else 0
+            if streak[p.sym] >= cfg.stop_streak:
+                paused[p.sym] = t + cfg.streak_pause_s
+                streak[p.sym] = 0
+                events.append((t, "pause", p.sym, "%d stops in a row: no new %s trades for %d h"
+                               % (cfg.stop_streak, p.sym, cfg.streak_pause_s // 3600)))
 
     killed = False
     day_count = {}
+    streak, paused = {}, {}
     for t in clock:
         if kill_at is not None and t >= kill_at and not killed:
             killed = True
@@ -167,6 +179,9 @@ def run(markets, variants, cfg, start_t=None, end_t=None, active=None, log=None,
                 stop = sig["stop"]
                 if (side == 1 and stop >= fill) or (side == -1 and stop <= fill):
                     events.append((t, "skip", s, "gap invalidated stop"))
+                    continue
+                if t < paused.get(s, -1):
+                    events.append((t, "skip", s, "paused after %d stops in a row" % cfg.stop_streak))
                     continue
                 if (cfg.max_trades_day and (cfg.cap_from is None or t >= cfg.cap_from)
                         and day_count.get(t // DAY, 0) >= cfg.max_trades_day):
