@@ -96,7 +96,7 @@ def trade_chart(state_dir, account, sym, t0, now=None):
     exit_rule = ""
     try:
         from . import explain as EX
-        exit_rule = (EX.explain(spec["cls"]) or {}).get("exit", "") if spec.get("cls") else ""
+        exit_rule = (spec.get("explain") or EX.explain(spec["cls"]) or {}).get("exit", "") if spec.get("cls") else ""
     except Exception:
         pass
     out = {"account": account, "account_name": bk["name"], "sym": sym, "side": x["side"], "open": is_open,

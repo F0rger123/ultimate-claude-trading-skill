@@ -215,6 +215,48 @@ class Api:
         sym = (q.get("sym") or [""])[0]
         return {"sym": sym, "price": LC.price(sym), "t": int(time.time())}
 
+    # ---- imported strategies (paper only; starting one needs the owner's tap on the phone)
+    def imports(self, q):
+        from . import imports as IM
+        return IM.listing(self.dir)
+
+    def catalog(self, q):
+        from . import imports as IM
+        return IM.catalog()
+
+    def post_import(self, body):
+        from . import imports as IM
+        try:
+            return 200, IM.submit(self.dir, body.get("payload", body))
+        except ValueError as e:
+            return 400, {"error": str(e)}
+
+    def post_import_action(self, body, action):
+        from . import imports as IM
+        try:
+            iid = str(body.get("id", ""))
+            if action == "start":
+                out = IM.start(self.dir, iid)
+                self.journal_event("info", "Owner started imported strategy %s as paper account %s" % (iid, out["account"]))
+                return 200, out
+            if action == "retest":
+                rec = IM.load(self.dir, iid)
+                if rec.get("status") in ("error", "failed"):
+                    rec.update(status="queued", error=None)
+                    IM._save(self.dir, rec)
+                    IM._spawn(self.dir)
+                return 200, {"ok": True}
+            return 200, IM.remove(self.dir, iid)
+        except ValueError as e:
+            return 400, {"error": str(e)}
+
+    def journal_event(self, kind, msg):
+        try:
+            from .journal import Journal
+            Journal(os.path.join(self.dir, "journal.sqlite")).event(kind, msg)
+        except Exception:
+            pass
+
     def get_rules(self, q):
         r = R.load_rules(self.rules_path)
         r["exchange_max_leverage"] = R.EXCHANGE_MAX_LEV
@@ -246,7 +288,8 @@ def make_handler(api, token):
               "/api/calendar": api.calendar, "/api/strategies": api.strategies, "/api/rules": api.get_rules,
               "/api/accounts": api.accounts, "/api/rotation": api.rotation,
               "/api/charts": api.charts, "/api/account": api.account, "/api/alerts": api.alerts,
-              "/api/weekly": api.weekly, "/api/trade_chart": api.trade_chart, "/api/price": api.price}
+              "/api/weekly": api.weekly, "/api/trade_chart": api.trade_chart, "/api/price": api.price,
+              "/api/imports": api.imports, "/api/catalog": api.catalog}
 
     class H(BaseHTTPRequestHandler):
         def _auth(self):
@@ -329,7 +372,7 @@ def make_handler(api, token):
                 return self._send(401, {"error": "bad token"})
             n = int(self.headers.get("Content-Length") or 0)
             try:
-                body = json.loads(self.rfile.read(min(n, 65536)) or b"{}")
+                body = json.loads(self.rfile.read(min(n, 262144)) or b"{}")
             except ValueError:
                 return self._send(400, {"error": "bad json"})
             if u.path == "/api/rules":
@@ -338,6 +381,10 @@ def make_handler(api, token):
                 return self._send(*api.kill(True))
             if u.path == "/api/resume":
                 return self._send(*api.kill(False))
+            if u.path == "/api/import":
+                return self._send(*api.post_import(body))
+            if u.path in ("/api/import/start", "/api/import/delete", "/api/import/retest"):
+                return self._send(*api.post_import_action(body, u.path.rsplit("/", 1)[1]))
             self._send(404, {"error": "not found"})
 
         def log_message(self, fmt, *args):  # quiet; never log headers (token)

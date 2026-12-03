@@ -69,9 +69,10 @@ BOOKS = [
 ]
 SEED_IDS = {b["id"] for b in BOOKS}
 from . import library as LIB  # noqa: E402  strategies added from the research bank
-from . import basket as BK  # noqa: E402
+from . import basket as BK
+from . import rules as RU  # noqa: E402
 
-REGISTRY = {c.id: c for c in S.ALL + [S.Scalp10] + C.ALL + LIB.ALL + [BK.Basket]}
+REGISTRY = {c.id: c for c in S.ALL + [S.Scalp10] + C.ALL + LIB.ALL + [BK.Basket, RU.RuleStrategy]}
 FAST_WARMUP_DAYS = 30
 _SAFE_ID = re.compile(r"^pb_[a-z0-9_]{1,60}$")
 
@@ -556,6 +557,19 @@ def _readable(params):
     if "members" in (params or {}):
         names = [REGISTRY[c].name if c in REGISTRY else c for c, _ in params["members"]]
         return dict({k: v for k, v in params.items() if k != "members"}, strategies=", ".join(names))
+    if isinstance((params or {}).get("rules"), dict):  # an imported rule strategy: one line per rule
+        r = params["rules"]
+        out = {k: v for k, v in params.items() if k != "rules"}
+        out["signal timeframe"] = r.get("tf")
+        for k in ("long", "short", "exit_long", "exit_short"):
+            if r.get(k):
+                out[k.replace("_", " ")] = " and ".join(r[k]) if k in ("long", "short") else " or ".join(r[k])
+        out["stop"] = "%s x ATR" % r.get("stop_atr")
+        if r.get("target_r"):
+            out["target"] = "%s x the stop distance" % r["target_r"]
+        if r.get("max_hold_bars"):
+            out["max hold"] = "%s bars" % r["max_hold_bars"]
+        return out
     return params
 
 
@@ -601,7 +615,7 @@ def account_detail(state_dir, book_id):
         "family": getattr(cls, "family", ""), "cadence": spec["cadence"], "mode": spec["mode"],
         "note": spec.get("note", ""), "protected": bool(spec.get("protected")),
         "improved_from": spec.get("parent"), "improved_why": spec.get("improved_why"), "skip": spec.get("skip") or [],
-        "added": spec.get("added"), "start": bk["start"], "explain": EX.explain(cls), "settings": _readable(params),
+        "added": spec.get("added"), "start": bk["start"], "explain": spec.get("explain") or EX.explain(cls), "settings": _readable(params),
         "risk": {"risk_per_trade": min(RISK, spec.get("risk", RISK)), "max_leverage": min(1.5, spec.get("pos_lev", 1.5))},
         "stats": {
             "start_equity": bk["start_equity"], "equity": bk["equity"], "pnl": bk["pnl"],
