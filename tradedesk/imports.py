@@ -27,7 +27,7 @@ FORMAT = "tradedesk-strategy/1"
 FILTERS = {"adx_min": (5, 60), "min_atr_frac": (0.0005, 0.05), "weekday_only": (0, 1), "trend_gate_h": (1, 24),
            "daily_fast_ema": (2, 100)}
 MAX_PER_SUBMIT = 20
-NOT_IMPORTABLE = {"basket", "rules"}
+NOT_IMPORTABLE = {"basket", "rules", "manual"}
 DAY = 86400
 _ID = re.compile(r"^imp_[a-z0-9_]{1,60}$")
 

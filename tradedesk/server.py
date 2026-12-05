@@ -250,6 +250,45 @@ class Api:
         except ValueError as e:
             return 400, {"error": str(e)}
 
+    # ---- the owner's own paper trades (never a real order: see tradedesk/manual.py)
+    def post_trade_close(self, body):
+        from . import livechart as LC
+        from . import manual as MAN
+        book, sym = str(body.get("account", "")), str(body.get("sym", ""))
+        bk = PAPER.load_book(self.dir, book)
+        if not bk or not any(x["sym"] == sym for x in bk.get("open", [])):
+            return 400, {"error": "that trade is not open any more"}
+        try:
+            out = MAN.add_close(self.dir, book, sym, LC.price(sym))
+        except ValueError as e:
+            return 400, {"error": str(e)}
+        self.journal_event("info", "Owner closed paper %s in %s at %.2f" % (sym, bk.get("name", book), out["px"]))
+        return 200, dict(out, books_on=("5-minute" if bk.get("cadence") == "fast" else "hourly"))
+
+    def post_trade_open(self, body):
+        from . import livechart as LC
+        from . import manual as MAN
+        sym = str(body.get("sym", ""))
+        try:
+            side = int(body.get("side", 0))
+        except (TypeError, ValueError):
+            side = 0
+        bk = PAPER.load_book(self.dir, MAN.MANUAL)
+        if bk and any(x["sym"] == sym for x in bk.get("open", [])):
+            return 400, {"error": "you already have a %s trade open; close it first" % sym}
+        now = int(time.time())
+        if any(o["sym"] == sym and o["t"] > now - 600 and (not bk or o["t"] >= bk.get("updated", 0))
+               for o in MAN.load(self.dir)["orders"]):
+            return 400, {"error": "a %s order is already on its way" % sym}
+        try:
+            o = MAN.add_order(self.dir, sym, side, body.get("stop_pct", 0), body.get("target_pct"), LC.price(sym), now)
+        except (ValueError, TypeError) as e:
+            return 400, {"error": str(e)}
+        PAPER.ensure_manual(self.dir, now)
+        self.journal_event("info", "Owner opened paper %s %s at %.2f (stop %.1f%%)"
+                           % ("long" if side == 1 else "short", sym, o["px"], o["stop_pct"]))
+        return 200, o
+
     def journal_event(self, kind, msg):
         try:
             from .journal import Journal
@@ -383,6 +422,10 @@ def make_handler(api, token):
                 return self._send(*api.kill(False))
             if u.path == "/api/import":
                 return self._send(*api.post_import(body))
+            if u.path == "/api/trade/close":
+                return self._send(*api.post_trade_close(body))
+            if u.path == "/api/trade/open":
+                return self._send(*api.post_trade_open(body))
             if u.path in ("/api/import/start", "/api/import/delete", "/api/import/retest"):
                 return self._send(*api.post_import_action(body, u.path.rsplit("/", 1)[1]))
             self._send(404, {"error": "not found"})

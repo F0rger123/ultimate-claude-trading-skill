@@ -71,8 +71,9 @@ SEED_IDS = {b["id"] for b in BOOKS}
 from . import library as LIB  # noqa: E402  strategies added from the research bank
 from . import basket as BK
 from . import rules as RU  # noqa: E402
+from . import manual as MAN  # noqa: E402
 
-REGISTRY = {c.id: c for c in S.ALL + [S.Scalp10] + C.ALL + LIB.ALL + [BK.Basket, RU.RuleStrategy]}
+REGISTRY = {c.id: c for c in S.ALL + [S.Scalp10] + C.ALL + LIB.ALL + [BK.Basket, RU.RuleStrategy, MAN.ManualStrategy]}
 FAST_WARMUP_DAYS = 30
 _SAFE_ID = re.compile(r"^pb_[a-z0-9_]{1,60}$")
 
@@ -230,7 +231,11 @@ def _state(pdir, now, rules, active):
     for b in active:  # the first five books started together; every later book starts when it first runs
         if b["id"] not in books:
             seed_slow = st.get("start") and b["id"] in SEED_IDS and b["cadence"] == "slow"
-            books[b["id"]] = st["start"] if seed_slow else now - now % (3600 if b["cadence"] == "slow" else 300)
+            gran = 3600 if b["cadence"] == "slow" else 300
+            if b["id"] == MAN.MANUAL and b.get("added"):  # from the first tap, even if the desk runs a bar later
+                books[b["id"]] = int(b["added"]) - int(b["added"]) % gran
+            else:
+                books[b["id"]] = st["start"] if seed_slow else now - now % gran
     st.setdefault("trade_cap_from", now - now % 300)  # owner's daily trade cap applies from here on
     ids = {b["id"] for b in active}
     for k in [k for k in books if k not in ids]:
@@ -299,13 +304,18 @@ def update(state_dir, journal, rules, log=print, now=None, fetch=True, cadence="
     markets, stale = _markets(gran, now, fetch, since)
     step = 1 if cadence == "slow" else 3  # stored curve resolution: hourly, or every 15 minutes
     results = []
+    man = MAN.load(state_dir)  # the owner's own paper closes and orders, replayed every time
     for book in books:
         if book.get("report"):
             params, bt = latest_params(book["report"])
         else:
             params, bt = dict(book.get("params") or {}), None
+        if book["cls"] is MAN.ManualStrategy:
+            params = dict(params, orders=man["orders"])
         start = st["books"][book["id"]]
-        r = P.run(markets, _variants(markets, book, params), _cfg(book, rules), start_t=start, close_at_end=False,
+        cfg = _cfg(book, rules)
+        cfg.manual_exits = {k: sorted(v) for k, v in MAN.exits_for(state_dir, book["id"], man).items()}
+        r = P.run(markets, _variants(markets, book, params), cfg, start_t=start, close_at_end=False,
                   kill_at=st.get("kill_at"))
         curve = r["curve"] or [(start, book["equity"])]
         eq = curve[-1][1]
@@ -318,6 +328,8 @@ def update(state_dir, journal, rules, log=print, now=None, fetch=True, cadence="
                "curve": [[t, round(e, 2)] for t, e in curve[::step]] + [[curve[-1][0], round(curve[-1][1], 2)]],
                "trades": r["trades"], "protected": bool(book.get("protected")), "added": book.get("added"),
                "screen": book.get("screen")}
+        if book["cls"] is MAN.ManualStrategy:
+            res["params"] = {"orders": len(params.get("orders") or [])}
         if book["id"] != PILOT:
             _scale(res, allocation(rules, active) / book["equity"])
         results.append(res)
@@ -494,8 +506,22 @@ def projection(bk, now=None):
     return out
 
 
-CATEGORIES = ["Your method", "Daily trend", "4-hour trend & breakouts", "Hourly", "Short-term (5–15 min)",
+CATEGORIES = ["My trades", "Your method", "Daily trend", "4-hour trend & breakouts", "Hourly", "Short-term (5–15 min)",
               "Calendar & seasonal", "Rotation & pilot", "Other"]
+
+
+def ensure_manual(state_dir, now=None):
+    """Adds the owner's "My trades" paper account the first time they open a trade by hand. Protected: the
+    weekly shake-up never retires it. It gets the same share of the paper budget as every account."""
+    books = roster(state_dir)
+    if any(b["id"] == MAN.MANUAL for b in books):
+        return False
+    spec = {"id": MAN.MANUAL, "cls": MAN.ManualStrategy, "name": "My trades", "mode": "perp", "cadence": "fast",
+            "equity": 10000.0, "protected": True, "category": "My trades", "added": int(now or time.time()),
+            "note": "Trades you open by hand in the app. Paper only: same 1% risk and 1.5x leverage limits as "
+                    "every account, fees included."}
+    save_roster(state_dir, books + [spec])
+    return True
 
 
 def category(spec):
@@ -569,6 +595,19 @@ def _readable(params):
             out["target"] = "%s x the stop distance" % r["target_r"]
         if r.get("max_hold_bars"):
             out["max hold"] = "%s bars" % r["max_hold_bars"]
+        return out
+    if any(k in (params or {}) for k in ("be_r", "trail_r", "giveback")):  # exit management (portfolio.manage)
+        out = {k: v for k, v in params.items() if k not in ("be_r", "trail_r", "trail_from_r", "giveback", "giveback_from_r")}
+        lines = []
+        if params.get("be_r"):
+            lines.append("stop moves to break-even once up %sx the starting risk" % params["be_r"])
+        if params.get("trail_r"):
+            lines.append("from %sx up, the stop trails the best price by %sx the starting risk"
+                         % (params.get("trail_from_r", 1.0), params["trail_r"]))
+        if params.get("giveback"):
+            lines.append("from %sx up, exit if it gives back %d%% of the best move"
+                         % (params.get("giveback_from_r", 1.0), round(100 * params["giveback"])))
+        out["exit management"] = "; ".join(lines)
         return out
     return params
 

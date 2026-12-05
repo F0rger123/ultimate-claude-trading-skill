@@ -40,7 +40,7 @@ class Config:
     def __init__(self, mode="spot", equity=10000.0, risk=0.01, pos_lev=1.0, gross_lev=1.0,
                  costs=None, funding_per_h=0.0, contracts=None, min_notional=1.0, dd_policy=False,
                  dd_warn=0.075, dd_block=0.10, dd_flat=0.15, resume_days=30, cost_mult=1.0, max_trades_day=None,
-                 cap_from=None, stop_streak=None, streak_pause_s=86400):
+                 cap_from=None, stop_streak=None, streak_pause_s=86400, manual_exits=None):
         self.mode = mode
         self.equity = equity
         self.risk = risk
@@ -61,11 +61,16 @@ class Config:
         # streak_pause_s seconds (None = off). Exits and stops of open trades are never affected.
         self.stop_streak = stop_streak
         self.streak_pause_s = streak_pause_s
+        # the owner's own closes (paper): {sym: [(request time, price or None), ...]}. A position opened before
+        # a request is closed on the first bar at or after it, at the price the owner saw (else that bar's open),
+        # with why "manual". Stored with the request, so replays stay deterministic.
+        self.manual_exits = {k: sorted(tuple(x) if isinstance(x, (list, tuple)) else (x, None) for x in v)
+                             for k, v in (manual_exits or {}).items()}
 
 
 class Position:
     __slots__ = ("sym", "side", "qty", "entry", "stop", "target", "t0", "variant", "risk_usd", "fees",
-                 "funding", "mae", "size_mult", "feat")
+                 "funding", "mae", "size_mult", "feat", "r0", "best")
 
     def __init__(self, **kw):
         for k, v in kw.items():
@@ -90,6 +95,7 @@ def run(markets, variants, cfg, start_t=None, end_t=None, active=None, log=None,
     cash = cfg.equity
     pos = {}
     pending_entry, pending_exit = {}, set()
+    exit_why = {}
     last_px = {}
     trades, curve, events = [], [], []
     hwm = cfg.equity
@@ -134,8 +140,10 @@ def run(markets, variants, cfg, start_t=None, end_t=None, active=None, log=None,
                        "stop": p.stop, "qty": p.qty, "why": why, "variant": p.variant, "gross": gross,
                        "fees": p.fees + fee, "funding": p.funding, "pnl": net,
                        "R": net / p.risk_usd if p.risk_usd > 0 else 0.0, "risk_usd": p.risk_usd,
-                       "hours": (t - p.t0) / 3600.0, "mae": p.mae, "size_mult": p.size_mult, "feat": p.feat})
+                       "hours": (t - p.t0) / 3600.0, "mae": p.mae, "size_mult": p.size_mult, "feat": p.feat,
+                       "mfe": side * (p.best - p.entry) / p.entry if p.best else 0.0})
         del pos[p.sym]
+        exit_why.pop(p.sym, None)
         if cfg.stop_streak:
             streak[p.sym] = streak.get(p.sym, 0) + 1 if why in ("stop", "stop_gap") else 0
             if streak[p.sym] >= cfg.stop_streak:
@@ -143,6 +151,29 @@ def run(markets, variants, cfg, start_t=None, end_t=None, active=None, log=None,
                 streak[p.sym] = 0
                 events.append((t, "pause", p.sym, "%d stops in a row: no new %s trades for %d h"
                                % (cfg.stop_streak, p.sym, cfg.streak_pause_s // 3600)))
+
+    def manage(p, sp, hi, lo, c):
+        """Optional exit management (all off unless the strategy's params set them), applied at the bar's close
+        so the new stop works from the next bar on:
+          be_r: once price has gone be_r x the starting risk in favour, the stop moves to entry (+0.2% for fees);
+          trail_r (from trail_from_r, default 1): the stop follows the best price at trail_r x the starting risk;
+          giveback (from giveback_from_r, default 1): exit at the next open when the close has given back this
+            share of the best move. Returns True to exit."""
+        if not p.r0:
+            return False
+        p.best = max(p.best, hi) if p.side == 1 else min(p.best, lo)
+        run_r = p.side * (p.best - p.entry) / p.r0
+        be, tr, gb = sp.get("be_r"), sp.get("trail_r"), sp.get("giveback")
+        if be and run_r >= be:
+            lock = p.entry * (1 + p.side * 0.002)
+            p.stop = max(p.stop, lock) if p.side == 1 else min(p.stop, lock)
+        if tr and run_r >= sp.get("trail_from_r", 1.0):
+            trail = p.best - p.side * tr * p.r0
+            p.stop = max(p.stop, trail) if p.side == 1 else min(p.stop, trail)
+        if gb and run_r >= sp.get("giveback_from_r", 1.0):
+            if p.side * (p.best - c) >= gb * p.side * (p.best - p.entry):
+                return True
+        return False
 
     killed = False
     day_count = {}
@@ -157,11 +188,17 @@ def run(markets, variants, cfg, start_t=None, end_t=None, active=None, log=None,
             pending_entry.clear()
             pending_exit.clear()
             events.append((t, "kill", "*", "kill switch: flattened, no new entries"))
-        # ---------------- opens: every pending exit first (frees cash), then pending entries
+        # ---------------- the owner's manual closes, then every pending exit (frees cash), then pending entries
+        for s, req in cfg.manual_exits.items():
+            i = idx[s].get(t) if s in idx else None
+            hit = [px for r, px in req if i is not None and s in pos and pos[s].t0 < r <= t]
+            if hit:
+                close(pos[s], hit[0] or markets[s].b.o[i], "manual", t)
+                pending_exit.discard(s)
         for s in syms:
             i = idx[s].get(t)
             if i is not None and s in pending_exit and s in pos:
-                close(pos[s], markets[s].b.o[i], "signal", t)
+                close(pos[s], markets[s].b.o[i], exit_why.pop(s, "signal"), t)
             if i is not None:
                 pending_exit.discard(s)
         for s in syms:
@@ -175,7 +212,7 @@ def run(markets, variants, cfg, start_t=None, end_t=None, active=None, log=None,
                 if cfg.mode == "spot" and side == -1:
                     events.append((t, "skip", s, "spot cannot short"))
                     continue
-                fill = o * (1 + side * k["slip"])
+                fill = (sig.get("fill") or o) * (1 + side * k["slip"])  # "fill": the owner's own paper order
                 stop = sig["stop"]
                 if (side == 1 and stop >= fill) or (side == -1 and stop <= fill):
                     events.append((t, "skip", s, "gap invalidated stop"))
@@ -214,7 +251,7 @@ def run(markets, variants, cfg, start_t=None, end_t=None, active=None, log=None,
                 pos[s] = Position(sym=s, side=side, qty=qty, entry=fill, stop=stop, target=sig.get("target"),
                                   t0=t, variant=sig["variant"], risk_usd=qty * abs(fill - stop), fees=fee,
                                   funding=0.0, mae=0.0, size_mult=sig.get("size_mult", 1.0),
-                                  feat=sig.get("feat", {}))
+                                  feat=sig.get("feat", {}), r0=abs(fill - stop), best=fill)
         # ---------------- intrabar: stops and targets
         for s in syms:
             i = idx[s].get(t)
@@ -228,7 +265,7 @@ def run(markets, variants, cfg, start_t=None, end_t=None, active=None, log=None,
                 if o <= p.stop:
                     close(p, o, "stop_gap", t)
                 elif l <= p.stop:
-                    close(p, p.stop, "stop", t)
+                    close(p, p.stop, "trail" if p.stop > p.entry else "stop", t)
                 elif p.target is not None and h >= p.target:
                     close(p, max(o, p.target), "target", t)
             else:
@@ -236,7 +273,7 @@ def run(markets, variants, cfg, start_t=None, end_t=None, active=None, log=None,
                 if o >= p.stop:
                     close(p, o, "stop_gap", t)
                 elif h >= p.stop:
-                    close(p, p.stop, "stop", t)
+                    close(p, p.stop, "trail" if p.stop < p.entry else "stop", t)
                 elif p.target is not None and l <= p.target:
                     close(p, min(o, p.target), "target", t)
         # ---------------- funding (perps), signed
@@ -276,6 +313,11 @@ def run(markets, variants, cfg, start_t=None, end_t=None, active=None, log=None,
                 p = pos[s]
                 strat = variants[s][p.variant]
                 held = (t - p.t0) // base
+                b = markets[s].b
+                if manage(p, strat.p if hasattr(strat, "p") else {}, b.h[i], b.l[i], b.c[i]):
+                    pending_exit.add(s)
+                    exit_why[s] = "giveback"
+                    continue
                 if strat.exit(i, {"side": p.side, "i0": i - held}) or (strat.max_bars and held >= strat.max_bars):
                     pending_exit.add(s)
                 continue

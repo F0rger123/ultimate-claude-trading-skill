@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-05: your own paper trades, exit study, ChatGPT batch
+
+- **Manual paper trades** (`tradedesk/manual.py`). The owner can close any open paper trade from the app, at the live price seen at the tap. The close is booked on that account's next bar (5 minutes for fast accounts, the next hour for slow ones). The owner can also open a trade in a new "My trades" paper account: pick the coin, long or short, a required stop (1-5%) and an optional take-profit. It fills at the tapped price on the next 5-minute check, with the same 1% risk and 1.5x leverage limits and fees. Requests are stored in `state/paper/manual.json` and replayed, so every account stays a deterministic replay. "My trades" is protected from the weekly shake-up and gets the same share of the budget as every account. API: `POST /api/trade/close`, `POST /api/trade/open`. Paper only: nothing is sent to an exchange.
+- **Exit options** in `portfolio.run`, all off unless a strategy's params set them: `be_r` (move the stop to break-even once up that many times the starting risk), `trail_r` + `trail_from_r` (trailing stop), and `giveback` + `giveback_from_r` (exit after giving back a share of the best move). Closed trades now record `mfe` (best move in favour).
+- **Exit study** on four of the owner's best accounts: 8 exit styles each, 2 years with fees. Tighter exits mostly did worse. The method makes its money from a few long-running winners, and trailing or giveback exits cut those short. For example, the strong-trend weekdays account went from +63%/yr to +9% to +32%/yr. Break-even at 1R kept about the same return and lifted the win rate from about 35% to about 58%. Two forward tests were added as sub-accounts:
+  - safe spin-off + skip quiet + wide trailing stop (3x risk, from 2x up): +73.9% / +31.5% vs the parent's +70.8% / +24.4%;
+  - strong trend + 2-bar exit + skip quiet + break-even stop: +71.1% / +21.5% vs +68.2% / +24.0%, winning 61% of trades instead of 37%.
+  These are the 1-2 best of 32 tests, so they may be luck; the paper forward test decides.
+- **ChatGPT batch**: 18 imported strategies tested. One passed the 15% bar: "1h Quiet-to-Channel Break" at 20.1%/yr. Its two years were very uneven (-5.4% last year, +52.5% the year before), so treat it with care. It waits for the owner's Start tap. The other 17 made between -16.6% and +11.8% a year.
+- Tests: `tests/test_manual.py` (owner close, close never hits a later trade, order fill and stop, store checks, break-even, trailing stop, giveback). 84 pass.
+
 ## 2026-12-01: S&P 500 bar (owner)
 
 - The owner does not want strategies that make about what the S&P 500 does (~10% a year) for crypto's extra risk.
