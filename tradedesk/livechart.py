@@ -108,3 +108,50 @@ def trade_chart(state_dir, account, sym, t0, now=None):
            "price": live, "price_t": now, "gran": g, "exit_rule": exit_rule,
            "candles": [[b[0], round(b[1], 6), round(b[2], 6), round(b[3], 6), round(b[4], 6)] for b in bars]}
     return out
+
+
+SIGNAL_GRANS = (300, 900, 3600, 21600, 86400)
+SIGNAL_BARS = 200
+
+
+def signal_chart(state_dir, account, sym, gran, end=None, now=None):
+    """Candles for one coin at the chosen candle size, with every paper buy and sell of one account (or of all
+    accounts with "all") that falls in the window: where each trade opened, where it closed, and why."""
+    now = int(now or time.time())
+    if sym not in D.PERPS:
+        raise ValueError("unknown coin")
+    gran = int(gran)
+    if gran not in SIGNAL_GRANS:
+        raise ValueError("candle size must be one of %s" % (SIGNAL_GRANS,))
+    end = min(int(end or now), now)
+    end -= end % gran
+    start = end - (SIGNAL_BARS - 1) * gran
+    bars = candles(sym, gran, start, end + gran, max_age=20.0 if end >= now - gran else 3600.0)
+    bars = [b for b in bars if start <= b[0] <= end]
+    ids = [b["id"] for b in PA.roster(state_dir)] if account == "all" else [account]
+    names = PA.names(state_dir)
+    marks = []
+    for bid in ids:
+        bk = PA.load_book(state_dir, bid)
+        if not bk:
+            if account != "all":
+                raise ValueError("unknown account")
+            continue
+        for x, is_open in [(x, True) for x in bk["open"]] + [(x, False) for x in bk["trades"]]:
+            if x["sym"] != sym:
+                continue
+            t0, t1 = int(x["t0"]), (None if is_open else int(x["t1"]))
+            if t0 > end + gran or (t1 if t1 is not None else now) < start:
+                continue
+            marks.append({"account": bid, "account_name": names.get(bid, bk["name"]), "side": x["side"],
+                          "t0": t0, "entry": x["entry"], "t1": t1, "exit": None if is_open else x["exit"],
+                          "why": None if is_open else x.get("why"), "open": is_open,
+                          "pnl": x["unrealized"] if is_open else x["pnl"], "stop": x["stop"], "target": x.get("target")})
+    marks.sort(key=lambda m: m["t0"])
+    try:
+        live = price(sym) if end >= now - gran else None
+    except Exception:
+        live = None
+    return {"account": account, "sym": sym, "gran": gran, "start": start, "end": end, "latest": end >= now - gran,
+            "price": live, "grans": list(SIGNAL_GRANS), "marks": marks,
+            "candles": [[b[0], round(b[1], 6), round(b[2], 6), round(b[3], 6), round(b[4], 6)] for b in bars]}

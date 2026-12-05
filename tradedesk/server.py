@@ -210,6 +210,12 @@ class Api:
         g = lambda k: (q.get(k) or [""])[0]  # noqa: E731
         return LC.trade_chart(self.dir, g("account"), g("sym"), int(g("t0") or 0))
 
+    def signals(self, q):
+        from . import livechart as LC
+        g = lambda k: (q.get(k) or [""])[0]  # noqa: E731
+        return LC.signal_chart(self.dir, g("account") or "all", g("sym") or "BTC", int(g("gran") or 300),
+                               int(g("end") or 0) or None)
+
     def price(self, q):
         from . import livechart as LC
         sym = (q.get("sym") or [""])[0]
@@ -327,7 +333,7 @@ def make_handler(api, token):
               "/api/calendar": api.calendar, "/api/strategies": api.strategies, "/api/rules": api.get_rules,
               "/api/accounts": api.accounts, "/api/rotation": api.rotation,
               "/api/charts": api.charts, "/api/account": api.account, "/api/alerts": api.alerts,
-              "/api/weekly": api.weekly, "/api/trade_chart": api.trade_chart, "/api/price": api.price,
+              "/api/weekly": api.weekly, "/api/trade_chart": api.trade_chart, "/api/price": api.price, "/api/signals": api.signals,
               "/api/imports": api.imports, "/api/catalog": api.catalog}
 
     class H(BaseHTTPRequestHandler):

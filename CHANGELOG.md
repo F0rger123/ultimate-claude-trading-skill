@@ -1,5 +1,10 @@
 # Changelog
 
+
+## 2026-12-05 (later): buy and sell chart
+
+- New `/api/signals`: one coin's candles at 5m, 15m, 1h, 6h or 1D, with every paper entry and exit of one account (or all), so the phone can show where each strategy bought and sold. Step back through history with `end`.
+- Tests: `tests/test_signals.py`.
 ## 2026-12-05: your own paper trades, exit study, ChatGPT batch
 
 - **Manual paper trades** (`tradedesk/manual.py`). The owner can close any open paper trade from the app, at the live price seen at the tap. The close is booked on that account's next bar (5 minutes for fast accounts, the next hour for slow ones). The owner can also open a trade in a new "My trades" paper account: pick the coin, long or short, a required stop (1-5%) and an optional take-profit. It fills at the tapped price on the next 5-minute check, with the same 1% risk and 1.5x leverage limits and fees. Requests are stored in `state/paper/manual.json` and replayed, so every account stays a deterministic replay. "My trades" is protected from the weekly shake-up and gets the same share of the budget as every account. API: `POST /api/trade/close`, `POST /api/trade/open`. Paper only: nothing is sent to an exchange.
