@@ -1,6 +1,13 @@
 # Changelog
 
 
+## 2026-12-06: every account from day one, sturdy Supertrend accounts, ChatGPT batch 2
+
+- **Every account now shows results from the desk's first day** (owner's request). Accounts that joined later are replayed from that day on real Coinbase prices with the same fees, risk and leverage. `start.json` keeps each account's real join time under `live`. Account details say which trades are a replay, and the weekly shake-up still counts an account's age from when it really joined. Tests: `tests/test_backfill.py`.
+- **4-year study of the owner's method** (2 of the 4 years were never used for tuning). The top account (ADX 30, weekdays) returned +103%, +18%, -6.6% and +51% by year. Its 5 best trades made more than all its profit every year. Volume at 1.8x average roughly doubled returns and cut drawdowns compared with no volume check. Supertrend length 12 to 16 with ADX 25 or 30 had no losing year.
+- **Stop study**: winning trades almost never went more than 1x the stop distance against the position (the worst was 0.98x; 90% of winners stayed under 0.77x). Stops of 1.0 and 1.5 ATR did worse, cutting big winners short. A 2.0 ATR stop did better than 2.5 in every year.
+- **Two new paper accounts**: "Your method · sturdy (Supertrend 14)" and "sturdy + tighter stop 2.0".
+- **ChatGPT batch 2** (15 research-based strategies) was submitted to the import test.
 ## 2026-12-05 (later): buy and sell chart
 
 - New `/api/signals`: one coin's candles at 5m, 15m, 1h, 6h or 1D, with every paper entry and exit of one account (or all), so the phone can show where each strategy bought and sold. Step back through history with `end`.

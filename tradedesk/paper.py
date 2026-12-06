@@ -228,18 +228,29 @@ def _state(pdir, now, rules, active):
         with open(sp, encoding="utf-8") as f:
             st = json.load(f)
     books = st.setdefault("books", {})
-    for b in active:  # the first five books started together; every later book starts when it first runs
+    live = st.setdefault("live", {})  # when each account really joined the desk (its trades before that are replayed)
+    desk0 = st.get("start")
+    if desk0 and not st.get("backfill_v"):
+        # owner (2026-12-06): every strategy shows results from the desk's first day, so all accounts compare
+        # over the same period. Trades before an account joined are a replay on real prices with fees.
+        for k in list(books):
+            if k != MAN.MANUAL and books[k] > desk0:
+                live.setdefault(k, books[k])
+                books[k] = desk0
+        st["backfill_v"] = 1
+    for b in active:
         if b["id"] not in books:
-            seed_slow = st.get("start") and b["id"] in SEED_IDS and b["cadence"] == "slow"
             gran = 3600 if b["cadence"] == "slow" else 300
             if b["id"] == MAN.MANUAL and b.get("added"):  # from the first tap, even if the desk runs a bar later
                 books[b["id"]] = int(b["added"]) - int(b["added"]) % gran
             else:
-                books[b["id"]] = st["start"] if seed_slow else now - now % gran
+                live[b["id"]] = now - now % gran
+                books[b["id"]] = desk0 - desk0 % gran if desk0 else now - now % gran
     st.setdefault("trade_cap_from", now - now % 300)  # owner's daily trade cap applies from here on
     ids = {b["id"] for b in active}
     for k in [k for k in books if k not in ids]:
         books.pop(k)  # retired by the weekly shake-up
+        live.pop(k, None)
     if rules.get("kill_switch") and not st.get("kill_at"):
         st["kill_at"] = now - now % 300
     elif not rules.get("kill_switch") and st.get("kill_at"):
@@ -321,6 +332,7 @@ def update(state_dir, journal, rules, log=print, now=None, fetch=True, cadence="
         eq = curve[-1][1]
         res = {"id": book["id"], "name": book["name"], "mode": book["mode"], "cadence": cadence,
                "note": book.get("note", ""), "params": params, "backtest": bt, "start": start,
+               "live_from": st.get("live", {}).get(book["id"], start),
                "start_equity": book["equity"], "equity": eq, "pnl": eq - book["equity"], "updated": now,
                "closed": len(r["trades"]), "open": r["open"], "pending": r.get("pending", []), "stale": stale,
                "events": [list(e) for e in r["events"] if e[1] != "skip"][-20:],
@@ -652,9 +664,12 @@ def account_detail(state_dir, book_id):
     return {
         "id": book_id, "name": bk["name"], "strategy": cls.id, "strategy_name": cls.name,
         "family": getattr(cls, "family", ""), "cadence": spec["cadence"], "mode": spec["mode"],
-        "note": spec.get("note", ""), "protected": bool(spec.get("protected")),
+        "note": (spec.get("note", "") + (" Trades before %s are a replay on real prices with fees (this account "
+                 "joined then); everything after is live paper." % time.strftime("%b %d", time.gmtime(bk["live_from"]))
+                 if bk.get("live_from", bk["start"]) > bk["start"] else "")).strip(),
+        "protected": bool(spec.get("protected")),
         "improved_from": spec.get("parent"), "improved_why": spec.get("improved_why"), "skip": spec.get("skip") or [],
-        "added": spec.get("added"), "start": bk["start"], "explain": spec.get("explain") or EX.explain(cls), "settings": _readable(params),
+        "added": spec.get("added"), "start": bk["start"], "live_from": bk.get("live_from", bk["start"]), "explain": spec.get("explain") or EX.explain(cls), "settings": _readable(params),
         "risk": {"risk_per_trade": min(RISK, spec.get("risk", RISK)), "max_leverage": min(1.5, spec.get("pos_lev", 1.5))},
         "stats": {
             "start_equity": bk["start_equity"], "equity": bk["equity"], "pnl": bk["pnl"],

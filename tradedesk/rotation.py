@@ -117,7 +117,7 @@ def rank(state_dir, now):
         bk = PA.load_book(state_dir, b["id"])
         if not bk:
             continue
-        age = (now - bk["start"]) / DAY
+        age = (now - bk.get("live_from", bk["start"])) / DAY  # replayed days before joining do not count
         blocked = any(e[1] in ("block", "halt") for e in bk.get("events", []))
         pct = 100.0 * bk["pnl"] / bk["start_equity"] if bk["start_equity"] else 0.0
         rows.append({"id": b["id"], "name": b["name"], "cls": b["cls"].id, "cadence": b["cadence"],
