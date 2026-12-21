@@ -414,6 +414,9 @@ def run(state_dir, journal=None, now=None, force=False, dry=False, log=print, ma
     log(msg)
     if journal is not None:
         journal.event("info", msg[:500])
+    if not dry:
+        from . import imports as IM
+        IM.spawn_longterm(state_dir)  # refresh every account's 2-year results in the background
     return entry
 
 

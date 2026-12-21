@@ -304,3 +304,54 @@ def catalog():
                     "grid": {k: list(v) for k, v in (getattr(cls, "grid", {}) or {}).items()}})
     return {"format": FORMAT, "strategies": out, "filters": {k: list(v) for k, v in FILTERS.items()},
             "rules_help": RU.__doc__, "bar_pct": ROT.MIN_YEARLY_PCT}
+
+
+# ------------------------------------------------------------------ long-term results of every running account
+def refresh_longterm(state_dir, log=print, now=None):
+    """Two-year results with fees for every account on the roster ($10k test, no drawdown brake), plus since the
+    desk's first day. Written to paper/longterm.json for the account detail screen. Run weekly after the shake-up
+    (audit 2026-12-21: the file had not been refreshed since Nov 27)."""
+    now = int(now or time.time())
+    path = os.path.join(state_dir, "paper", "longterm.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            out = json.load(f)
+    except (OSError, ValueError):
+        out = {}
+    st_path = os.path.join(state_dir, "paper", "start.json")
+    with open(st_path, encoding="utf-8") as f:
+        desk0 = json.load(f).get("start") or now
+    mk = {}
+    keep = {}
+    for b in PA.roster(state_dir):
+        if b["cls"].id == "manual":
+            continue
+        try:
+            if b["cadence"] not in mk:
+                mk[b["cadence"]] = (PA._markets(300, now, False, now - (730 + PA.FAST_WARMUP_DAYS) * DAY)[0]
+                                    if b["cadence"] == "fast" else PA._markets(3600, now, False, None)[0])
+            m = mk[b["cadence"]]
+            book = dict(b, equity=10000.0)
+            params = dict(b.get("params") or {})
+
+            def lt(a, z):
+                r = _window(m, book, params, a, z)
+                return {"ret_pct": r["ret"], "dd_pct": r["dd"], "trades": r["n"], "win_pct": r["win"],
+                        "fees_usd": round(r["fees"])}
+            keep[b["id"]] = {"asof": now, "y1": lt(now - 365 * DAY, now), "y0": lt(now - 730 * DAY, now - 365 * DAY),
+                             "since_start": lt(desk0, now)}
+            log("%s: %+.1f%% last year, %+.1f%% the year before" % (b["id"], keep[b["id"]]["y1"]["ret_pct"],
+                                                                   keep[b["id"]]["y0"]["ret_pct"]))
+        except Exception as e:  # one account failing must not lose the others
+            log("%s: long-term test failed: %s" % (b["id"], e))
+            if b["id"] in out:
+                keep[b["id"]] = out[b["id"]]
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(keep, f)
+    return keep
+
+
+def spawn_longterm(state_dir):
+    flags = 0x08000000 if os.name == "nt" else 0  # CREATE_NO_WINDOW
+    subprocess.Popen([sys.executable, "-m", "tradedesk", "longterm", "--state", os.path.abspath(state_dir)],
+                     cwd=PA.ROOT, creationflags=flags, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

@@ -9,6 +9,7 @@
   status       ladder and journal summary
   study        why paper accounts win or lose, and improved versions to test (writes paper/study.json)
   import-test  test strategies imported from the phone over two years (paper only)
+  longterm     2-year results with fees for every running account (paper/longterm.json)
   rotate       weekly paper shake-up: retire the bottom 3 accounts, start 3 new ones (--dry-run, --force)
 """
 import argparse
@@ -80,6 +81,9 @@ def main(argv=None):
         j = Journal(os.path.join(a.state, "journal.sqlite"))
         ROT.run(a.state, j, force=a.force, dry=a.dry_run,
                 replace=[x.strip() for x in a.replace.split(",") if x.strip()] or None)
+    elif a.cmd == "longterm":
+        from . import imports as IM
+        IM.refresh_longterm(a.state)
     elif a.cmd == "import-test":
         from . import imports as IM
         IM.run_tests(a.state)

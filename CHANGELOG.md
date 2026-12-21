@@ -1,6 +1,11 @@
 # Changelog
 
 
+## 2026-12-21: audit — candle data repaired, results corrected
+
+- **Bug: incomplete candles were cached forever.** The paper desk fetched each candle right after it closed, sometimes before Coinbase had finished it, and never fetched it again. Since Nov 1 about 1 in 5 BTC 5-minute candles differed from Coinbase's final data (median 0.01%, worst 2.7%; one zero-volume placeholder). Some stops and entries were judged on wrong highs and lows. Fix in `paper._bars`: the last 6 candles are fetched again on every update, and the last 2 days once an hour (this also covers time the computer was off). Fresh candles replace cached ones (`paper._merge`, `tests/test_candle_refresh.py`).
+- **Cache repaired** from Oct 1 with Coinbase's final candles (old files kept in `data/backup-1221/`). Every account was replayed. The desk's open accounts went from +$5,687 to +$4,502; most accounts were flattered by the bad candles, and the original 4-TF account went up.
+- **Long-term results refreshed**: new `python -m tradedesk longterm` writes 2-year results with fees for every running account to `paper/longterm.json`. It had not run since Nov 27, so newer accounts showed none. It now runs in the background after each weekly shake-up.
 ## 2026-12-06: every account from day one, sturdy Supertrend accounts, ChatGPT batch 2
 
 - **Every account now shows results from the desk's first day** (owner's request). Accounts that joined later are replayed from that day on real Coinbase prices with the same fees, risk and leverage. `start.json` keeps each account's real join time under `live`. Account details say which trades are a replay, and the weekly shake-up still counts an account's age from when it really joined. Tests: `tests/test_backfill.py`.

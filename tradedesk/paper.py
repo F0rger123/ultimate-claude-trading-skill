@@ -276,14 +276,38 @@ def _bars(s, gran, now, fetch):
     bars = _CACHE[key]
     if fetch:
         end = now - now % gran
-        if bars[-1][0] + gran < end:
-            new = D.fetch_spot(D.PERPS[s]["spot"], gran, bars[-1][0] + gran, end)
+        # Coinbase keeps finishing a candle for a little while after it closes, so a candle fetched right after
+        # its close can be incomplete. Refetch the last few candles every time, and the last 2 days once an hour
+        # (also after the computer was off), replacing what is cached (audit 2026-12-21).
+        deep = now - _CHECKED.get(key, 0) >= 3600
+        back = REFRESH_DEEP_S if deep else REFRESH_BARS * gran
+        a = min(bars[-1][0] + gran, end - back)
+        if a < end:
+            new = D.fetch_spot(D.PERPS[s]["spot"], gran, a, end)
             if new:
-                bars.extend(b for b in new if b[0] > bars[-1][0])
+                _merge(bars, new)
+            if deep:
+                _CHECKED[key] = now
         if now - _SAVED.get(key, 0) >= 3600:
             D.save(path, bars)
             _SAVED[key] = now
     return bars
+
+
+REFRESH_BARS = 6
+REFRESH_DEEP_S = 2 * 86400
+_CHECKED = {}
+
+
+def _merge(bars, new):
+    """Put fresh candles into the cached list in place: replace those already there, append the rest."""
+    first = new[0][0]
+    k = len(bars)
+    while k > 0 and bars[k - 1][0] >= first:
+        k -= 1
+    merged = {b[0]: b for b in bars[k:]}
+    merged.update({b[0]: b for b in new})
+    bars[k:] = [merged[t] for t in sorted(merged)]
 
 
 def _markets(gran, now, fetch, since=None):
