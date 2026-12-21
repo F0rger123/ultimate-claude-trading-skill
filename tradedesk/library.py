@@ -132,7 +132,7 @@ class _Lib(Strategy):
         if j is None:
             return None
         s = self.sig(i, j)
-        if not s:
+        if not s or not self.gates_ok(i, s, self.tf):  # optional filters (adx_min, weekday_only, ...), off by default
             return None
         a = self.m.at(self.stop_tf, self.a, i) if self.stop_tf and self.stop_tf != self.tf else self.a[j]
         if not a:

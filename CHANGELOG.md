@@ -1,6 +1,12 @@
 # Changelog
 
 
+## 2026-12-21 (later): owner changes, drop check, 4h ATR trailing variants
+
+- Retired at the owner's request: "chop + 4h trend + stop 2.5" (-0.6%/yr over 4 years) and "EMA pullback 1h" (-43%/yr over 4 years). Started "Quiet Break v2 Weekdays" (imported, passed its 2-year test).
+- Drop check: all 319 trades of the last 30 days match the candles (entries and stops). The owner's family lost about $1,060 in 30 days for a real reason: a falling market with sharp bounces, shorts only (4h trend gate), 115 of 179 trades stopped out. Sixteen accounts share about 36 distinct entries.
+- Library strategies can now use the optional entry filters (`adx_min`, `weekday_only`, `trend_gate_h`, ...); off unless set.
+- 4-year screen of 40 library strategies: none new passed the bar. 4h ATR trailing was the steadiest (positive every year). Three variants added: stop 2.5, weekdays only, and slower (16 bars, stop 3.5).
 ## 2026-12-21: audit — candle data repaired, results corrected
 
 - **Bug: incomplete candles were cached forever.** The paper desk fetched each candle right after it closed, sometimes before Coinbase had finished it, and never fetched it again. Since Nov 1 about 1 in 5 BTC 5-minute candles differed from Coinbase's final data (median 0.01%, worst 2.7%; one zero-volume placeholder). Some stops and entries were judged on wrong highs and lows. Fix in `paper._bars`: the last 6 candles are fetched again on every update, and the last 2 days once an hour (this also covers time the computer was off). Fresh candles replace cached ones (`paper._merge`, `tests/test_candle_refresh.py`).
