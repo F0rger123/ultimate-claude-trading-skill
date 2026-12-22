@@ -1,15 +1,26 @@
-<p align="center"><img src="docs/assets/banner.svg" alt="Ultimate Claude Trading Skill" width="100%"></p>
-
-<h1 align="center">Ultimate Claude Trading Skill</h1>
-<p align="center"><b>The Ultimate Open-Source AI-Assisted Trading Research, Backtesting, Risk Management &amp; Automation Platform</b></p>
+<p align="center">
+  <img src="docs/assets/hero.webp" alt="A newspaper-style page counts 77 tries, then prints: 0 proven, it says so. A line draws the trend ensemble's backtest, with a worst drop of 8.1 percent next to 67 percent for just holding Bitcoin." width="100%">
+</p>
 
 <p align="center">
-  <img alt="License MIT" src="https://img.shields.io/badge/license-MIT-0a0a0a?style=flat-square">
-  <img alt="Python 3.10+ standard library core" src="https://img.shields.io/badge/core-Python%203.10%2B%20stdlib-0a0a0a?style=flat-square">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-36%20passing-1fa34a?style=flat-square">
-  <img alt="Live trading" src="https://img.shields.io/badge/live%20trading-disabled%20by%20default-737373?style=flat-square">
-  <img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-8%20skills-0a0a0a?style=flat-square">
+  <a href="https://github.com/F0rger123/ultimate-claude-trading-skill/stargazers"><img src="https://img.shields.io/github/stars/F0rger123/ultimate-claude-trading-skill?style=flat-square&labelColor=241c17&color=a3281e&logo=github&logoColor=white" alt="GitHub stars"></a>
+  <img src="https://img.shields.io/badge/Claude%20Code-8%20skills-0a5c5c?style=flat-square&labelColor=241c17" alt="8 Claude Code skills">
+  <img src="https://img.shields.io/badge/tests-36%20passing-0a5c5c?style=flat-square&labelColor=241c17" alt="36 tests passing">
+  <img src="https://img.shields.io/badge/live%20trading-off%20by%20default-a3281e?style=flat-square&labelColor=241c17" alt="Live trading is off by default">
+  <img src="https://img.shields.io/badge/Python-3.10%2B%20standard%20library-0a5c5c?style=flat-square&labelColor=241c17" alt="Python 3.10 or newer, standard library core">
+  <img src="https://img.shields.io/badge/license-MIT-0a5c5c?style=flat-square&labelColor=241c17" alt="MIT license">
 </p>
+
+<h3 align="center">Test trading ideas with Claude, on data the strategy has never seen, with real fees and every try counted.<br>It tells you when a result isn't proven.</h3>
+
+<p align="center">
+  <a href="#7-install-on-windows-11"><b>Install on Windows</b></a> ·
+  <a href="#2-where-the-evidence-stands-2026-11-09"><b>See the results</b></a> ·
+  <a href="#6-safety"><b>Safety rules</b></a> ·
+  <a href="#9-research-methodology-short"><b>How the testing works</b></a>
+</p>
+
+<p align="center"><sub>⭐ If honest backtests are worth more to you than screenshots of wins, a star helps others find it.</sub></p>
 
 > **AI agents: start here.** Read [`AGENTS.md`](https://raw.githubusercontent.com/F0rger123/ultimate-claude-trading-skill/main/AGENTS.md),
 > then [`docs/BLUEPRINT.md`](https://raw.githubusercontent.com/F0rger123/ultimate-claude-trading-skill/main/docs/BLUEPRINT.md).
@@ -99,8 +110,8 @@ flowchart LR
   H --> I["Paper simulator<br/>or Coinbase (locked)"]
   I --> J["Reconcile positions"]
   J --> K["Android app over Tailscale"]
-  style G fill:#0a0a0a,color:#ffffff,stroke:#0a0a0a
-  style I fill:#ffffff,stroke:#1fa34a,color:#0a0a0a
+  style G fill:#241c17,color:#ffffff,stroke:#241c17
+  style I fill:#fde8d8,stroke:#0a5c5c,color:#241c17
 ```
 
 ```mermaid
@@ -108,7 +119,7 @@ flowchart LR
   R1["Idea"] --> R2["Backtest on<br/>shared ledger"] --> R3["Walk-forward:<br/>train 3 years, test 6 months"]
   R3 --> R4["Luck checks:<br/>bootstrap, deflated Sharpe,<br/>3x costs, neighbors"] --> R5["Shadow / forward<br/>(no money)"] --> R6["Paper 30+ days"]
   R6 --> R7{"Owner approval"} --> R8["$50 spot pilot"] --> R9["$250, then $500,<br/>each approved"]
-  style R7 fill:#0a0a0a,color:#ffffff
+  style R7 fill:#241c17,color:#ffffff
 ```
 
 | Module | Job |
@@ -142,8 +153,8 @@ flowchart LR
   W5 --> W6["Start the best 3<br/>with $10,000 pretend money"]
   W6 --> W1
   W6 -. "real money only with<br/>the owner's yes" .-> W7["Owner decides"]
-  style W3 fill:#0a0a0a,color:#ffffff,stroke:#0a0a0a
-  style W6 fill:#ffffff,stroke:#1fa34a,color:#0a0a0a
+  style W3 fill:#241c17,color:#ffffff,stroke:#241c17
+  style W6 fill:#fde8d8,stroke:#0a5c5c,color:#241c17
 ```
 
 Only losing accounts are cut, after a trial (6 days fast, 27 days slow); the $50 pilot mirror is never cut.
