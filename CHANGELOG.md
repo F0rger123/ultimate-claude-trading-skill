@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-23 (late): 27 more small changes, and an exam on unused prices
+
+- The usual four years (BTC, ETH, SOL since Dec 2022) have been searched too often to prove anything new. `research/fresh_test.py` therefore adds two sets no earlier test had touched: BTC, ETH and LTC from Dec 2018 to Dec 2022, and LTC, LINK and AVAX from Dec 2022 to Dec 2026. The pass rule was written before the results. Results in `reports/luck/fresh.json`.
+- **One change passed everywhere: trade only with the 4-hour trend** (`trend_gate_h` 4) on the weekday breakout version. Usual years +49.8% a year against +45.1%, worst drop 19% against 26%, and above every coin flip. 2018-2022: +13.6% against +5.8%. Other coins: -14.9% against -21.6%.
+- **The exam also lowered the grade of what is already on the desk.** At a 0.10% fee, last-four-year averages on 2018-2022 and on the other coins: weekday breakouts with stop 2.0 +5.8% and -21.6%; weekday breakouts with the lean +14.2% and -23.7%; plain breakouts -1.6% and -34.4%; Supertrend 14 -1.3% and -6.9%; the original -84.6% and -94.9%; shorts only -72.4% and -82.2%. At the desk's own 0.06% fee the picture is the same. Holding the coins made +66.6% a year in 2018-2022 and -11.0% on the other coins.
+- So +45-50% a year should not be expected live: most of it does not carry over. The filters do reduce losses on every set.
+- Failed or no better: fixed profit targets, time stops, leaving when price falls back into the range, breakouts by a margin, tight ranges, needing a second coin, skipping Friday, riding on the 1-hour exit.
+- New paper account "breakouts, weekdays, 4-hour trend" with its own freeze (`frozen-break4h.json`). No existing account changed.
+
 ## 2026-12-23 (night): UT Bot checked against the original script
 
 - The published "UT Bot Alerts" code was read on TradingView (defaults: key 1, ATR 10, Heikin Ashi off). Its rules were written out separately and compared with `indicators.ut_bot` on BTC, ETH and SOL at 5m, 15m, 30m and 1h, keys 1 to 3, with and without Heikin Ashi: 205,482 signals, none different. The Dec 22 results stand.
