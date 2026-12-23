@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23: losing accounts reviewed, longs-only retired
+
+- Retired at the owner's request ("cut off the losing strategies"): the original method with longs only. It was down 15.5% since Nov 9 and lost in each of the last 4 years with fees (about -51% a year). Shorts-only stays as the comparison, although it also lost in all 4 years.
+- Seven other accounts were slightly negative since Nov 9 (0% to -2%, 8 to 24 trades). Kept: the six on the owner's method made 19% to 67% a year over their last 2 years with fees, and the imported one had been live for 2 days.
+- Drop check: the desk lost about $2,600 (4.6%) in 7 days because BTC, ETH and SOL bounced 9% to 15% while the filtered accounts only shorted. All 106 stop-outs that week were reached in fresh Coinbase candles, and the cached closes matched.
 
 ## 2026-12-22 (evening): shorts-only and longs-only accounts
 
