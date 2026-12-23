@@ -1,6 +1,15 @@
 # Changelog
 
 
+## 2026-12-22: luck test, overfitting test, frozen settings
+
+- `research/luck_test.py`: 1,154 versions of the owner's method over 4 years with fees. Results in `reports/luck/luck.json`.
+- **Luck test: not passed.** The best version made 59.0% a year. With every version's edge removed, the best of 1,154 still typically made about 51% a year. Chance of a lucky best this good: about 40% on plain returns, 17-20% when adjusted for each version's volatility. The usual bar is under 5%.
+- **Overfitting test: passed.** Picking the best version on half the data landed in the bottom half on the other half in 11% of 12,870 splits (3% when picking by risk-adjusted return). The pick's median return fell from 67% a year to 24% on the unseen half.
+- Limits: the grid was drawn up after these 4 years had already been studied, and many versions are close copies or clear losers, which makes the overfitting test easier to pass. Only new data is a clean test.
+- `tradedesk/freeze.py` and `python -m tradedesk frozen`: the 18 accounts on the owner's method are frozen from 2026-12-22 22:40 UTC. `save_roster` refuses changes to their settings. The main account is Supertrend 14 (named before the results were known), with no verdict before 30 closed trades.
+- Correction to the 2026-12-06 stop-loss entry: stop 2.0 beat 2.5 in 3 of 4 years for the top version (all 4 for Supertrend 14), and 1.5 was mixed, not worse in every case.
+
 ## 2026-12-21 (later): owner changes, drop check, 4h ATR trailing variants
 
 - Retired at the owner's request: "chop + 4h trend + stop 2.5" (-0.6%/yr over 4 years) and "EMA pullback 1h" (-43%/yr over 4 years). Started "Quiet Break v2 Weekdays" (imported, passed its 2-year test).

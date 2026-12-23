@@ -9,6 +9,7 @@
   status       ladder and journal summary
   study        why paper accounts win or lose, and improved versions to test (writes paper/study.json)
   import-test  test strategies imported from the phone over two years (paper only)
+  frozen       results since the owner froze their settings (state/paper/frozen.json)
   longterm     2-year results with fees for every running account (paper/longterm.json)
   rotate       weekly paper shake-up: retire the bottom 3 accounts, start 3 new ones (--dry-run, --force)
 """
@@ -81,6 +82,14 @@ def main(argv=None):
         j = Journal(os.path.join(a.state, "journal.sqlite"))
         ROT.run(a.state, j, force=a.force, dry=a.dry_run,
                 replace=[x.strip() for x in a.replace.split(",") if x.strip()] or None)
+    elif a.cmd == "frozen":
+        from . import freeze as FZ
+        r = FZ.check(a.state)
+        print("frozen %s, %.1f days ago; settings changed since: %s" % (
+            time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(r["frozen_at"])), r["days"], ", ".join(r["changed"]) or "none"))
+        for x in r["accounts"]:
+            print("%s %-52s %+7.2f%%  %3d closed, %d open" % ("*" if x["main"] else " ", x["name"], x["pct"], x["closed"], x["open"]))
+        print("* main account: no verdict before %d closed trades" % r["min_trades"])
     elif a.cmd == "longterm":
         from . import imports as IM
         IM.refresh_longterm(a.state)

@@ -1,0 +1,151 @@
+{
+ "versions": 1154,
+ "days": 1460,
+ "profitable": 464,
+ "best": {
+  "params": "{\"adx_min\": 30, \"chop_mode\": 1, \"entry_confirm\": 3, \"exit_tf\": 3600, \"st_n\": 14, \"stop_atr\": 2.0, \"trend_gate_h\": 4, \"vol_k\": 1.8, \"weekday_only\": 1}",
+  "yearly": 59.03639788736557,
+  "trades": 226
+ },
+ "luck": {
+  "5": {
+   "lucky_best_median_yearly": 50.24339891757133,
+   "lucky_best_p95_yearly": 119.98458879216587,
+   "p_best": 0.4034,
+   "p_best_studentized": 0.1694,
+   "original": {
+    "yearly": -61.526810394535914,
+    "trades": 2858,
+    "p": 1.0,
+    "p_studentized": 1.0,
+    "rank": 1154
+   },
+   "top (ADX 30, weekdays)": {
+    "yearly": 35.15687889371733,
+    "trades": 232,
+    "p": 0.7004,
+    "p_studentized": 0.421,
+    "rank": 32
+   },
+   "Supertrend 14": {
+    "yearly": 50.74961032785357,
+    "trades": 222,
+    "p": 0.4942,
+    "p_studentized": 0.2046,
+    "rank": 4
+   },
+   "Supertrend 14, stop 2.0": {
+    "yearly": 59.03639788736557,
+    "trades": 226,
+    "p": 0.4034,
+    "p_studentized": 0.1694,
+    "rank": 1
+   },
+   "safe + quiet": {
+    "yearly": 5.549283001677319,
+    "trades": 404,
+    "p": 0.9722,
+    "p_studentized": 0.9464,
+    "rank": 354
+   }
+  },
+  "10": {
+   "lucky_best_median_yearly": 50.96580351276001,
+   "lucky_best_p95_yearly": 119.39816215403134,
+   "p_best": 0.4044,
+   "p_best_studentized": 0.202,
+   "original": {
+    "yearly": -61.526810394535914,
+    "trades": 2858,
+    "p": 1.0,
+    "p_studentized": 1.0,
+    "rank": 1154
+   },
+   "top (ADX 30, weekdays)": {
+    "yearly": 35.15687889371733,
+    "trades": 232,
+    "p": 0.7116,
+    "p_studentized": 0.4794,
+    "rank": 32
+   },
+   "Supertrend 14": {
+    "yearly": 50.74961032785357,
+    "trades": 222,
+    "p": 0.5028,
+    "p_studentized": 0.234,
+    "rank": 4
+   },
+   "Supertrend 14, stop 2.0": {
+    "yearly": 59.03639788736557,
+    "trades": 226,
+    "p": 0.4044,
+    "p_studentized": 0.202,
+    "rank": 1
+   },
+   "safe + quiet": {
+    "yearly": 5.549283001677319,
+    "trades": 404,
+    "p": 0.974,
+    "p_studentized": 0.9516,
+    "rank": 354
+   }
+  },
+  "20": {
+   "lucky_best_median_yearly": 50.64033548334517,
+   "lucky_best_p95_yearly": 118.4547750071105,
+   "p_best": 0.3938,
+   "p_best_studentized": 0.1736,
+   "original": {
+    "yearly": -61.526810394535914,
+    "trades": 2858,
+    "p": 1.0,
+    "p_studentized": 1.0,
+    "rank": 1154
+   },
+   "top (ADX 30, weekdays)": {
+    "yearly": 35.15687889371733,
+    "trades": 232,
+    "p": 0.7074,
+    "p_studentized": 0.4934,
+    "rank": 32
+   },
+   "Supertrend 14": {
+    "yearly": 50.74961032785357,
+    "trades": 222,
+    "p": 0.4992,
+    "p_studentized": 0.2102,
+    "rank": 4
+   },
+   "Supertrend 14, stop 2.0": {
+    "yearly": 59.03639788736557,
+    "trades": 226,
+    "p": 0.3938,
+    "p_studentized": 0.1736,
+    "rank": 1
+   },
+   "safe + quiet": {
+    "yearly": 5.549283001677319,
+    "trades": 404,
+    "p": 0.9754,
+    "p_studentized": 0.9594,
+    "rank": 354
+   }
+  }
+ },
+ "pbo": {
+  "mean": {
+   "pbo": 0.11196581196581197,
+   "picked_yearly_median": 67.09390070518533,
+   "unseen_yearly_median": 23.962620899284424,
+   "unseen_loss": 0.21965811965811965,
+   "unseen_rank_median": 0.8920208152645274
+  },
+  "sharpe": {
+   "pbo": 0.034731934731934734,
+   "picked_yearly_median": 62.54997593741689,
+   "unseen_yearly_median": 33.43596504006039,
+   "unseen_loss": 0.09316239316239316,
+   "unseen_rank_median": 0.9791847354726799
+  }
+ }
+}

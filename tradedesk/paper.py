@@ -103,6 +103,10 @@ def roster(state_dir):
 
 
 def save_roster(state_dir, books):
+    from . import freeze as FZ
+    bad = FZ.changed(state_dir, books)
+    if bad:
+        raise ValueError("frozen settings cannot be changed: %s. Add a new account instead" % ", ".join(bad))
     p = _roster_path(state_dir)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p + ".tmp", "w", encoding="utf-8") as f:
