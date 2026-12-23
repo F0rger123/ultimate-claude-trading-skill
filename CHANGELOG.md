@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23 (night): UT Bot checked against the original script
+
+- The published "UT Bot Alerts" code was read on TradingView (defaults: key 1, ATR 10, Heikin Ashi off). Its rules were written out separately and compared with `indicators.ut_bot` on BTC, ETH and SOL at 5m, 15m, 30m and 1h, keys 1 to 3, with and without Heikin Ashi: 205,482 signals, none different. The Dec 22 results stand.
+- UT Bot inside the breakout versions, 4 years with fees (`research/ut_bot_breakouts.py`). Default key 1 loses 24-29% a year. Key 3 is close to Supertrend: +28.7% against +23.9% on plain breakouts, +41.7% against +45.6% with weekdays and stop 2.0, but only +3% and +7% in its weakest year (Supertrend: +17% and +27%). No account changed.
+
 ## 2026-12-23 (evening): leaning with the market, weekday breakouts
 
 - Owner's idea: read bull or bear from the daily chart, then trade mostly longs or mostly shorts. `research/regime_test.py` tests 8 daily signals.
