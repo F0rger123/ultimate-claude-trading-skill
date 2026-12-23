@@ -1,6 +1,12 @@
 # Changelog
 
 
+## 2026-12-22 (later): UT Bot Alerts tested
+
+- The owner thinks their TradingView indicator was UT Bot Alerts. Added as signal kinds `ut_bot` and `ut_bot_ha` (Heikin Ashi), written from its published rules, not yet compared with the original script on a chart. No running account changed.
+- `research/ut_bot_test.py`, 4 years with fees, 8 signals in 3 setups (`reports/luck/ut_bot.json`). With the top filters: Supertrend 14 +50.7% a year, Supertrend 10 +35.2%, best UT Bot (key 3, Heikin Ashi) +30.8%, UT Bot at its default key 1 -10.6%. Without filters every signal lost 56-71% a year. The best UT Bot setting is picked after the fact, so its number is flattered.
+- `research/paper_run_in_context.py`: the original version is up 51% on paper since Nov 9 (135 trades). In the 32 earlier 43-day periods, each started fresh, it lost in 29 and its best was +19.5%.
+
 ## 2026-12-22: luck test, overfitting test, frozen settings
 
 - `research/luck_test.py`: 1,154 versions of the owner's method over 4 years with fees. Results in `reports/luck/luck.json`.

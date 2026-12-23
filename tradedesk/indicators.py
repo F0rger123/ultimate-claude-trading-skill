@@ -97,6 +97,27 @@ def supertrend(h, l, c, n=10, mult=3.0):
     return dirs
 
 
+def ut_bot(h, l, c, n=10, key=1.0, o=None):
+    """UT Bot Alerts (free TradingView script): an ATR trailing stop on the close. +1 above the stop, -1 below.
+    `key` is its "Key Value" (ATR multiple), `n` its ATR period. Pass opens to use Heikin Ashi closes."""
+    a = atr(h, l, c, n)
+    src = c if o is None else [(o[i] + h[i] + l[i] + c[i]) / 4 for i in range(len(c))]
+    out = [None] * len(c)
+    stop = None
+    for i in range(len(c)):
+        if a[i] is None:
+            continue
+        x, loss = src[i], key * a[i]
+        if stop is None:
+            stop = x - loss
+        elif x > stop:
+            stop = max(stop, x - loss) if src[i - 1] > stop else x - loss
+        else:
+            stop = min(stop, x + loss) if src[i - 1] < stop else x + loss
+        out[i] = 1 if x > stop else -1
+    return out
+
+
 def ema_cross_dir(c, fast=9, slow=21):
     f, s = ema(c, fast), ema(c, slow)
     return [None if f[i] is None or s[i] is None else (1 if f[i] > s[i] else -1) for i in range(len(c))]
@@ -110,6 +131,8 @@ def signal_line(h, l, c, kind="supertrend", **kw):
     """
     if kind == "supertrend":
         return supertrend(h, l, c, kw.get("n", 10), kw.get("mult", 3.0))
+    if kind in ("ut_bot", "ut_bot_ha"):
+        return ut_bot(h, l, c, kw.get("n", 10), kw.get("mult", 1.0), kw.get("o") if kind == "ut_bot_ha" else None)
     if kind == "ema_cross":
         return ema_cross_dir(c, kw.get("fast", 9), kw.get("slow", 21))
     raise ValueError("unknown signal kind %s" % kind)

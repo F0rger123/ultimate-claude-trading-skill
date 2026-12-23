@@ -137,14 +137,14 @@ class MTFQuick(Strategy):
         for g in self.tfs:
             f = m.frame(g)
             self.sig[g] = f.memo(("sig", p["kind"], p["st_n"], p["st_mult"]), lambda f=f: I.signal_line(
-                f.h, f.l, f.c, p["kind"], n=p["st_n"], mult=p["st_mult"]))
+                f.h, f.l, f.c, p["kind"], n=p["st_n"], mult=p["st_mult"], o=f.o))
         extra = {int(p.get("exit_tf", M15) or M15)}
         if p.get("chop_mode"):
             extra |= {H4, H1}
         for g in extra - set(self.sig):
             f = m.frame(g)
             self.sig[g] = f.memo(("sig", p["kind"], p["st_n"], p["st_mult"]), lambda f=f: I.signal_line(
-                f.h, f.l, f.c, p["kind"], n=p["st_n"], mult=p["st_mult"]))
+                f.h, f.l, f.c, p["kind"], n=p["st_n"], mult=p["st_mult"], o=f.o))
         if p.get("chop_mode"):
             h = self.sig[H1]
             self.flips = m.frame(H1).memo(("flips24", p["kind"], p["st_n"], p["st_mult"]), lambda: [

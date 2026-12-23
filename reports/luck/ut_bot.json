@@ -1,0 +1,290 @@
+[
+ {
+  "setup": "original",
+  "signal": "Supertrend 10x3",
+  "yearly": -61.5,
+  "years_old_to_new": [
+   -86.2,
+   -62.5,
+   -44.7,
+   -23.3
+  ],
+  "trades": 2858
+ },
+ {
+  "setup": "original",
+  "signal": "Supertrend 14x3",
+  "yearly": -59.0,
+  "years_old_to_new": [
+   -82.6,
+   -66.4,
+   -44.6,
+   -12.2
+  ],
+  "trades": 2973
+ },
+ {
+  "setup": "original",
+  "signal": "UT Bot key 1",
+  "yearly": -70.8,
+  "years_old_to_new": [
+   -99.3,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "trades": 2368
+ },
+ {
+  "setup": "original",
+  "signal": "UT Bot key 1, Heikin Ashi",
+  "yearly": -68.1,
+  "years_old_to_new": [
+   -98.9,
+   0.0,
+   1.7,
+   -8.9
+  ],
+  "trades": 1969
+ },
+ {
+  "setup": "original",
+  "signal": "UT Bot key 2",
+  "yearly": -66.3,
+  "years_old_to_new": [
+   -97.7,
+   -30.5,
+   8.3,
+   -25.1
+  ],
+  "trades": 2158
+ },
+ {
+  "setup": "original",
+  "signal": "UT Bot key 2, Heikin Ashi",
+  "yearly": -66.8,
+  "years_old_to_new": [
+   -92.8,
+   -58.2,
+   -17.5,
+   -51.1
+  ],
+  "trades": 2677
+ },
+ {
+  "setup": "original",
+  "signal": "UT Bot key 3",
+  "yearly": -62.8,
+  "years_old_to_new": [
+   -89.7,
+   -65.4,
+   -27.9,
+   -25.8
+  ],
+  "trades": 2675
+ },
+ {
+  "setup": "original",
+  "signal": "UT Bot key 3, Heikin Ashi",
+  "yearly": -55.8,
+  "years_old_to_new": [
+   -74.0,
+   -59.7,
+   -42.4,
+   -36.7
+  ],
+  "trades": 2843
+ },
+ {
+  "setup": "top filters",
+  "signal": "Supertrend 10x3",
+  "yearly": 35.2,
+  "years_old_to_new": [
+   50.7,
+   -8.8,
+   18.5,
+   104.8
+  ],
+  "trades": 232
+ },
+ {
+  "setup": "top filters",
+  "signal": "Supertrend 14x3",
+  "yearly": 50.7,
+  "years_old_to_new": [
+   58.0,
+   17.7,
+   21.5,
+   128.6
+  ],
+  "trades": 222
+ },
+ {
+  "setup": "top filters",
+  "signal": "UT Bot key 1",
+  "yearly": -10.6,
+  "years_old_to_new": [
+   -9.3,
+   -2.2,
+   -15.9,
+   -14.3
+  ],
+  "trades": 261
+ },
+ {
+  "setup": "top filters",
+  "signal": "UT Bot key 1, Heikin Ashi",
+  "yearly": -4.1,
+  "years_old_to_new": [
+   -11.0,
+   -7.1,
+   -11.4,
+   15.4
+  ],
+  "trades": 284
+ },
+ {
+  "setup": "top filters",
+  "signal": "UT Bot key 2",
+  "yearly": 12.1,
+  "years_old_to_new": [
+   -3.2,
+   11.1,
+   14.5,
+   28.3
+  ],
+  "trades": 303
+ },
+ {
+  "setup": "top filters",
+  "signal": "UT Bot key 2, Heikin Ashi",
+  "yearly": 9.0,
+  "years_old_to_new": [
+   -2.8,
+   -2.2,
+   12.0,
+   32.4
+  ],
+  "trades": 262
+ },
+ {
+  "setup": "top filters",
+  "signal": "UT Bot key 3",
+  "yearly": 10.3,
+  "years_old_to_new": [
+   19.2,
+   0.4,
+   1.0,
+   22.4
+  ],
+  "trades": 238
+ },
+ {
+  "setup": "top filters",
+  "signal": "UT Bot key 3, Heikin Ashi",
+  "yearly": 30.8,
+  "years_old_to_new": [
+   37.7,
+   5.1,
+   14.6,
+   76.4
+  ],
+  "trades": 188
+ },
+ {
+  "setup": "safe + quiet",
+  "signal": "Supertrend 10x3",
+  "yearly": 5.5,
+  "years_old_to_new": [
+   -16.7,
+   -19.8,
+   25.5,
+   48.1
+  ],
+  "trades": 404
+ },
+ {
+  "setup": "safe + quiet",
+  "signal": "Supertrend 14x3",
+  "yearly": 2.5,
+  "years_old_to_new": [
+   -21.4,
+   -16.6,
+   24.8,
+   34.8
+  ],
+  "trades": 427
+ },
+ {
+  "setup": "safe + quiet",
+  "signal": "UT Bot key 1",
+  "yearly": -27.5,
+  "years_old_to_new": [
+   -38.4,
+   -28.5,
+   -0.6,
+   -36.8
+  ],
+  "trades": 1088
+ },
+ {
+  "setup": "safe + quiet",
+  "signal": "UT Bot key 1, Heikin Ashi",
+  "yearly": -16.0,
+  "years_old_to_new": [
+   -17.4,
+   -13.1,
+   -12.9,
+   -20.5
+  ],
+  "trades": 771
+ },
+ {
+  "setup": "safe + quiet",
+  "signal": "UT Bot key 2",
+  "yearly": 6.6,
+  "years_old_to_new": [
+   -23.7,
+   10.2,
+   7.2,
+   43.2
+  ],
+  "trades": 558
+ },
+ {
+  "setup": "safe + quiet",
+  "signal": "UT Bot key 2, Heikin Ashi",
+  "yearly": 2.1,
+  "years_old_to_new": [
+   -10.1,
+   -3.4,
+   9.2,
+   14.5
+  ],
+  "trades": 454
+ },
+ {
+  "setup": "safe + quiet",
+  "signal": "UT Bot key 3",
+  "yearly": -0.5,
+  "years_old_to_new": [
+   -22.4,
+   -8.4,
+   11.4,
+   23.8
+  ],
+  "trades": 411
+ },
+ {
+  "setup": "safe + quiet",
+  "signal": "UT Bot key 3, Heikin Ashi",
+  "yearly": -0.2,
+  "years_old_to_new": [
+   -6.6,
+   -5.1,
+   -4.7,
+   17.3
+  ],
+  "trades": 349
+ }
+]
