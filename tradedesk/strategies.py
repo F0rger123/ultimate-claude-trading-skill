@@ -66,7 +66,8 @@ class Strategy:
         parameter is set: adx_min (Wilder ADX14 on tf), min_atr_frac (ATR14/close on tf),
         daily_fast_ema (daily EMA n above/below daily EMA50 in the trade's direction), weekday_only
         (Monday 00:00 to Friday 16:00 New York, winter offset), trend_gate_h (EMA50 vs EMA200 on that many
-        hours, 4 or 24, must agree with the trade), side_only (1 = only buys, -1 = only shorts)."""
+        hours, 4 or 24, must agree with the trade), side_only (1 = only buys, -1 = only shorts),
+        range_break_d (buy only above the highest price of the last n closed days, short only below the lowest)."""
         p, m = self.p, self.m
         if p.get("side_only") and side != p["side_only"]:
             return False
@@ -97,6 +98,13 @@ class Strategy:
             e200 = f.memo(("ema", 200), lambda: I.ema(f.c, 200))
             x, y = m.at(g, e50, i), m.at(g, e200, i)
             if x is None or y is None or (x - y) * side <= 0:
+                return False
+        if p.get("range_break_d"):
+            f, n = m.frame(86400), int(p["range_break_d"])
+            top = f.memo(("top", n), lambda: [None if k < n - 1 else max(f.h[k - n + 1:k + 1]) for k in range(len(f.h))])
+            low = f.memo(("low", n), lambda: [None if k < n - 1 else min(f.l[k - n + 1:k + 1]) for k in range(len(f.l))])
+            x = m.at(86400, top if side > 0 else low, i)
+            if x is None or (m.b.c[i] - x) * side <= 0:
                 return False
         if p.get("weekday_only"):
             t = m.b.t[i] + m.base
@@ -130,7 +138,7 @@ class MTFQuick(Strategy):
     # one-change improvements the study may test as "v2" (research bank 2026-11-13); never the defaults
     improve = {"adx_min": [20, 25, 30], "weekday_only": [1], "exit_confirm": [2, 3], "vol_k": [1.3, 1.5, 1.8],
                "trend_gate_h": [4, 24], "min_atr_frac": [0.003, 0.005], "stop_atr": [2.5, 3.5],
-               "entry_confirm": [2, 3], "exit_tf": [1800, 3600], "chop_mode": [1]}
+               "entry_confirm": [2, 3], "exit_tf": [1800, 3600], "chop_mode": [1], "range_break_d": [10, 20]}
     tfs = (H1, M30, M15, M5)
 
     def prepare(self):

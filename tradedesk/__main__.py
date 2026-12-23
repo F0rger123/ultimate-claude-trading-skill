@@ -84,12 +84,13 @@ def main(argv=None):
                 replace=[x.strip() for x in a.replace.split(",") if x.strip()] or None)
     elif a.cmd == "frozen":
         from . import freeze as FZ
-        r = FZ.check(a.state)
-        print("frozen %s, %.1f days ago; settings changed since: %s" % (
-            time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(r["frozen_at"])), r["days"], ", ".join(r["changed"]) or "none"))
-        for x in r["accounts"]:
-            print("%s %-52s %+7.2f%%  %3d closed, %d open" % ("*" if x["main"] else " ", x["name"], x["pct"], x["closed"], x["open"]))
-        print("* main account: no verdict before %d closed trades" % r["min_trades"])
+        for tag in FZ.tags(a.state):
+            r = FZ.check(a.state, tag=tag)
+            print("frozen %s, %.1f days ago; settings changed since: %s" % (
+                time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(r["frozen_at"])), r["days"], ", ".join(r["changed"]) or "none"))
+            for x in r["accounts"]:
+                print("%s %-52s %+7.2f%%  %3d closed, %d open" % ("*" if x["main"] else " ", x["name"], x["pct"], x["closed"], x["open"]))
+            print("* main account: no verdict before %d closed trades" % r["min_trades"])
     elif a.cmd == "longterm":
         from . import imports as IM
         IM.refresh_longterm(a.state)

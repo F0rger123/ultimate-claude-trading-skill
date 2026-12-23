@@ -39,6 +39,7 @@ PHRASE = {
     "st_mult": "SuperTrend sensitivity {v}",
     "tgt_r": "profit target {v}R",
     "daily_fast_ema": "the daily trend must agree (daily EMA {v} above or below EMA 50)",
+    "range_break_d": "only trades when price breaks out of its last {v} days' range",
     "lo": "dip threshold RSI {v}",
 }
 

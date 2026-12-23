@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-23 (later): one-change ideas, breakout account, forward tests
+
+- `research/idea_test.py`: small one-rule changes to the owner's method, 4 years with fees, each year fresh. Every idea is compared with 24 coin-flip filters, because dropping trades from a losing strategy always looks like an improvement. The pass rule was written before the results: better than its base in both halves, better than every coin flip, and at least 15% a year. About 170 tests in three rounds.
+- **Best find: only trade when price breaks out of its last 10 or 20 days' range.** Alone it takes the original from -83% a year to about +9%. With the exit on the 30-minute signal as well: 10 days +23.9% a year (+32/+24/+17/+22, last year first, worst drop 29%), 20 days +25.6%. Lengths from 7 to 30 days made +16% to +26%. Found after many tests, so partly luck; the forward test decides.
+- Nothing beat the filtered Supertrend 14 version (+51.6% a year); adding rules to it did not help.
+- **Shorts only, backtested** (`research/shorts_test.py`): 32 fresh 43-day stretches, 4 winners, median -11.1%. It won 3 of 5 when coins fell more than 20%, and 1 of the other 27. Before fees it was already slightly negative.
+- New engine rule `range_break_d`, also added to the lab's list, so the weekly self-study can try it. New paper account "breakouts only (10-day range)". Longs only is back for reference.
+- Forward tests: `freeze` now supports later accounts (`frozen-sides.json`, `frozen-break10.json`). The first freeze is untouched.
+- Bug fixed during the work: round 2's coin-flip filters skipped the breakout rule. Rerun; the same versions still passed.
+
 ## 2026-12-23: losing accounts reviewed, longs-only retired
 
 - Retired at the owner's request ("cut off the losing strategies"): the original method with longs only. It was down 15.5% since Nov 9 and lost in each of the last 4 years with fees (about -51% a year). Shorts-only stays as the comparison, although it also lost in all 4 years.

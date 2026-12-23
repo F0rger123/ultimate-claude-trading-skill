@@ -31,6 +31,17 @@ class Freeze(unittest.TestCase):
         with open(FZ.path(self.d), encoding="utf-8") as f:
             self.assertEqual(json.load(f)["main"], "pb_a")
 
+    def test_later_accounts_get_their_own_freeze(self):
+        new = dict(self.books[0], id="pb_c", name="C", params={"side_only": -1})
+        PA.save_roster(self.d, self.books + [new])
+        FZ.freeze(self.d, "pb_c", now=2000000, tag="shorts", ids={"pb_c"})
+        self.assertEqual(FZ.tags(self.d), ["shorts", ""])
+        self.assertEqual(list(FZ.load(self.d, "shorts")["books"]), ["pb_c"])
+        self.assertEqual(FZ.load(self.d)["main"], "pb_a")
+        for bad in (dict(new, params={}), dict(self.books[0], params={})):  # both freezes still hold
+            with self.assertRaises(ValueError):
+                PA.save_roster(self.d, [bad])
+
 
 if __name__ == "__main__":
     unittest.main()
