@@ -44,6 +44,8 @@ PHRASE = {
 
 
 def phrase(k, v):
+    if k == "side_only" and v:
+        return "only buys, never shorts" if v > 0 else "only shorts, never buys"
     t = PHRASE.get(k)
     if not t:
         return "%s %s" % (k.replace("_", " "), v)

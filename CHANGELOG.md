@@ -1,6 +1,11 @@
 # Changelog
 
 
+## 2026-12-22 (evening): shorts-only and longs-only accounts
+
+- New optional entry filter `side_only` (1 = only buys, -1 = only shorts). Two paper accounts added at the owner's request: the original method with shorts only and with longs only, replayed from the desk's first day and kept out of the weekly shake-up. Supertrend stays the signal.
+- `research/side_test.py`, each year fresh with fees, last year first. Original: shorts only -40/-64/-68/-80%, longs only -53/-70/-32/-41%. Supertrend 14: both sides +127/+22/+21/+58% (51.6% a year), longs only +22/+24/+18/+40% (25.9%), shorts only +85/-1/+1/+13% (20.0%).
+
 ## 2026-12-22 (later): UT Bot Alerts tested
 
 - The owner thinks their TradingView indicator was UT Bot Alerts. Added as signal kinds `ut_bot` and `ut_bot_ha` (Heikin Ashi), written from its published rules, not yet compared with the original script on a chart. No running account changed.

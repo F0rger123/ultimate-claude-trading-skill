@@ -66,8 +66,10 @@ class Strategy:
         parameter is set: adx_min (Wilder ADX14 on tf), min_atr_frac (ATR14/close on tf),
         daily_fast_ema (daily EMA n above/below daily EMA50 in the trade's direction), weekday_only
         (Monday 00:00 to Friday 16:00 New York, winter offset), trend_gate_h (EMA50 vs EMA200 on that many
-        hours, 4 or 24, must agree with the trade)."""
+        hours, 4 or 24, must agree with the trade), side_only (1 = only buys, -1 = only shorts)."""
         p, m = self.p, self.m
+        if p.get("side_only") and side != p["side_only"]:
+            return False
         if p.get("adx_min"):
             f = m.frame(tf)
             a = f.memo(("adx", 14), lambda: I.adx(f.h, f.l, f.c, 14))[0]
