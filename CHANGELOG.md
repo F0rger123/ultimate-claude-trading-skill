@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-23 (night): does the method prefer a coin?
+
+- Owner's question: the top accounts seem to earn mostly on Bitcoin. True since Nov 9: 50.7 of the original's 49.2 points came from BTC (ETH -2.1, SOL +0.6), and 35.5 of those from three shorts.
+- `research/coin_test.py` runs six versions on one coin at a time, 4 separate years per set, with fees (`reports/luck/coins.json`). For the original, BTC was the worst of the three coins in both 2018-2022 (-63% a year) and 2022-2026 (-59%). It lost on every coin in every set.
+- For the weekday breakout version with the 4-hour trend, BTC was the steadiest: +16.0% a year in 2018-2022 and +20.3% in 2022-2026, 6 of 8 years up. ETH was +20.0% in the later set and -0.6% in the earlier one. LTC was +5.0% and -6.9%; LINK and AVAX lost.
+- No account added: a BTC-only copy would take the same BTC trades the account already takes, and its by-coin split already measures them forward.
+
 ## 2026-12-23 (late): 27 more small changes, and an exam on unused prices
 
 - The usual four years (BTC, ETH, SOL since Dec 2022) have been searched too often to prove anything new. `research/fresh_test.py` therefore adds two sets no earlier test had touched: BTC, ETH and LTC from Dec 2018 to Dec 2022, and LTC, LINK and AVAX from Dec 2022 to Dec 2026. The pass rule was written before the results. Results in `reports/luck/fresh.json`.
