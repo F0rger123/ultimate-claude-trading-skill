@@ -138,7 +138,7 @@ class MTFQuick(Strategy):
     # one-change improvements the study may test as "v2" (research bank 2026-11-13); never the defaults
     improve = {"adx_min": [20, 25, 30], "weekday_only": [1], "exit_confirm": [2, 3], "vol_k": [1.3, 1.5, 1.8],
                "trend_gate_h": [4, 24], "min_atr_frac": [0.003, 0.005], "stop_atr": [2.5, 3.5],
-               "entry_confirm": [2, 3], "exit_tf": [1800, 3600], "chop_mode": [1], "range_break_d": [10, 20]}
+               "entry_confirm": [2, 3], "exit_tf": [1800, 3600], "chop_mode": [1], "range_break_d": [10, 20], "lean_days": [30]}
     tfs = (H1, M30, M15, M5)
 
     def prepare(self):
@@ -193,7 +193,17 @@ class MTFQuick(Strategy):
         if not a or not self.gates_ok(i, s, H1):
             return None
         c = self.m.b.c[i]
-        return {"side": s, "stop": c - s * self.p["stop_atr"] * a, "target": None}
+        sig = {"side": s, "stop": c - s * self.p["stop_atr"] * a, "target": None}
+        if self.p.get("lean_days") and self.market_side(i) != s:
+            sig["size_mult"] = float(self.p.get("lean_size", 0.5))  # against the bigger move: a smaller bet
+        return sig
+
+    def market_side(self, i):
+        """Owner's idea (2026-12-23), lean with the market: 1 if the coin is up over the last lean_days closed
+        days, -1 if down, 0 if there is not enough history yet."""
+        f, n = self.m.frame(86400), int(self.p["lean_days"])
+        j = self.m.maps[86400][i]
+        return 0 if j < n else (1 if f.c[j] > f.c[j - n] else -1)
 
     def exit(self, i, pos):
         n = int(self.p.get("exit_confirm", 1) or 1)

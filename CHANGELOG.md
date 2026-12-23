@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-23 (evening): leaning with the market, weekday breakouts
+
+- Owner's idea: read bull or bear from the daily chart, then trade mostly longs or mostly shorts. `research/regime_test.py` tests 8 daily signals.
+- **As a forecast they are close to a coin toss.** Since Dec 2022 on BTC, ETH and SOL the call was right about 49-51% of the time for the next day, and 40-51% for the next 30 days. The golden cross was the worst.
+- **As a lean it helps a little.** Trading only with the signal, or half size against it, was tried on three versions against compasses that flip at random. On the breakout version one of 24 combinations passed: half size against the coin's 30-day direction, +27.5% a year against +23.9%. On Supertrend 14 the gains were about one point or less. It never rescued the original.
+- **More small changes to the breakout version** (26 tried): weekdays only passed (+35.8% a year, better in all 4 years) and stop 2.0 passed (+32.2%). Together: +45.6% a year (+54/+29/+27/+79, worst drop 26%). Weekdays plus the 30-day lean: +36.7% (+47/+26/+30/+45, worst drop 23%).
+- New engine rules `lean_days` and `lean_size`, also on the lab's list. Two new paper accounts, each with its own freeze: "breakouts, leaning with the market" and "breakouts, weekdays, stop 2.0".
+- About 300 combinations were tried in all today on the same four years, so expect live results below these numbers.
+
 ## 2026-12-23 (later): one-change ideas, breakout account, forward tests
 
 - `research/idea_test.py`: small one-rule changes to the owner's method, 4 years with fees, each year fresh. Every idea is compared with 24 coin-flip filters, because dropping trades from a losing strategy always looks like an improvement. The pass rule was written before the results: better than its base in both halves, better than every coin flip, and at least 15% a year. About 170 tests in three rounds.

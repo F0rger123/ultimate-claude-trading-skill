@@ -40,6 +40,7 @@ PHRASE = {
     "tgt_r": "profit target {v}R",
     "daily_fast_ema": "the daily trend must agree (daily EMA {v} above or below EMA 50)",
     "range_break_d": "only trades when price breaks out of its last {v} days' range",
+    "lean_days": "bets half as much against the coin's {v}-day direction",
     "lo": "dip threshold RSI {v}",
 }
 
