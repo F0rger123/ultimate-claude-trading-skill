@@ -1,0 +1,971 @@
+{
+ "names": {
+  "pb_fast_mtf": "Fast: 4-timeframe alignment (5m)",
+  "pb_mtf_chop_trend_wide": "Your method \u00b7 chop rules + 4h trend + wide stop",
+  "pb_4h_atr_trailing_trend": "4h ATR trailing trend",
+  "pb_4h_volume_confirmed_donchian": "4h volume-confirmed Donchian",
+  "pb_weekday_hourly_channel_breakout": "Weekday hourly channel breakout",
+  "pb_mtf_quick_261116": "Fast: 4-timeframe alignment (5m) v2",
+  "pb_mtf_v2_chop": "Your method v2 + chop rules",
+  "pb_mtf_v2_exit2": "Your method v2 + 2-bar exit",
+  "pb_mtf_quick_261123": "Your method \u00b7 safe spin-off (strong trends only)",
+  "pb_mtf_chop_adx30": "Your method \u00b7 chop + 4h trend + stop 2.5 + strong trend only",
+  "pb_mtf_chop_exit2_adx30": "Your method \u00b7 chop + wide stop + 2-bar exit + strong trend only",
+  "pb_mtf_x2a30_quiet": "Your method \u00b7 strong trend + 2-bar exit + skip quiet markets",
+  "pb_mtf_safe_quiet": "Your method \u00b7 safe spin-off + skip quiet markets",
+  "pb_mtf_x2a30_wkday": "Your method \u00b7 strong trend + 2-bar exit, weekdays only",
+  "pb_mtf_a30_quiet": "Your method \u00b7 strong trend + stop 2.5 + skip quiet markets",
+  "pb_mtf_a30_wkday": "Your method \u00b7 strong trend + stop 2.5, weekdays only",
+  "pb_mtf_a30_pause": "Your method \u00b7 strong trend + stop 2.5 + pause after 2 stops",
+  "pb_mtf_safe_quiet_trail": "Your method \u00b7 safe spin-off + skip quiet + wide trailing stop",
+  "pb_mtf_x2a30_quiet_be": "Your method \u00b7 strong trend + 2-bar exit + skip quiet + break-even stop",
+  "pb_mtf_st14": "Your method \u00b7 sturdy (Supertrend 14)",
+  "pb_mtf_st14_stop2": "Your method \u00b7 sturdy + tighter stop 2.0",
+  "pb_imp_quiet_break_v2_weekdays": "Quiet Break v2 Weekdays",
+  "pb_4h_atr_trail_stop25": "4h ATR trailing \u00b7 stop 2.5",
+  "pb_4h_atr_trail_wkday": "4h ATR trailing \u00b7 weekdays only",
+  "pb_4h_atr_trail_slow": "4h ATR trailing \u00b7 slower (16-bar high, stop 3.5)",
+  "pb_mtf_shorts": "Your method \u00b7 shorts only",
+  "pb_mtf_longs": "Your method \u00b7 longs only",
+  "pb_mtf_break10": "Your method \u00b7 breakouts only (10-day range)",
+  "pb_mtf_break_lean": "Your method \u00b7 breakouts, leaning with the market",
+  "pb_mtf_break_wkday": "Your method \u00b7 breakouts, weekdays, stop 2.0",
+  "pb_mtf_break_4h": "Your method \u00b7 breakouts, weekdays, 4-hour trend"
+ },
+ "dev": {
+  "pb_fast_mtf": {
+   "yr": -83.1,
+   "drop": 99.9,
+   "years": [
+    -86.2,
+    -82.8,
+    -88.4,
+    -70.6
+   ]
+  },
+  "pb_mtf_chop_trend_wide": {
+   "yr": 4.3,
+   "drop": 47.1,
+   "years": [
+    44.1,
+    -27.2,
+    3.4,
+    9.0
+   ]
+  },
+  "pb_4h_atr_trailing_trend": {
+   "yr": 35.0,
+   "drop": 20.7,
+   "years": [
+    49.4,
+    28.5,
+    18.6,
+    46.0
+   ]
+  },
+  "pb_4h_volume_confirmed_donchian": {
+   "yr": 22.6,
+   "drop": 18.0,
+   "years": [
+    43.5,
+    11.7,
+    8.6,
+    29.7
+   ]
+  },
+  "pb_weekday_hourly_channel_breakout": {
+   "yr": 3.9,
+   "drop": 37.8,
+   "years": [
+    -14.3,
+    -8.4,
+    8.0,
+    37.6
+   ]
+  },
+  "pb_mtf_quick_261116": {
+   "yr": 3.5,
+   "drop": 56.2,
+   "years": [
+    -9.1,
+    -28.4,
+    5.8,
+    66.9
+   ]
+  },
+  "pb_mtf_v2_chop": {
+   "yr": -0.7,
+   "drop": 62.2,
+   "years": [
+    -25.4,
+    -27.0,
+    14.6,
+    55.6
+   ]
+  },
+  "pb_mtf_v2_exit2": {
+   "yr": 3.0,
+   "drop": 57.2,
+   "years": [
+    -11.8,
+    -28.0,
+    7.8,
+    64.1
+   ]
+  },
+  "pb_mtf_quick_261123": {
+   "yr": 13.6,
+   "drop": 29.3,
+   "years": [
+    19.3,
+    -18.1,
+    22.1,
+    39.5
+   ]
+  },
+  "pb_mtf_chop_adx30": {
+   "yr": 24.9,
+   "drop": 32.7,
+   "years": [
+    36.8,
+    -14.1,
+    15.2,
+    79.7
+   ]
+  },
+  "pb_mtf_chop_exit2_adx30": {
+   "yr": 19.2,
+   "drop": 25.0,
+   "years": [
+    16.8,
+    2.8,
+    18.2,
+    42.3
+   ]
+  },
+  "pb_mtf_x2a30_quiet": {
+   "yr": 15.3,
+   "drop": 33.7,
+   "years": [
+    -4.1,
+    -0.1,
+    22.8,
+    50.4
+   ]
+  },
+  "pb_mtf_safe_quiet": {
+   "yr": 5.2,
+   "drop": 48.6,
+   "years": [
+    -16.8,
+    -19.4,
+    24.0,
+    47.1
+   ]
+  },
+  "pb_mtf_x2a30_wkday": {
+   "yr": 26.8,
+   "drop": 22.5,
+   "years": [
+    26.6,
+    7.5,
+    21.2,
+    56.8
+   ]
+  },
+  "pb_mtf_a30_quiet": {
+   "yr": 19.6,
+   "drop": 41.5,
+   "years": [
+    5.3,
+    -12.7,
+    19.0,
+    87.2
+   ]
+  },
+  "pb_mtf_a30_wkday": {
+   "yr": 35.7,
+   "drop": 28.3,
+   "years": [
+    50.6,
+    -6.6,
+    18.0,
+    104.5
+   ]
+  },
+  "pb_mtf_a30_pause": {
+   "yr": 27.3,
+   "drop": 30.5,
+   "years": [
+    36.8,
+    -11.8,
+    15.5,
+    88.2
+   ]
+  },
+  "pb_mtf_safe_quiet_trail": {
+   "yr": 13.0,
+   "drop": 41.6,
+   "years": [
+    -2.6,
+    -17.1,
+    30.2,
+    55.3
+   ]
+  },
+  "pb_mtf_x2a30_quiet_be": {
+   "yr": 9.8,
+   "drop": 34.4,
+   "years": [
+    -5.8,
+    -18.4,
+    21.5,
+    55.6
+   ]
+  },
+  "pb_mtf_st14": {
+   "yr": 51.6,
+   "drop": 22.2,
+   "years": [
+    57.8,
+    20.5,
+    22.2,
+    127.1
+   ]
+  },
+  "pb_mtf_st14_stop2": {
+   "yr": 59.6,
+   "drop": 23.0,
+   "years": [
+    75.1,
+    24.2,
+    23.6,
+    141.5
+   ]
+  },
+  "pb_imp_quiet_break_v2_weekdays": {
+   "yr": 30.6,
+   "drop": 16.8,
+   "years": [
+    54.7,
+    16.1,
+    36.5,
+    18.6
+   ]
+  },
+  "pb_4h_atr_trail_stop25": {
+   "yr": 39.5,
+   "drop": 20.2,
+   "years": [
+    52.8,
+    41.3,
+    24.1,
+    41.4
+   ]
+  },
+  "pb_4h_atr_trail_wkday": {
+   "yr": 33.2,
+   "drop": 16.3,
+   "years": [
+    47.0,
+    19.3,
+    12.9,
+    59.3
+   ]
+  },
+  "pb_4h_atr_trail_slow": {
+   "yr": 29.9,
+   "drop": 18.3,
+   "years": [
+    45.5,
+    21.7,
+    17.8,
+    36.4
+   ]
+  },
+  "pb_mtf_shorts": {
+   "yr": -65.4,
+   "drop": 99.2,
+   "years": [
+    -79.6,
+    -67.7,
+    -63.9,
+    -40.1
+   ]
+  },
+  "pb_mtf_longs": {
+   "yr": -51.0,
+   "drop": 94.8,
+   "years": [
+    -40.8,
+    -32.4,
+    -69.6,
+    -52.6
+   ]
+  },
+  "pb_mtf_break10": {
+   "yr": 23.9,
+   "drop": 27.6,
+   "years": [
+    21.9,
+    17.4,
+    24.5,
+    32.4
+   ]
+  },
+  "pb_mtf_break_lean": {
+   "yr": 36.7,
+   "drop": 20.5,
+   "years": [
+    45.1,
+    30.4,
+    25.8,
+    46.8
+   ]
+  },
+  "pb_mtf_break_wkday": {
+   "yr": 45.6,
+   "drop": 21.8,
+   "years": [
+    78.8,
+    26.5,
+    29.2,
+    53.8
+   ]
+  },
+  "pb_mtf_break_4h": {
+   "yr": 49.2,
+   "drop": 15.0,
+   "years": [
+    55.8,
+    46.0,
+    40.0,
+    55.8
+   ]
+  }
+ },
+ "old": {
+  "pb_fast_mtf": {
+   "yr": -84.6,
+   "drop": 99.9,
+   "years": [
+    -73.6,
+    -88.1,
+    -82.0,
+    -90.1
+   ]
+  },
+  "pb_mtf_chop_trend_wide": {
+   "yr": 8.2,
+   "drop": 44.2,
+   "years": [
+    23.8,
+    25.4,
+    -3.2,
+    -9.0
+   ]
+  },
+  "pb_4h_atr_trailing_trend": {
+   "yr": 29.1,
+   "drop": 26.9,
+   "years": [
+    37.4,
+    35.2,
+    47.4,
+    1.5
+   ]
+  },
+  "pb_4h_volume_confirmed_donchian": {
+   "yr": 33.4,
+   "drop": 15.5,
+   "years": [
+    37.7,
+    68.0,
+    30.2,
+    5.0
+   ]
+  },
+  "pb_weekday_hourly_channel_breakout": {
+   "yr": -11.7,
+   "drop": 41.8,
+   "years": [
+    -18.0,
+    -9.4,
+    11.0,
+    -26.4
+   ]
+  },
+  "pb_mtf_quick_261116": {
+   "yr": -20.5,
+   "drop": 65.7,
+   "years": [
+    -8.0,
+    -9.3,
+    -25.1,
+    -36.2
+   ]
+  },
+  "pb_mtf_v2_chop": {
+   "yr": -26.5,
+   "drop": 72.5,
+   "years": [
+    -11.5,
+    -15.8,
+    -30.8,
+    -43.3
+   ]
+  },
+  "pb_mtf_v2_exit2": {
+   "yr": -18.2,
+   "drop": 61.5,
+   "years": [
+    -8.4,
+    -4.9,
+    -19.4,
+    -36.4
+   ]
+  },
+  "pb_mtf_quick_261123": {
+   "yr": -10.2,
+   "drop": 42.7,
+   "years": [
+    -6.4,
+    -0.2,
+    -26.5,
+    -5.3
+   ]
+  },
+  "pb_mtf_chop_adx30": {
+   "yr": -5.9,
+   "drop": 55.7,
+   "years": [
+    0.1,
+    24.7,
+    -19.1,
+    -22.4
+   ]
+  },
+  "pb_mtf_chop_exit2_adx30": {
+   "yr": 5.0,
+   "drop": 39.8,
+   "years": [
+    17.0,
+    21.1,
+    -14.6,
+    0.6
+   ]
+  },
+  "pb_mtf_x2a30_quiet": {
+   "yr": 0.9,
+   "drop": 39.8,
+   "years": [
+    8.7,
+    10.9,
+    -14.6,
+    0.6
+   ]
+  },
+  "pb_mtf_safe_quiet": {
+   "yr": -6.8,
+   "drop": 41.2,
+   "years": [
+    -7.8,
+    16.8,
+    -26.5,
+    -4.7
+   ]
+  },
+  "pb_mtf_x2a30_wkday": {
+   "yr": 9.8,
+   "drop": 32.7,
+   "years": [
+    36.6,
+    16.8,
+    -20.0,
+    13.9
+   ]
+  },
+  "pb_mtf_a30_quiet": {
+   "yr": -9.7,
+   "drop": 58.8,
+   "years": [
+    -7.5,
+    14.7,
+    -19.1,
+    -22.4
+   ]
+  },
+  "pb_mtf_a30_wkday": {
+   "yr": -3.6,
+   "drop": 50.5,
+   "years": [
+    18.9,
+    10.5,
+    -25.3,
+    -12.1
+   ]
+  },
+  "pb_mtf_a30_pause": {
+   "yr": -6.3,
+   "drop": 54.9,
+   "years": [
+    -3.0,
+    27.7,
+    -20.6,
+    -21.5
+   ]
+  },
+  "pb_mtf_safe_quiet_trail": {
+   "yr": -2.2,
+   "drop": 39.5,
+   "years": [
+    -9.4,
+    30.5,
+    -23.5,
+    1.3
+   ]
+  },
+  "pb_mtf_x2a30_quiet_be": {
+   "yr": -1.1,
+   "drop": 37.9,
+   "years": [
+    6.4,
+    5.7,
+    -6.1,
+    -9.2
+   ]
+  },
+  "pb_mtf_st14": {
+   "yr": -1.3,
+   "drop": 50.4,
+   "years": [
+    11.1,
+    28.6,
+    -27.1,
+    -9.0
+   ]
+  },
+  "pb_mtf_st14_stop2": {
+   "yr": -1.5,
+   "drop": 57.2,
+   "years": [
+    13.5,
+    44.8,
+    -32.5,
+    -15.1
+   ]
+  },
+  "pb_imp_quiet_break_v2_weekdays": {
+   "yr": 23.1,
+   "drop": 16.0,
+   "years": [
+    40.5,
+    33.3,
+    26.3,
+    -3.0
+   ]
+  },
+  "pb_4h_atr_trail_stop25": {
+   "yr": 17.7,
+   "drop": 30.4,
+   "years": [
+    26.9,
+    30.1,
+    39.4,
+    -16.6
+   ]
+  },
+  "pb_4h_atr_trail_wkday": {
+   "yr": 28.3,
+   "drop": 21.6,
+   "years": [
+    41.9,
+    36.1,
+    34.9,
+    4.0
+   ]
+  },
+  "pb_4h_atr_trail_slow": {
+   "yr": 21.8,
+   "drop": 22.2,
+   "years": [
+    28.7,
+    35.4,
+    24.3,
+    1.5
+   ]
+  },
+  "pb_mtf_shorts": {
+   "yr": -72.4,
+   "drop": 99.5,
+   "years": [
+    -74.9,
+    -78.7,
+    -72.3,
+    -61.1
+   ]
+  },
+  "pb_mtf_longs": {
+   "yr": -42.2,
+   "drop": 96.3,
+   "years": [
+    28.0,
+    -50.7,
+    -21.7,
+    -77.4
+   ]
+  },
+  "pb_mtf_break10": {
+   "yr": -1.6,
+   "drop": 42.3,
+   "years": [
+    22.8,
+    -9.0,
+    3.8,
+    -19.1
+   ]
+  },
+  "pb_mtf_break_lean": {
+   "yr": 14.2,
+   "drop": 37.1,
+   "years": [
+    52.8,
+    31.2,
+    -13.0,
+    -2.4
+   ]
+  },
+  "pb_mtf_break_wkday": {
+   "yr": 5.8,
+   "drop": 44.3,
+   "years": [
+    33.2,
+    42.2,
+    -27.9,
+    -8.1
+   ]
+  },
+  "pb_mtf_break_4h": {
+   "yr": 13.6,
+   "drop": 30.4,
+   "years": [
+    66.9,
+    26.4,
+    -11.4,
+    -10.8
+   ]
+  }
+ },
+ "other": {
+  "pb_fast_mtf": {
+   "yr": -94.9,
+   "drop": 100.0,
+   "years": [
+    -94.7,
+    -97.9,
+    -81.7,
+    -96.7
+   ]
+  },
+  "pb_mtf_chop_trend_wide": {
+   "yr": -28.4,
+   "drop": 79.2,
+   "years": [
+    -16.1,
+    -41.2,
+    -38.0,
+    -14.3
+   ]
+  },
+  "pb_4h_atr_trailing_trend": {
+   "yr": 2.0,
+   "drop": 44.8,
+   "years": [
+    38.5,
+    -8.4,
+    -18.7,
+    4.8
+   ]
+  },
+  "pb_4h_volume_confirmed_donchian": {
+   "yr": 8.9,
+   "drop": 20.9,
+   "years": [
+    28.6,
+    4.5,
+    -12.1,
+    19.0
+   ]
+  },
+  "pb_weekday_hourly_channel_breakout": {
+   "yr": -40.4,
+   "drop": 91.1,
+   "years": [
+    -42.8,
+    -41.2,
+    -38.1,
+    -39.5
+   ]
+  },
+  "pb_mtf_quick_261116": {
+   "yr": -18.1,
+   "drop": 67.9,
+   "years": [
+    -33.8,
+    -44.5,
+    14.9,
+    6.4
+   ]
+  },
+  "pb_mtf_v2_chop": {
+   "yr": -15.4,
+   "drop": 61.8,
+   "years": [
+    -28.5,
+    -40.1,
+    18.5,
+    1.1
+   ]
+  },
+  "pb_mtf_v2_exit2": {
+   "yr": -17.5,
+   "drop": 67.3,
+   "years": [
+    -34.8,
+    -45.4,
+    25.6,
+    3.5
+   ]
+  },
+  "pb_mtf_quick_261123": {
+   "yr": -5.3,
+   "drop": 40.5,
+   "years": [
+    -14.9,
+    -19.6,
+    16.2,
+    1.2
+   ]
+  },
+  "pb_mtf_chop_adx30": {
+   "yr": -22.3,
+   "drop": 72.9,
+   "years": [
+    -45.1,
+    -18.3,
+    -22.4,
+    4.5
+   ]
+  },
+  "pb_mtf_chop_exit2_adx30": {
+   "yr": -14.7,
+   "drop": 58.1,
+   "years": [
+    -24.0,
+    -17.6,
+    -15.5,
+    -0.1
+   ]
+  },
+  "pb_mtf_x2a30_quiet": {
+   "yr": -14.1,
+   "drop": 56.9,
+   "years": [
+    -25.5,
+    -15.5,
+    -15.5,
+    2.2
+   ]
+  },
+  "pb_mtf_safe_quiet": {
+   "yr": -5.3,
+   "drop": 41.1,
+   "years": [
+    -15.8,
+    -19.6,
+    16.2,
+    2.4
+   ]
+  },
+  "pb_mtf_x2a30_wkday": {
+   "yr": -5.5,
+   "drop": 42.7,
+   "years": [
+    -12.7,
+    -3.6,
+    -19.5,
+    17.8
+   ]
+  },
+  "pb_mtf_a30_quiet": {
+   "yr": -21.9,
+   "drop": 72.3,
+   "years": [
+    -46.4,
+    -16.3,
+    -22.4,
+    7.1
+   ]
+  },
+  "pb_mtf_a30_wkday": {
+   "yr": -14.1,
+   "drop": 63.6,
+   "years": [
+    -32.6,
+    -4.7,
+    -29.0,
+    19.4
+   ]
+  },
+  "pb_mtf_a30_pause": {
+   "yr": -21.7,
+   "drop": 72.1,
+   "years": [
+    -44.5,
+    -16.7,
+    -25.7,
+    9.2
+   ]
+  },
+  "pb_mtf_safe_quiet_trail": {
+   "yr": -6.0,
+   "drop": 43.2,
+   "years": [
+    -21.1,
+    -17.4,
+    20.2,
+    -0.4
+   ]
+  },
+  "pb_mtf_x2a30_quiet_be": {
+   "yr": -12.3,
+   "drop": 52.0,
+   "years": [
+    -25.7,
+    -11.1,
+    -13.9,
+    3.9
+   ]
+  },
+  "pb_mtf_st14": {
+   "yr": -6.9,
+   "drop": 50.3,
+   "years": [
+    -26.8,
+    -0.6,
+    -12.6,
+    18.0
+   ]
+  },
+  "pb_mtf_st14_stop2": {
+   "yr": -12.4,
+   "drop": 58.9,
+   "years": [
+    -34.3,
+    -17.9,
+    -7.0,
+    17.4
+   ]
+  },
+  "pb_imp_quiet_break_v2_weekdays": {
+   "yr": 6.7,
+   "drop": 26.5,
+   "years": [
+    0.1,
+    -2.8,
+    27.2,
+    4.6
+   ]
+  },
+  "pb_4h_atr_trail_stop25": {
+   "yr": -6.4,
+   "drop": 51.0,
+   "years": [
+    15.8,
+    -5.8,
+    -26.3,
+    -4.5
+   ]
+  },
+  "pb_4h_atr_trail_wkday": {
+   "yr": 3.7,
+   "drop": 37.4,
+   "years": [
+    21.2,
+    0.3,
+    -19.5,
+    18.1
+   ]
+  },
+  "pb_4h_atr_trail_slow": {
+   "yr": 3.3,
+   "drop": 40.5,
+   "years": [
+    35.5,
+    -1.2,
+    -16.1,
+    1.3
+   ]
+  },
+  "pb_mtf_shorts": {
+   "yr": -82.2,
+   "drop": 99.9,
+   "years": [
+    -87.2,
+    -87.2,
+    -71.2,
+    -78.6
+   ]
+  },
+  "pb_mtf_longs": {
+   "yr": -76.0,
+   "drop": 99.7,
+   "years": [
+    -73.3,
+    -82.4,
+    -43.5,
+    -87.5
+   ]
+  },
+  "pb_mtf_break10": {
+   "yr": -34.4,
+   "drop": 89.3,
+   "years": [
+    -47.4,
+    -47.1,
+    -24.8,
+    -11.4
+   ]
+  },
+  "pb_mtf_break_lean": {
+   "yr": -23.7,
+   "drop": 76.6,
+   "years": [
+    -22.8,
+    -36.6,
+    -24.1,
+    -8.7
+   ]
+  },
+  "pb_mtf_break_wkday": {
+   "yr": -21.6,
+   "drop": 71.2,
+   "years": [
+    -24.8,
+    -32.4,
+    -17.3,
+    -10.2
+   ]
+  },
+  "pb_mtf_break_4h": {
+   "yr": -14.9,
+   "drop": 56.3,
+   "years": [
+    -24.0,
+    -24.2,
+    -8.1,
+    -0.9
+   ]
+  }
+ }
+}

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-23 (late night): a reel's five strategies, and its rule for combining them
+
+- Owner sent a reel (italian_founder): five breakout strategies on gold, dollar-yen and the S&P 500, keeping one only if net profit / worst drop of the whole mix improves. `research/stack_test.py` tests both parts on our coins.
+- **Strategies: none passed.** Four were coded, two of them also with 4x wider stops (six versions). None made money after fees on all three sets; three lose on every set. The fifth was left out because its rules are too vague to code.
+- **Combining rule: no gain.** Starting from the best account on the usual four years (weekday breakouts with the 4-hour trend, 10.9), no other account improved the mix, so the rule keeps one account. That one scored 2.1 on 2018-2022 and lost on the other coins. The accounts move together (average correlation 0.62).
+- **Side result: the slower accounts carry over best.** This is the first time every account ran on the 2018-2022 and other-coin sets. Only "4h volume-confirmed Donchian", "Quiet Break v2 Weekdays" and three versions of "4h ATR trailing" made money on all three. Yearly figures are in `reports/luck/stack.json`. They were picked out after seeing the results, so forward paper results still have to confirm them.
+- No account added or changed.
+
 ## 2026-12-23 (night): does the method prefer a coin?
 
 - Owner's question: the top accounts seem to earn mostly on Bitcoin. True since Nov 9: 50.7 of the original's 49.2 points came from BTC (ETH -2.1, SOL +0.6), and 35.5 of those from three shorts.
