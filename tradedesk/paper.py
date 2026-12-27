@@ -72,6 +72,7 @@ from . import library as LIB  # noqa: E402  strategies added from the research b
 from . import basket as BK
 from . import rules as RU  # noqa: E402
 from . import manual as MAN  # noqa: E402
+from . import combo as CB  # noqa: E402
 
 REGISTRY = {c.id: c for c in S.ALL + [S.Scalp10] + C.ALL + LIB.ALL + [BK.Basket, RU.RuleStrategy, MAN.ManualStrategy]}
 FAST_WARMUP_DAYS = 30
@@ -141,7 +142,7 @@ def retire(state_dir, book_id, reason, now=None):
 
 def names(state_dir):
     out = {b["id"]: b["name"] + " (retired)" for b in retired_books(state_dir)}
-    out.update({b["id"]: b["name"] for b in roster(state_dir)})
+    out.update({b["id"]: b["name"] for b in roster(state_dir) + CB.specs(state_dir)})
     return out
 
 
@@ -388,7 +389,8 @@ def load_book(state_dir, book_id):
         return None
     p = os.path.join(state_dir, "paper", book_id + ".json")
     if not os.path.exists(p):
-        return None
+        combo = next((c for c in CB.specs(state_dir) if c["id"] == book_id), None)
+        return CB.book(state_dir, combo) if combo else None
     with open(p, encoding="utf-8") as f:
         return json.load(f)
 
@@ -585,9 +587,10 @@ def category(spec):
     return "Short-term (5–15 min)" if spec["cadence"] == "fast" else "Other"
 
 
-def accounts(state_dir):
+def accounts(state_dir, specs=None):
+    """The phone's account list: every running account, or only `specs` (used for the combined accounts)."""
     out = []
-    for b in roster(state_dir):
+    for b in roster(state_dir) if specs is None else specs:
         bk = load_book(state_dir, b["id"])
         if not bk:
             continue
@@ -656,7 +659,7 @@ def account_detail(state_dir, book_id):
     """Everything the phone's account screen shows: explanation, settings, stats, breakdowns, study."""
     from . import explain as EX
     from . import study as ST
-    spec = next((b for b in roster(state_dir) if b["id"] == book_id), None)
+    spec = next((b for b in roster(state_dir) + CB.specs(state_dir) if b["id"] == book_id), None)
     bk = load_book(state_dir, book_id)
     if not spec or not bk:
         return None

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-27 (evening): combined accounts, and a guide to the two steadiest strategies
+
+- New `tradedesk/combo.py`: several running accounts shown as one with its own budget (`paper/combos.json`). It adds up trades its parts already make, never trades itself, and is kept out of the desk total. The same trade taken by several parts is shown once.
+- First one: "Best five, $50,000", replayed from Nov 9 as if the budget had always been split over the five slow accounts: $54,020 (+8.0%), worst drop 6.6%. The five are now protected from the weekly shake-up. The desk's own record is unchanged.
+- `docs/TWO_STRATEGIES.md`: exact rules, results, how to test fairly, what connecting real money takes, and a prompt to paste into Claude Code.
+
 ## 2026-12-27: why the desk is losing, and what would help
 
 - The desk is up 8.2% since Nov 9 and down 4.9% from its Dec 5 high. Records checked: all 827 closed trades have correct profit math and prices inside the real candles; every account's balance matches its trades within cents.

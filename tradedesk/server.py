@@ -38,7 +38,9 @@ class Api:
         rules = R.load_rules(self.rules_path)
         ps = PAPER.load_summary(self.dir) or {}
         return {"total_start": ps.get("total_start"), "total_equity": ps.get("total_equity"),
-                "kill_switch": rules["kill_switch"], "accounts": PAPER.accounts(self.dir)}
+                "kill_switch": rules["kill_switch"], "accounts": PAPER.accounts(self.dir),
+                # shown apart: their trades are already counted in the accounts above
+                "combos": PAPER.accounts(self.dir, PAPER.CB.specs(self.dir))}
 
     def rotation(self, q):
         from . import rotation as ROT
@@ -128,6 +130,10 @@ class Api:
             start += bk["start_equity"]
             for k in proj:
                 proj[k] += p[k]
+        for b in PAPER.CB.specs(self.dir):
+            bk = PAPER.load_book(self.dir, b["id"])
+            if bk:
+                out[b["id"]] = {r: PAPER.account_equity(bk, s, 150) for r, s in PAPER.RANGES.items()}
         if start:
             proj.update(month_pct=proj["month"] / start, year_pct=proj["year"] / start)
         return {"charts": out, "projection": proj}
@@ -262,6 +268,8 @@ class Api:
         from . import manual as MAN
         book, sym = str(body.get("account", "")), str(body.get("sym", ""))
         bk = PAPER.load_book(self.dir, book)
+        if bk and bk.get("parts"):
+            return 400, {"error": "this account copies other accounts; close the trade in the account that opened it"}
         if not bk or not any(x["sym"] == sym for x in bk.get("open", [])):
             return 400, {"error": "that trade is not open any more"}
         try:
