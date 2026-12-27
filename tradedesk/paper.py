@@ -223,6 +223,10 @@ def _variants(markets, book, params):
     if book.get("skip"):  # an improved version from tradedesk/study.py: same rules, skips some conditions
         from .study import Filtered
         out = {s: [Filtered(v[0], book["skip"], s)] for s, v in out.items()}
+    if book.get("market_days"):  # skips trades against the whole market's direction
+        from .gauge import WithMarket, readings
+        signs = readings(markets, int(book["market_days"]))
+        out = {s: [WithMarket(v[0], signs)] for s, v in out.items()}
     return out
 
 
@@ -340,19 +344,20 @@ def update(state_dir, journal, rules, log=print, now=None, fetch=True, cadence="
         return rebuild(state_dir, journal, rules, now)
     gran = 3600 if cadence == "slow" else 300
     first = min(st["books"][b["id"]] for b in books)
+    extra = [b for b in CB.copies(state_dir, active) if b["cadence"] == cadence]  # run only inside a combined account
     since = None if cadence == "slow" else first - FAST_WARMUP_DAYS * 86400
     markets, stale = _markets(gran, now, fetch, since)
     step = 1 if cadence == "slow" else 3  # stored curve resolution: hourly, or every 15 minutes
     results = []
     man = MAN.load(state_dir)  # the owner's own paper closes and orders, replayed every time
-    for book in books:
+    for book in books + extra:
         if book.get("report"):
             params, bt = latest_params(book["report"])
         else:
             params, bt = dict(book.get("params") or {}), None
         if book["cls"] is MAN.ManualStrategy:
             params = dict(params, orders=man["orders"])
-        start = st["books"][book["id"]]
+        start = st["books"][book.get("copy_of", book["id"])]
         cfg = _cfg(book, rules)
         cfg.manual_exits = {k: sorted(v) for k, v in MAN.exits_for(state_dir, book["id"], man).items()}
         r = P.run(markets, _variants(markets, book, params), cfg, start_t=start, close_at_end=False,
@@ -374,7 +379,7 @@ def update(state_dir, journal, rules, log=print, now=None, fetch=True, cadence="
         if book["id"] != PILOT:
             _scale(res, allocation(rules, active) / book["equity"])
         results.append(res)
-    live = {b["id"] for b in roster(state_dir)}  # the shake-up may have retired a book while this ran
+    live = {b["id"] for b in roster(state_dir) + extra}  # the shake-up may have retired a book while this ran
     for res in results:
         if res["id"] in live:
             with open(os.path.join(pdir, res["id"] + ".json"), "w", encoding="utf-8") as f:

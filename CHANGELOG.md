@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-27 (late): market direction as a second combined account
+
+- Owner asked to watch the 30-day market rule side by side. New `tradedesk/gauge.py` skips trades against the average of BTC, ETH and SOL over the last 30 days. Its readings match the tested version on all 1,985 cached days.
+- "Best five + market direction", $50,000: private copies of the five accounts with the rule on, replayed from Nov 9 and shown only inside this account. $54,166 (+8.3%) against $54,020 (+8.0%). The market has read "down" the whole time, so the only difference is 8 skipped buys.
+
 ## 2026-12-27 (night): does knowing the market's direction fix the losses?
 
 - Owner's idea: the strategies would do well if they knew which way the whole market is moving. `research/market_gauge_test.py` skips trades that go against a daily gauge built from all three coins. Eight gauges on eight accounts, three price sets, next to eight gauges that flip at random each week (`reports/luck/gauge.json`).

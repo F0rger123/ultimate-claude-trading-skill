@@ -269,7 +269,7 @@ class Api:
         book, sym = str(body.get("account", "")), str(body.get("sym", ""))
         bk = PAPER.load_book(self.dir, book)
         if bk and bk.get("parts"):
-            return 400, {"error": "this account copies other accounts; close the trade in the account that opened it"}
+            return 400, {"error": "this account adds up several strategies, so its trades close by their own rules"}
         if not bk or not any(x["sym"] == sym for x in bk.get("open", [])):
             return 400, {"error": "that trade is not open any more"}
         try:

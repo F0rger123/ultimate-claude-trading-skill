@@ -4,6 +4,8 @@ A combined account never trades by itself. It adds up the trades its parts alrea
 had been split evenly between them on the desk's first day. It is kept outside the "All accounts" total, because the
 same trades are already counted there. Setup: state/paper/combos.json, a list of
 {"id": "pb_...", "name": ..., "equity": 50000, "parts": [account ids], "note": ..., "added": time}.
+With "market_days": N the parts are private copies of those accounts that skip trades against the market's direction
+over the last N days (gauge.py). The copies are replayed from the same first day and appear only inside this account.
 """
 import json
 import os
@@ -26,6 +28,22 @@ def specs(state_dir):
     except (OSError, ValueError):
         return []
     return [dict(c, cls=Combo, mode="perp", cadence=c.get("cadence", "slow"), category=CATEGORY, protected=True) for c in raw]
+
+
+def _copy_id(book_id, days):
+    return "%s_mkt%d" % (book_id, days)
+
+
+def copies(state_dir, active):
+    """Specs of the private copies the combined accounts need, built from the accounts now running."""
+    by_id, out = {b["id"]: b for b in active}, {}
+    for c in specs(state_dir):
+        n = int(c.get("market_days") or 0)
+        for i in c["parts"] if n else ():
+            if i in by_id:
+                k = _copy_id(i, n)
+                out[k] = dict(by_id[i], id=k, copy_of=i, market_days=n)
+    return list(out.values())
 
 
 def _part(state_dir, book_id):
@@ -59,7 +77,9 @@ def _merge(rows, k, is_open):
 
 
 def book(state_dir, spec):
-    parts = [p for p in (_part(state_dir, i) for i in spec["parts"]) if p]
+    n = int(spec.get("market_days") or 0)
+    ids = [_copy_id(i, n) if n else i for i in spec["parts"]]
+    parts = [p for p in (_part(state_dir, i) for i in ids) if p]
     if not parts:
         return None
     share = spec["equity"] / len(parts)
