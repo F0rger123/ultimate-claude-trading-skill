@@ -1,0 +1,842 @@
+{
+ "pb_4h_volume_confirmed_donchian|base": {
+  "dev": [
+   22.59,
+   17.96
+  ],
+  "old": [
+   33.38,
+   15.5
+  ],
+  "other": [
+   8.9,
+   20.86
+  ]
+ },
+ "pb_4h_volume_confirmed_donchian|weekdays only": {
+  "dev": [
+   21.76,
+   17.84
+  ],
+  "old": [
+   25.41,
+   15.14
+  ],
+  "other": [
+   5.13,
+   14.91
+  ]
+ },
+ "pb_4h_volume_confirmed_donchian|all days": {
+  "dev": [
+   22.59,
+   17.96
+  ],
+  "old": [
+   33.38,
+   15.5
+  ],
+  "other": [
+   8.9,
+   20.86
+  ]
+ },
+ "pb_4h_volume_confirmed_donchian|stop 2.0": {
+  "dev": [
+   33.13,
+   22.89
+  ],
+  "old": [
+   49.68,
+   18.02
+  ],
+  "other": [
+   8.96,
+   23.73
+  ]
+ },
+ "pb_4h_volume_confirmed_donchian|stop 2.5": {
+  "dev": [
+   25.55,
+   19.03
+  ],
+  "old": [
+   38.81,
+   16.18
+  ],
+  "other": [
+   9.96,
+   20.78
+  ]
+ },
+ "pb_4h_volume_confirmed_donchian|stop 3.5": {
+  "dev": [
+   16.79,
+   15.88
+  ],
+  "old": [
+   27.08,
+   13.95
+  ],
+  "other": [
+   8.99,
+   15.54
+  ]
+ },
+ "pb_4h_volume_confirmed_donchian|stop 4.5": {
+  "dev": [
+   12.06,
+   14.68
+  ],
+  "old": [
+   20.38,
+   10.7
+  ],
+  "other": [
+   8.0,
+   12.63
+  ]
+ },
+ "pb_4h_volume_confirmed_donchian|shorts only": {
+  "dev": [
+   0.71,
+   20.01
+  ],
+  "old": [
+   0.47,
+   13.18
+  ],
+  "other": [
+   4.16,
+   15.7
+  ]
+ },
+ "pb_4h_volume_confirmed_donchian|break-even after 2R": {
+  "dev": [
+   21.61,
+   17.88
+  ],
+  "old": [
+   34.16,
+   14.6
+  ],
+  "other": [
+   7.61,
+   17.0
+  ]
+ },
+ "pb_4h_volume_confirmed_donchian|trail 2R once 3R ahead": {
+  "dev": [
+   18.49,
+   16.41
+  ],
+  "old": [
+   25.55,
+   15.35
+  ],
+  "other": [
+   7.07,
+   18.74
+  ]
+ },
+ "pb_4h_volume_confirmed_donchian|volume 1.2x": {
+  "dev": [
+   20.53,
+   18.35
+  ],
+  "old": [
+   29.85,
+   18.15
+  ],
+  "other": [
+   7.12,
+   28.38
+  ]
+ },
+ "pb_4h_volume_confirmed_donchian|volume 2x": {
+  "dev": [
+   19.82,
+   17.71
+  ],
+  "old": [
+   34.82,
+   14.17
+  ],
+  "other": [
+   4.91,
+   26.54
+  ]
+ },
+ "pb_4h_volume_confirmed_donchian|longs only": {
+  "dev": [
+   21.02,
+   13.91
+  ],
+  "old": [
+   32.75,
+   10.25
+  ],
+  "other": [
+   4.44,
+   16.94
+  ]
+ },
+ "pb_4h_volume_confirmed_donchian|half size against 30-day direction": {
+  "dev": [
+   22.59,
+   17.96
+  ],
+  "old": [
+   33.38,
+   15.5
+  ],
+  "other": [
+   8.9,
+   20.86
+  ]
+ },
+ "pb_4h_volume_confirmed_donchian|strong trend only (ADX 25)": {
+  "dev": [
+   16.86,
+   18.41
+  ],
+  "old": [
+   25.05,
+   11.65
+  ],
+  "other": [
+   3.82,
+   21.39
+  ]
+ },
+ "pb_4h_volume_confirmed_donchian|break-even after 1R": {
+  "dev": [
+   21.46,
+   16.51
+  ],
+  "old": [
+   27.53,
+   14.12
+  ],
+  "other": [
+   4.85,
+   19.05
+  ]
+ },
+ "pb_4h_volume_confirmed_donchian|20-bar range": {
+  "dev": [
+   24.99,
+   21.17
+  ],
+  "old": [
+   32.86,
+   16.66
+  ],
+  "other": [
+   7.23,
+   24.44
+  ]
+ },
+ "pb_4h_volume_confirmed_donchian|45-bar range": {
+  "dev": [
+   18.07,
+   16.25
+  ],
+  "old": [
+   31.83,
+   15.51
+  ],
+  "other": [
+   5.09,
+   22.11
+  ]
+ },
+ "pb_4h_volume_confirmed_donchian|pause a coin 24h after a stop": {
+  "dev": [
+   22.79,
+   17.48
+  ],
+  "old": [
+   33.49,
+   15.22
+  ],
+  "other": [
+   8.81,
+   20.93
+  ]
+ },
+ "pb_4h_volume_confirmed_donchian|pause a coin 3 days after 2 stops": {
+  "dev": [
+   22.4,
+   18.37
+  ],
+  "old": [
+   32.37,
+   15.5
+  ],
+  "other": [
+   8.58,
+   21.78
+  ]
+ },
+ "pb_4h_atr_trail_wkday|base": {
+  "dev": [
+   33.24,
+   16.29
+  ],
+  "old": [
+   28.31,
+   21.56
+  ],
+  "other": [
+   3.7,
+   37.42
+  ]
+ },
+ "pb_4h_atr_trail_wkday|weekdays only": {
+  "dev": [
+   33.24,
+   16.29
+  ],
+  "old": [
+   28.31,
+   21.56
+  ],
+  "other": [
+   3.7,
+   37.42
+  ]
+ },
+ "pb_4h_atr_trail_wkday|all days": {
+  "dev": [
+   35.04,
+   20.69
+  ],
+  "old": [
+   29.12,
+   26.87
+  ],
+  "other": [
+   1.96,
+   44.78
+  ]
+ },
+ "pb_4h_atr_trail_wkday|stop 2.0": {
+  "dev": [
+   34.17,
+   19.27
+  ],
+  "old": [
+   11.97,
+   38.58
+  ],
+  "other": [
+   -8.37,
+   43.97
+  ]
+ },
+ "pb_imp_quiet_break_v2_weekdays|base": {
+  "dev": [
+   30.56,
+   16.8
+  ],
+  "old": [
+   23.07,
+   15.99
+  ],
+  "other": [
+   6.68,
+   26.48
+  ]
+ },
+ "pb_imp_quiet_break_v2_weekdays|weekdays only": {
+  "dev": [
+   30.56,
+   16.8
+  ],
+  "old": [
+   23.07,
+   15.99
+  ],
+  "other": [
+   6.68,
+   26.48
+  ]
+ },
+ "pb_imp_quiet_break_v2_weekdays|all days": {
+  "dev": [
+   27.4,
+   28.75
+  ],
+  "old": [
+   23.24,
+   24.36
+  ],
+  "other": [
+   -2.57,
+   36.1
+  ]
+ },
+ "pb_imp_quiet_break_v2_weekdays|stop 2.0": {
+  "dev": [
+   31.15,
+   25.68
+  ],
+  "old": [
+   30.67,
+   27.09
+  ],
+  "other": [
+   4.94,
+   38.62
+  ]
+ },
+ "pb_4h_atr_trail_wkday|stop 2.5": {
+  "dev": [
+   36.08,
+   14.62
+  ],
+  "old": [
+   18.78,
+   32.47
+  ],
+  "other": [
+   -4.13,
+   41.56
+  ]
+ },
+ "pb_4h_atr_trail_wkday|stop 3.5": {
+  "dev": [
+   29.25,
+   12.79
+  ],
+  "old": [
+   21.65,
+   18.82
+  ],
+  "other": [
+   0.83,
+   43.84
+  ]
+ },
+ "pb_4h_atr_trail_wkday|stop 4.5": {
+  "dev": [
+   22.21,
+   11.26
+  ],
+  "old": [
+   22.17,
+   14.88
+  ],
+  "other": [
+   6.08,
+   25.64
+  ]
+ },
+ "pb_4h_atr_trail_wkday|shorts only": {
+  "dev": [
+   5.95,
+   19.58
+  ],
+  "old": [
+   -0.44,
+   29.19
+  ],
+  "other": [
+   0.78,
+   23.27
+  ]
+ },
+ "pb_imp_quiet_break_v2_weekdays|stop 2.5": {
+  "dev": [
+   32.57,
+   22.28
+  ],
+  "old": [
+   27.99,
+   20.2
+  ],
+  "other": [
+   6.86,
+   32.74
+  ]
+ },
+ "pb_imp_quiet_break_v2_weekdays|stop 3.5": {
+  "dev": [
+   30.56,
+   16.8
+  ],
+  "old": [
+   23.07,
+   15.99
+  ],
+  "other": [
+   6.68,
+   26.48
+  ]
+ },
+ "pb_imp_quiet_break_v2_weekdays|stop 4.5": {
+  "dev": [
+   25.52,
+   13.59
+  ],
+  "old": [
+   17.8,
+   14.36
+  ],
+  "other": [
+   5.12,
+   21.01
+  ]
+ },
+ "pb_imp_quiet_break_v2_weekdays|shorts only": {
+  "dev": [
+   7.55,
+   15.24
+  ],
+  "old": [
+   -0.34,
+   22.66
+  ],
+  "other": [
+   2.88,
+   15.57
+  ]
+ },
+ "pb_imp_quiet_break_v2_weekdays|longs only": {
+  "dev": [
+   20.65,
+   17.56
+  ],
+  "old": [
+   23.48,
+   9.41
+  ],
+  "other": [
+   3.69,
+   23.91
+  ]
+ },
+ "pb_imp_quiet_break_v2_weekdays|half size against 30-day direction": {
+  "dev": [
+   30.56,
+   16.8
+  ],
+  "old": [
+   23.07,
+   15.99
+  ],
+  "other": [
+   6.68,
+   26.48
+  ]
+ },
+ "pb_imp_quiet_break_v2_weekdays|strong trend only (ADX 25)": {
+  "dev": [
+   27.1,
+   17.76
+  ],
+  "old": [
+   14.32,
+   15.61
+  ],
+  "other": [
+   3.89,
+   23.85
+  ]
+ },
+ "pb_imp_quiet_break_v2_weekdays|break-even after 1R": {
+  "dev": [
+   29.81,
+   16.48
+  ],
+  "old": [
+   20.16,
+   16.15
+  ],
+  "other": [
+   3.35,
+   28.9
+  ]
+ },
+ "pb_imp_quiet_break_v2_weekdays|20-bar range": {
+  "dev": [
+   30.56,
+   16.8
+  ],
+  "old": [
+   23.07,
+   15.99
+  ],
+  "other": [
+   6.68,
+   26.48
+  ]
+ },
+ "pb_imp_quiet_break_v2_weekdays|45-bar range": {
+  "dev": [
+   30.56,
+   16.8
+  ],
+  "old": [
+   23.07,
+   15.99
+  ],
+  "other": [
+   6.68,
+   26.48
+  ]
+ },
+ "pb_imp_quiet_break_v2_weekdays|pause a coin 24h after a stop": {
+  "dev": [
+   30.24,
+   17.01
+  ],
+  "old": [
+   23.07,
+   15.57
+  ],
+  "other": [
+   6.86,
+   25.57
+  ]
+ },
+ "pb_imp_quiet_break_v2_weekdays|pause a coin 3 days after 2 stops": {
+  "dev": [
+   31.02,
+   16.8
+  ],
+  "old": [
+   23.75,
+   15.06
+  ],
+  "other": [
+   6.57,
+   26.18
+  ]
+ },
+ "pb_imp_quiet_break_v2_weekdays|break-even after 2R": {
+  "dev": [
+   29.39,
+   16.8
+  ],
+  "old": [
+   21.52,
+   15.49
+  ],
+  "other": [
+   4.43,
+   26.48
+  ]
+ },
+ "pb_imp_quiet_break_v2_weekdays|trail 2R once 3R ahead": {
+  "dev": [
+   25.49,
+   16.69
+  ],
+  "old": [
+   19.84,
+   16.17
+  ],
+  "other": [
+   2.28,
+   27.14
+  ]
+ },
+ "pb_imp_quiet_break_v2_weekdays|volume 1.2x": {
+  "dev": [
+   30.56,
+   16.8
+  ],
+  "old": [
+   23.07,
+   15.99
+  ],
+  "other": [
+   6.68,
+   26.48
+  ]
+ },
+ "pb_imp_quiet_break_v2_weekdays|volume 2x": {
+  "dev": [
+   30.56,
+   16.8
+  ],
+  "old": [
+   23.07,
+   15.99
+  ],
+  "other": [
+   6.68,
+   26.48
+  ]
+ },
+ "pb_4h_atr_trail_wkday|longs only": {
+  "dev": [
+   26.61,
+   15.75
+  ],
+  "old": [
+   28.63,
+   19.56
+  ],
+  "other": [
+   2.84,
+   31.73
+  ]
+ },
+ "pb_4h_atr_trail_wkday|half size against 30-day direction": {
+  "dev": [
+   33.24,
+   16.29
+  ],
+  "old": [
+   28.31,
+   21.56
+  ],
+  "other": [
+   3.7,
+   37.42
+  ]
+ },
+ "pb_4h_atr_trail_wkday|strong trend only (ADX 25)": {
+  "dev": [
+   17.39,
+   15.03
+  ],
+  "old": [
+   7.73,
+   19.15
+  ],
+  "other": [
+   -3.17,
+   39.91
+  ]
+ },
+ "pb_4h_atr_trail_wkday|break-even after 1R": {
+  "dev": [
+   33.9,
+   16.43
+  ],
+  "old": [
+   28.99,
+   20.12
+  ],
+  "other": [
+   1.36,
+   37.48
+  ]
+ },
+ "pb_4h_atr_trail_wkday|break-even after 2R": {
+  "dev": [
+   32.97,
+   16.29
+  ],
+  "old": [
+   28.21,
+   21.56
+  ],
+  "other": [
+   3.27,
+   38.33
+  ]
+ },
+ "pb_4h_atr_trail_wkday|trail 2R once 3R ahead": {
+  "dev": [
+   30.23,
+   15.13
+  ],
+  "old": [
+   22.87,
+   21.64
+  ],
+  "other": [
+   -2.13,
+   37.62
+  ]
+ },
+ "pb_4h_atr_trail_wkday|volume 1.2x": {
+  "dev": [
+   33.24,
+   16.29
+  ],
+  "old": [
+   28.31,
+   21.56
+  ],
+  "other": [
+   3.7,
+   37.42
+  ]
+ },
+ "pb_4h_atr_trail_wkday|volume 2x": {
+  "dev": [
+   33.24,
+   16.29
+  ],
+  "old": [
+   28.31,
+   21.56
+  ],
+  "other": [
+   3.7,
+   37.42
+  ]
+ },
+ "pb_4h_atr_trail_wkday|20-bar range": {
+  "dev": [
+   33.24,
+   16.29
+  ],
+  "old": [
+   28.31,
+   21.56
+  ],
+  "other": [
+   3.7,
+   37.42
+  ]
+ },
+ "pb_4h_atr_trail_wkday|45-bar range": {
+  "dev": [
+   33.24,
+   16.29
+  ],
+  "old": [
+   28.31,
+   21.56
+  ],
+  "other": [
+   3.7,
+   37.42
+  ]
+ },
+ "pb_4h_atr_trail_wkday|pause a coin 24h after a stop": {
+  "dev": [
+   33.34,
+   15.7
+  ],
+  "old": [
+   27.62,
+   22.35
+  ],
+  "other": [
+   2.16,
+   38.21
+  ]
+ },
+ "pb_4h_atr_trail_wkday|pause a coin 3 days after 2 stops": {
+  "dev": [
+   34.33,
+   15.6
+  ],
+  "old": [
+   28.13,
+   21.53
+  ],
+  "other": [
+   3.66,
+   37.52
+  ]
+ }
+}

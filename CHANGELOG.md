@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-27: why the desk is losing, and what would help
+
+- The desk is up 8.2% since Nov 9 and down 4.9% from its Dec 5 high. Records checked: all 827 closed trades have correct profit math and prices inside the real candles; every account's balance matches its trades within cents.
+- **Cause: one bet, repeated.** 84% of trades are shorts. Prices bounced (BTC +7.0% in the last week) and the shorts were stopped out. In the last 14 days 237 trades were about 59 separate bets; one ETH short on Dec 22 was taken by 23 accounts. Stops cost $2,634 of the desk's $50,000 against $1,005 made on other exits.
+- Such drops are normal for this line-up: in the 4-year test about half of all two-week windows lose 1% or more.
+- **The line-up is weak over the long run.** All 31 accounts split evenly: +10.2% a year in 2022-2026, -6.1% in 2018-2022, -26.0% on other coins. The five best accounts chosen only on 2018-2022 are the five slow ones; they made +30.7% in 2022-2026 and +5.4% on the other coins.
+- `research/steady_test.py`: about 50 small changes to three of those slow accounts. One passed on all sets (Donchian with a 2.5 stop, +3.0, +5.4 and +1.1 points a year), but a tighter stop also means bigger positions, and one pass in 50 can be luck. No account changed.
+
 ## 2026-12-23 (late night): a reel's five strategies, and its rule for combining them
 
 - Owner sent a reel (italian_founder): five breakout strategies on gold, dollar-yen and the S&P 500, keeping one only if net profit / worst drop of the whole mix improves. `research/stack_test.py` tests both parts on our coins.
