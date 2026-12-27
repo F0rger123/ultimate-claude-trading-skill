@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-27 (night): does knowing the market's direction fix the losses?
+
+- Owner's idea: the strategies would do well if they knew which way the whole market is moving. `research/market_gauge_test.py` skips trades that go against a daily gauge built from all three coins. Eight gauges on eight accounts, three price sets, next to eight gauges that flip at random each week (`reports/luck/gauge.json`).
+- **It makes the original method lose less, but not make money.** Best gauge (the last 30 days up or down): -83% a year becomes -49%, -85% becomes -41%, -95% becomes -82%. This is the only one of 64 combinations that passed the rule.
+- **The five slow accounts gain little, because they already follow the trend.** With the 30-day gauge: +29.2%, +27.3% and +10.2% a year against +30.7%, +27.9% and +5.4%. Worst drops were smaller on every set (15%, 15%, 21% against 17%, 17%, 29%). It fails the rule, which asked for higher returns on every set.
+- The slowest gauges (200-day average, golden cross) hurt the five in 2022-2026: +16.6% and +11.8% a year. They turn too late.
+- No account changed.
+
 ## 2026-12-27 (evening): combined accounts, and a guide to the two steadiest strategies
 
 - New `tradedesk/combo.py`: several running accounts shown as one with its own budget (`paper/combos.json`). It adds up trades its parts already make, never trades itself, and is kept out of the desk total. The same trade taken by several parts is shown once.
