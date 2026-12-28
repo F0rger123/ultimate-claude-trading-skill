@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-27 (night): Three proof tests on the best five
+
+`research/proof_test.py` (hourly prices from `research/make_hourly.py`), results in `reports/luck/proof.json`. Pass rules written first. No account changed.
+
+- **Cost filter: rejected.** Skipping trades whose stop is closer than 10, 15, 20 or 30 round-trip costs lowered the return on every price set, and was worse than nearly all random skips of the same size. The close-stop trades are among the better ones.
+- **10,000 random date moves: narrow fail.** The same trades on random dates did as well as the real five in 0.6% (dev), 1.0% (old) and 6.0% (other coins) of runs, 0.48% over all sets. The bar was 5% on each set and 0.16% overall, strict because the five were picked from 31. Quiet Break v2 Weekdays passed alone (none of 10,000 overall).
+- **Every number moved up to 25% at once, 60 versions: fail on the other coins only.** Middle version of the five: +27.3 / +25.2 / +2.8% a year against +30.7 / +27.9 / +5.4%. Worst version on dev and old: +23.7 / +20.9%. The current settings beat 98% of versions on dev, so part of their edge is luck. Donchian and the slower ATR trail passed alone.
+- Seen on the way, not applied: a tighter Donchian stop (2.3 to 2.5 against 2.8) earned more on all three sets, also per worst drop. Part of the gain is bigger positions.
+
 ## 2026-12-27 (late): market direction as a second combined account
 
 - Owner asked to watch the 30-day market rule side by side. New `tradedesk/gauge.py` skips trades against the average of BTC, ETH and SOL over the last 30 days. Its readings match the tested version on all 1,985 cached days.
