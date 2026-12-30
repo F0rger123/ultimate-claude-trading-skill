@@ -3,6 +3,9 @@
 For anyone who wants to run these two against their own strategies. Everything here is paper-tested only.
 We have not traded either one with real money. This is not financial advice.
 
+**New, and easier:** the [phone kit](PHONE_KIT.md) runs both of these for you on pretend money, shows them on your iPhone and tests your own
+strategies. Use its [prompt](PHONE_KIT.md#prompt-for-your-claude). The prompt further down is for people who want to build their own tester.
+
 **Short version**
 1. Paste the [prompt](#prompt-for-your-claude) into Claude Code on your computer.
 2. It builds a tester, adds these two strategies and yours, and compares them fairly.

@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://github.com/F0rger123/ultimate-claude-trading-skill/stargazers"><img src="https://img.shields.io/github/stars/F0rger123/ultimate-claude-trading-skill?style=flat-square&labelColor=241c17&color=a3281e&logo=github&logoColor=white" alt="GitHub stars"></a>
-  <img src="https://img.shields.io/badge/Claude%20Code-8%20skills-0a5c5c?style=flat-square&labelColor=241c17" alt="8 Claude Code skills">
-  <img src="https://img.shields.io/badge/tests-36%20passing-0a5c5c?style=flat-square&labelColor=241c17" alt="36 tests passing">
+  <img src="https://img.shields.io/badge/Claude%20Code-9%20skills-0a5c5c?style=flat-square&labelColor=241c17" alt="9 Claude Code skills">
+  <img src="https://img.shields.io/badge/tests-130%20passing-0a5c5c?style=flat-square&labelColor=241c17" alt="130 tests passing">
   <img src="https://img.shields.io/badge/live%20trading-off%20by%20default-a3281e?style=flat-square&labelColor=241c17" alt="Live trading is off by default">
   <img src="https://img.shields.io/badge/Python-3.10%2B%20standard%20library-0a5c5c?style=flat-square&labelColor=241c17" alt="Python 3.10 or newer, standard library core">
   <img src="https://img.shields.io/badge/license-MIT-0a5c5c?style=flat-square&labelColor=241c17" alt="MIT license">
@@ -14,6 +14,7 @@
 <h3 align="center">Test trading ideas with Claude, on data the strategy has never seen, with real fees and every try counted.<br>It tells you when a result isn't proven.</h3>
 
 <p align="center">
+  <a href="docs/PHONE_KIT.md"><b>Try it on your iPhone</b></a> ·
   <a href="#7-install-on-windows-11"><b>Install on Windows</b></a> ·
   <a href="#2-where-the-evidence-stands-2026-11-09"><b>See the results</b></a> ·
   <a href="#6-safety"><b>Safety rules</b></a> ·
@@ -28,6 +29,21 @@
 
 **Not financial advice.** Every number below is a backtest unless it says otherwise. Backtests are not
 forecasts. Most people who trade with leverage lose money. Live trading is **off** unless the owner turns it on.
+
+## Try it on your phone, with pretend money
+
+<p align="center">
+  <img src="docs/assets/kit/home.webp" width="19%" alt="Home: pretend balance and growth chart">
+  <img src="docs/assets/kit/accounts.webp" width="19%" alt="Accounts: each strategy with its own balance">
+  <img src="docs/assets/kit/calendar.webp" width="19%" alt="Calendar: green and red days">
+  <img src="docs/assets/kit/lab.webp" width="19%" alt="Lab: bring your own strategy">
+  <img src="docs/assets/kit/fair.webp" width="19%" alt="Fair test: six checks for luck">
+</p>
+
+Double-click `start-windows.bat` or `start-mac.command`. About a minute later a page opens with a code to scan with your phone.
+You get our five best-tested strategies on a pretend $50,000, and a Lab page where you describe your own strategy, test it on two years of
+prices and check whether the result could be luck. The kit has no way to place a real order.
+**[Setup guide and a prompt for your Claude](docs/PHONE_KIT.md)**. The screenshots show pretend money.
 
 ---
 
@@ -139,6 +155,8 @@ flowchart LR
 | `tradedesk/library.py` | strategy bank: researched strategies waiting to compete for a paper slot |
 | `tradedesk/rotation.py` | weekly paper shake-up: retire the bottom 3 accounts, test candidates, start the best 3 (paper only) |
 | `tradedesk/server.py` | token-protected phone API and app updates |
+| `tradedesk/kit.py`, `tradedesk/web/` | the [phone kit](docs/PHONE_KIT.md): one command for a private paper desk and its phone page |
+| `tradedesk/fairtest.py` | the fair test: 12 separate years, other coins, random dates, changed settings |
 | `research/` | reproducible studies, the corrected tournament, MNQ model, charts |
 | `pine/` | TradingView Pine v6 MNQ opening-range strategy |
 
@@ -221,7 +239,7 @@ See [`docs/risk-management.md`](docs/risk-management.md) and [`SECURITY.md`](SEC
 git clone https://github.com/F0rger123/ultimate-claude-trading-skill
 cd ultimate-claude-trading-skill
 python --version                                   # 3.10 or newer
-python -m unittest discover -s tests               # expect: OK (36 tests)
+python -m unittest discover -s tests               # expect: OK
 python -m tradedesk data --gran 3600 --days 2870   # hourly history since 2019, public, no key
 python research/corrected_tournament.py            # about 2 minutes
 python research/summarize_corrected.py             # reports/corrected/summary.md
@@ -240,6 +258,8 @@ As a Claude Code plugin:
 
 | Task | Command |
 |---|---|
+| Paper desk with a phone page, for anyone | `python -m tradedesk kit` |
+| Fair test of one strategy | `python -m tradedesk fairtest --file my-strategy.json` |
 | Status of every strategy | `python -m tradedesk status --state %USERPROFILE%\TradingDeskState` |
 | Paper desk (24/7) | `python -m tradedesk desk --state %USERPROFILE%\TradingDeskState` |
 | Phone API | `python -m tradedesk serve --state %USERPROFILE%\TradingDeskState --token-file ...` |

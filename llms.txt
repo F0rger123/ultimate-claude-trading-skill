@@ -4,12 +4,14 @@
 
 ## Start here
 - [AI agent guide](https://raw.githubusercontent.com/F0rger123/ultimate-claude-trading-skill/main/AGENTS.md): what to ask, how to set up, what never to do
+- [Phone kit](https://raw.githubusercontent.com/F0rger123/ultimate-claude-trading-skill/main/docs/PHONE_KIT.md): one command for a pretend-money desk on an iPhone, testing your own strategies, a prompt to paste
 - [README](https://raw.githubusercontent.com/F0rger123/ultimate-claude-trading-skill/main/README.md)
 - [Blueprint](https://raw.githubusercontent.com/F0rger123/ultimate-claude-trading-skill/main/docs/BLUEPRINT.md): the source of truth
 - [Roadmap](https://raw.githubusercontent.com/F0rger123/ultimate-claude-trading-skill/main/docs/ROADMAP.md)
 
 ## Reference
 - [Verified API facts](https://raw.githubusercontent.com/F0rger123/ultimate-claude-trading-skill/main/docs/VERIFIED_APIS.md)
+- [Import format](https://raw.githubusercontent.com/F0rger123/ultimate-claude-trading-skill/main/docs/IMPORT_FORMAT.md): how to write a strategy the desk can test
 - [Two steadiest strategies](https://raw.githubusercontent.com/F0rger123/ultimate-claude-trading-skill/main/docs/TWO_STRATEGIES.md): exact rules, how to test, a prompt to paste
 - [Strategies](https://raw.githubusercontent.com/F0rger123/ultimate-claude-trading-skill/main/docs/STRATEGIES.md)
 - [Latest tournament report](https://raw.githubusercontent.com/F0rger123/ultimate-claude-trading-skill/main/reports/legacy/tournament-latest.md)

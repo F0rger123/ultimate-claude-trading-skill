@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-30: Phone kit, so a friend can run his own paper desk on an iPhone
+
+- **`python -m tradedesk kit`** (or `start-windows.bat` / `start-mac.command`): makes a private folder and key, starts the best five on a pretend $50,000 with a 60-day replay, and opens a page with a code for the phone. From a clean copy it took 37 seconds. Guide: [`docs/PHONE_KIT.md`](docs/PHONE_KIT.md).
+- **Phone page** (`tradedesk/web/`) in the app's look: home, trades with candle charts, calendar, accounts, and a Lab for bringing in your own strategy. Reached over the person's own Tailscale; every request needs the key.
+- **Fair test** (`tradedesk/fairtest.py`): 12 separate years on three price sets, 2,000 random-date runs and 20 versions with changed settings. The 4-hour breakout with volume passes 6 of 6. Quiet Break passes 5 of 6: on other coins only 15 of 20 changed versions made money.
+- The kit can't trade real money: it never loads the exchange code and refuses the live setting.
+- Not tested yet: a real iPhone, a Mac.
+
 ## 2026-12-30: The best five become the main number; pausing on 48 other signals tested
 
 - **Main number:** the owner made "Best five" the phone's main balance. The other accounts keep trading on paper as watch-only. Set with `"main": true` in `combos.json`; the weekly summary now leads with it too.
