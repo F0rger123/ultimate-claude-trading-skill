@@ -331,6 +331,20 @@ def _markets(gran, now, fetch, since=None):
     return markets, stale
 
 
+def _write_whole(path, data):
+    """Write beside the file, then swap it in, so a reader (the phone link) never sees a half-written account."""
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(data, f, default=str)
+    for k in range(20):
+        try:
+            return os.replace(tmp, path)
+        except PermissionError:  # Windows: someone is reading it right now
+            if k == 19:
+                raise
+            time.sleep(0.1)
+
+
 def update(state_dir, journal, rules, log=print, now=None, fetch=True, cadence="slow"):
     """Refresh data and replay the books of one cadence; then rebuild the aggregate. Returns the summary."""
     now = int(now or time.time())
@@ -382,8 +396,7 @@ def update(state_dir, journal, rules, log=print, now=None, fetch=True, cadence="
     live = {b["id"] for b in roster(state_dir) + extra}  # the shake-up may have retired a book while this ran
     for res in results:
         if res["id"] in live:
-            with open(os.path.join(pdir, res["id"] + ".json"), "w", encoding="utf-8") as f:
-                json.dump(res, f, default=str)
+            _write_whole(os.path.join(pdir, res["id"] + ".json"), res)
     if stale:
         journal.event("warn", "paper (%s): stale data for %s; signals wait" % (cadence, ",".join(stale)))
     return rebuild(state_dir, journal, rules, now)

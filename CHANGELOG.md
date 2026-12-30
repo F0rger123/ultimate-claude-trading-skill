@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-30: Why the desk keeps losing, and seven days with one winner
+
+- **Not a bug.** 82 trades closed in 7 days and 1 won. Every 5-minute candle and every fast trade matches the exchange. Only about 30 were separate bets; prices ended the week almost where they began.
+- **One bet, many accounts.** The 31 accounts move like 2.4 separate ones. Five coin-days made all of the closed profit since Nov 9; without them it is about zero.
+- **Where it was lost since Nov 24:** the five accounts that made money on all three price sets lost $85, the other 27 lost $1,911.
+- **`research/chop_test.py`** (results in `reports/luck/chop.json`): nine ways to sit out sideways markets, seven sideways-market strategies and eight market-neutral coin pickers. None passed. Sitting out lowered returns because breakouts start from quiet markets; the sideways strategies lost money on every set. Buying the strongest coin of the last 14 days and shorting the weakest came closest, but 7 and 30 days fail, so it looks like luck.
+- The best five's last 14 days (-5.2%) equal their worst 14 days in the 2022-2026 test. In the other two tests it was that bad or worse on 1.1% of days.
+- Fixed: account files are now swapped in whole, so the phone can't read a half-written one.
+
 ## 2026-12-27 (night): Three proof tests on the best five
 
 `research/proof_test.py` (hourly prices from `research/make_hourly.py`), results in `reports/luck/proof.json`. Pass rules written first. No account changed.
