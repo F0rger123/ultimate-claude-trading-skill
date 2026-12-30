@@ -1,6 +1,7 @@
 """Live trade chart for the phone: candles around one paper trade, its entry, stop and take-profit, and the
 latest Coinbase price. Public market data only (no keys); short in-memory caches keep the desk polite."""
 import json
+import re
 import threading
 import time
 import urllib.request
@@ -22,16 +23,28 @@ def _get(url, timeout=6):
         return json.loads(r.read().decode("utf-8"))
 
 
-def price(sym, max_age=2.0):
-    """Latest spot trade price for BTC, ETH or SOL; cached for a couple of seconds."""
-    if sym not in D.PERPS:
+def _spot(sym):
+    """Coinbase market of a coin. Accounts such as "coins near their high" also hold coins outside D.PERPS."""
+    if sym in D.PERPS:
+        return D.PERPS[sym]["spot"]
+    if not re.fullmatch(r"[A-Z0-9]{1,12}", sym or ""):
         raise ValueError("unknown coin")
+    return sym + "-USD"
+
+
+def _px(x):
+    """Prices keep 6 decimals, small coins 8 significant digits."""
+    return round(x, 6) if abs(x) >= 1 else float("%.8g" % x)
+
+
+def price(sym, max_age=2.0):
+    """Latest spot trade price; cached for a couple of seconds."""
     now = time.time()
     with _LOCK:
         hit = _PRICE.get(sym)
         if hit and now - hit[0] < max_age:
             return hit[1]
-    px = float(_get(TICKER % D.PERPS[sym]["spot"])["price"])
+    px = float(_get(TICKER % _spot(sym))["price"])
     with _LOCK:
         _PRICE[sym] = (now, px)
     return px
@@ -53,7 +66,7 @@ def candles(sym, gran, start, end, max_age=20.0):
         hit = _CANDLES.get(key)
         if hit and now - hit[0] < max_age and hit[1] and hit[1][-1][0] + gran >= end - gran:
             return hit[1]
-    bars = D.fetch_spot(D.PERPS[sym]["spot"], gran, start, end + gran, sleep=0.0)
+    bars = D.fetch_spot(_spot(sym), gran, start, end + gran, sleep=0.0)
     with _LOCK:
         if len(_CANDLES) > 64:
             _CANDLES.clear()
@@ -106,7 +119,7 @@ def trade_chart(state_dir, account, sym, t0, now=None):
            "exit_fee_rate": k["taker"] + k.get("slip", 0.0), "risk_usd": x.get("risk_usd"),
            "start_equity": bk["start_equity"], "pnl": x["unrealized"] if is_open else x["pnl"],
            "price": live, "price_t": now, "gran": g, "exit_rule": exit_rule,
-           "candles": [[b[0], round(b[1], 6), round(b[2], 6), round(b[3], 6), round(b[4], 6)] for b in bars]}
+           "candles": [[b[0]] + [_px(v) for v in b[1:5]] for b in bars]}
     return out
 
 
@@ -154,4 +167,4 @@ def signal_chart(state_dir, account, sym, gran, end=None, now=None):
         live = None
     return {"account": account, "sym": sym, "gran": gran, "start": start, "end": end, "latest": end >= now - gran,
             "price": live, "grans": list(SIGNAL_GRANS), "marks": marks,
-            "candles": [[b[0], round(b[1], 6), round(b[2], 6), round(b[3], 6), round(b[4], 6)] for b in bars]}
+            "candles": [[b[0]] + [_px(v) for v in b[1:5]] for b in bars]}

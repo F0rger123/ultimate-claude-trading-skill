@@ -300,6 +300,8 @@ class Api:
         bk = PAPER.load_book(self.dir, book)
         if bk and bk.get("parts"):
             return 400, {"error": "this account adds up several strategies, so its trades close by their own rules"}
+        if bk and bk.get("own_rules_only"):
+            return 400, {"error": "this account changes its coins once a day by its own rules, so its trades cannot be closed by hand"}
         if not bk or not any(x["sym"] == sym for x in bk.get("open", [])):
             return 400, {"error": "that trade is not open any more"}
         try:

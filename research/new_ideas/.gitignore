@@ -1,0 +1,6 @@
+# downloads and working files of get_prices.py
+*.npz
+*.npy
+*.pkl
+h/
+y_*.json

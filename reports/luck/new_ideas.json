@@ -1,0 +1,195 @@
+{
+ "tested": "2026-12-30",
+ "ideas_tried": 90,
+ "us_buyers_fair_test": {
+  "tested": 1798647346,
+  "to": 1796083200,
+  "sets": {
+   "main": {
+    "label": "Bitcoin, Ethereum and Solana, last 4 years",
+    "yearly": 26.0,
+    "dd": 11.3,
+    "trades": 401,
+    "win": 48,
+    "years": [
+     {
+      "from": 1669939200,
+      "to": 1701475200,
+      "ret": 37.9
+     },
+     {
+      "from": 1701475200,
+      "to": 1733011200,
+      "ret": 26.0
+     },
+     {
+      "from": 1733011200,
+      "to": 1764547200,
+      "ret": 13.0
+     },
+     {
+      "from": 1764547200,
+      "to": 1796083200,
+      "ret": 28.3
+     }
+    ],
+    "hold": 36.2,
+    "nudged": {
+     "made_money": 20,
+     "of": 20,
+     "middle": 20.7,
+     "worst": 12.5,
+     "best": 25.1
+    },
+    "beats_random": 100.0,
+    "random_middle": 2.6
+   },
+   "old": {
+    "label": "Bitcoin, Ethereum and Litecoin, the 4 years before",
+    "yearly": 13.7,
+    "dd": 22.7,
+    "trades": 512,
+    "win": 47,
+    "years": [
+     {
+      "from": 1543795200,
+      "to": 1575331200,
+      "ret": 16.6
+     },
+     {
+      "from": 1575331200,
+      "to": 1606867200,
+      "ret": 36.1
+     },
+     {
+      "from": 1606867200,
+      "to": 1638403200,
+      "ret": 18.5
+     },
+     {
+      "from": 1638403200,
+      "to": 1669939200,
+      "ret": -11.0
+     }
+    ],
+    "hold": 55.2,
+    "nudged": {
+     "made_money": 20,
+     "of": 20,
+     "middle": 13.1,
+     "worst": 8.9,
+     "best": 17.7
+    },
+    "beats_random": 95.6,
+    "random_middle": 5.2
+   },
+   "other": {
+    "label": "Litecoin, Chainlink and Avalanche, last 4 years",
+    "yearly": 20.1,
+    "dd": 14.3,
+    "trades": 424,
+    "win": 45,
+    "years": [
+     {
+      "from": 1669939200,
+      "to": 1701475200,
+      "ret": 16.2
+     },
+     {
+      "from": 1701475200,
+      "to": 1733011200,
+      "ret": 32.4
+     },
+     {
+      "from": 1733011200,
+      "to": 1764547200,
+      "ret": 14.0
+     },
+     {
+      "from": 1764547200,
+      "to": 1796083200,
+      "ret": 18.6
+     }
+    ],
+    "hold": -4.7,
+    "nudged": {
+     "made_money": 20,
+     "of": 20,
+     "middle": 15.0,
+     "worst": 8.2,
+     "best": 20.1
+    },
+    "beats_random": 100.0,
+    "random_middle": -2.0
+   }
+  },
+  "bar": 15.0,
+  "checks": [
+   {
+    "key": "money",
+    "ok": true,
+    "title": "Makes enough on the main coins",
+    "text": "+26.0% a year after fees. It needs +15%."
+   },
+   {
+    "key": "old",
+    "ok": true,
+    "title": "Made money in older years",
+    "text": "+13.7% a year in the four years before."
+   },
+   {
+    "key": "other",
+    "ok": true,
+    "title": "Works on other coins",
+    "text": "+20.1% a year on Litecoin, Chainlink and Avalanche."
+   },
+   {
+    "key": "trades",
+    "ok": true,
+    "title": "Enough trades to judge",
+    "text": "The smallest set has 401 trades. It needs 30."
+   },
+   {
+    "key": "luck",
+    "ok": true,
+    "title": "Better than random dates",
+    "text": "The same trades on random days did worse 96% of the time on the weakest set. It needs 95%."
+   },
+   {
+    "key": "sturdy",
+    "ok": true,
+    "title": "Still works when the settings change",
+    "text": "Settings moved by up to 25%: 20 of 20, 20 of 20, 20 of 20 versions made money (main, older, other coins)."
+   }
+  ],
+  "passed": 6,
+  "of": 6,
+  "verdict": "strong",
+  "verdict_text": "Passed every check. Next: 30 or more days on paper with the rules frozen."
+ },
+ "near_high_8_years_70pct_size": {
+  "yearly_pct": 23.1,
+  "worst_drop_pct": 37,
+  "years_pct": [
+   52,
+   84,
+   19,
+   -10,
+   25,
+   4,
+   25,
+   11
+  ],
+  "trades": 966
+ },
+ "together_aug2019_dec2026": {
+  "best_five": {
+   "yearly_pct": 23.9,
+   "worst_drop_pct": 18
+  },
+  "best_five_plus_both": {
+   "yearly_pct": 22.9,
+   "worst_drop_pct": 12
+  }
+ }
+}

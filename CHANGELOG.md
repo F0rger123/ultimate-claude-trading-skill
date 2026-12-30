@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-30 (later): About 90 new ideas, two of them work
+
+The owner asked for ideas unlike the earlier audits. Full table: [`research/new_ideas/README.md`](research/new_ideas/README.md).
+
+- **US buyers paying more** (`tradedesk/premium.py`): holds BTC, ETH and SOL while Bitcoin is dearer on Coinbase than on Binance, compared with the last 60 days. Passes the fair test 6 of 6 (+26.0%, +13.7%, +20.1% a year). All 56 versions made money in both halves of eight years.
+- **Coins near their high** (`tradedesk/nearhigh.py`): buys the 4 of the 20 most traded coins nearest their 60-day high and shorts the 4 furthest below. About 23% a year over eight years, worst drop 37%, and almost no link with the best five. The first account that trades coins other than BTC, ETH and SOL, so it brings its own daily replay. The kill switch closes it; its trades can't be closed by hand.
+- **Together with the best five:** 22.9% a year against 23.9%, worst drop 12% against 18% (August 2019 to December 2026).
+- **Failed:** more coins for the trend accounts, order flow, crash buying, spike fading, calendar and clock effects, new listings, 13 other coin rankings, and 20 rules on stocks, gold, bonds and oil.
+- Since November 9 both were behind on paper (about 0% and -8%).
+- Trade charts on the phone now work for any coin that Coinbase lists.
+
 ## 2026-12-30: Phone kit, so a friend can run his own paper desk on an iPhone
 
 - **`python -m tradedesk kit`** (or `start-windows.bat` / `start-mac.command`): makes a private folder and key, starts the best five on a pretend $50,000 with a 60-day replay, and opens a page with a code for the phone. From a clean copy it took 37 seconds. Guide: [`docs/PHONE_KIT.md`](docs/PHONE_KIT.md).

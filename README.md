@@ -157,6 +157,7 @@ flowchart LR
 | `tradedesk/server.py` | token-protected phone API and app updates |
 | `tradedesk/kit.py`, `tradedesk/web/` | the [phone kit](docs/PHONE_KIT.md): one command for a private paper desk and its phone page |
 | `tradedesk/fairtest.py` | the fair test: 12 separate years, other coins, random dates, changed settings |
+| `tradedesk/premium.py`, `tradedesk/nearhigh.py` | the two ideas that passed out of about 90: US buyers paying more, and coins near their high |
 | `research/` | reproducible studies, the corrected tournament, MNQ model, charts |
 | `pine/` | TradingView Pine v6 MNQ opening-range strategy |
 

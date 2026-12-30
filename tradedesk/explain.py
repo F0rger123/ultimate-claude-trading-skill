@@ -10,6 +10,29 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 EXPLAIN = {
+    "us_premium": {
+        "summary": "Watches whether US buyers pay more for Bitcoin than the rest of the world. When they pay more than "
+                   "usual, it holds Bitcoin, Ethereum and Solana. When that fades, it steps aside. It only buys.",
+        "entry": "Once a day it compares the Bitcoin price on Coinbase (mostly US buyers) with Binance (everyone else). "
+                 "If the average gap of the last 3 days is above its average of the last 60 days, it buys.",
+        "exit": "Sells at the first daily look where the 3-day gap is back under the 60-day average.",
+        "stop": "1.5 x the average daily move below the entry, sized so a stop loses at most 1% of the account.",
+        "why": "Big US money often buys through Coinbase and takes days to finish. A price gap shows that buying while it "
+               "is still going on.",
+        "struggles": "Falling markets where US buyers keep buying the dips (2022), and any change in how Coinbase or "
+                     "Binance are used.",
+    },
+    "near_high": {
+        "summary": "Compares the 20 most traded coins with each other. It buys the 4 closest to their 60-day high and bets "
+                   "against the 4 furthest below theirs, so it does not need the whole market to go up.",
+        "entry": "Once a day at midnight UTC. Calmer coins get more money. 70% of the account is in use, half on each side.",
+        "exit": "A coin leaves when it is no longer among the nearest 8 (for buys) or the furthest 8 (for shorts).",
+        "stop": "35% against the entry on every trade.",
+        "why": "People sell too early when a coin gets back near its high, so strong coins keep creeping up. Coins far below "
+               "their high are full of people waiting to get out.",
+        "struggles": "Sudden rebounds, when the most beaten-down coins jump the most (2022). It once fell 37%. Many of these "
+                     "coins are hard to short from the US, so this is a paper test first.",
+    },
     "basket": {
         "summary": "Seven slow strategies (daily momentum, daily breakouts, a 4-hour EMA cross) sharing one account's "
                    "money. Each trades only a few times a year, so on their own most of their money sat idle.",

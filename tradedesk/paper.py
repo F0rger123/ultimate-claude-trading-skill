@@ -73,8 +73,11 @@ from . import basket as BK
 from . import rules as RU  # noqa: E402
 from . import manual as MAN  # noqa: E402
 from . import combo as CB  # noqa: E402
+from . import premium as PR  # noqa: E402
+from . import nearhigh as NH  # noqa: E402
 
-REGISTRY = {c.id: c for c in S.ALL + [S.Scalp10] + C.ALL + LIB.ALL + [BK.Basket, RU.RuleStrategy, MAN.ManualStrategy]}
+REGISTRY = {c.id: c for c in S.ALL + [S.Scalp10] + C.ALL + LIB.ALL + [BK.Basket, RU.RuleStrategy, MAN.ManualStrategy, PR.USPremium,
+                                                              NH.NearHigh]}
 FAST_WARMUP_DAYS = 30
 _SAFE_ID = re.compile(r"^pb_[a-z0-9_]{1,60}$")
 
@@ -361,6 +364,11 @@ def update(state_dir, journal, rules, log=print, now=None, fetch=True, cadence="
     extra = [b for b in CB.copies(state_dir, active) if b["cadence"] == cadence]  # run only inside a combined account
     since = None if cadence == "slow" else first - FAST_WARMUP_DAYS * 86400
     markets, stale = _markets(gran, now, fetch, since)
+    if fetch and any(b["cls"] is PR.USPremium for b in books + extra):
+        try:
+            PR.refresh(os.path.join(ROOT, "data"), now)
+        except Exception as e:  # the last readings stay in use and no new day is acted on until they are back
+            journal.event("warn", "US buyers' premium not updated: %s" % str(e)[:200])
     step = 1 if cadence == "slow" else 3  # stored curve resolution: hourly, or every 15 minutes
     results = []
     man = MAN.load(state_dir)  # the owner's own paper closes and orders, replayed every time
@@ -374,8 +382,15 @@ def update(state_dir, journal, rules, log=print, now=None, fetch=True, cadence="
         start = st["books"][book.get("copy_of", book["id"])]
         cfg = _cfg(book, rules)
         cfg.manual_exits = {k: sorted(v) for k, v in MAN.exits_for(state_dir, book["id"], man).items()}
-        r = P.run(markets, _variants(markets, book, params), cfg, start_t=start, close_at_end=False,
-                  kill_at=st.get("kill_at"))
+        if hasattr(book["cls"], "replay"):  # trades coins the engine has no prices for, so it brings its own replay
+            try:
+                r = book["cls"].replay(params, start, now, book["equity"], fetch, kill_at=st.get("kill_at"))
+            except Exception as e:  # one source being down never stops the other accounts
+                journal.event("warn", "%s not updated: %s" % (book["name"], str(e)[:200]))
+                continue
+        else:
+            r = P.run(markets, _variants(markets, book, params), cfg, start_t=start, close_at_end=False,
+                      kill_at=st.get("kill_at"))
         curve = r["curve"] or [(start, book["equity"])]
         eq = curve[-1][1]
         res = {"id": book["id"], "name": book["name"], "mode": book["mode"], "cadence": cadence,
@@ -388,6 +403,8 @@ def update(state_dir, journal, rules, log=print, now=None, fetch=True, cadence="
                "curve": [[t, round(e, 2)] for t, e in curve[::step]] + [[curve[-1][0], round(curve[-1][1], 2)]],
                "trades": r["trades"], "protected": bool(book.get("protected")), "added": book.get("added"),
                "screen": book.get("screen")}
+        if hasattr(book["cls"], "replay"):
+            res["own_rules_only"] = True  # its trades cannot be closed by hand
         if book["cls"] is MAN.ManualStrategy:
             res["params"] = {"orders": len(params.get("orders") or [])}
         if book["id"] != PILOT:
