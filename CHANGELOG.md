@@ -9,7 +9,7 @@ The owner asked for ideas unlike the earlier audits. Full table: [`research/new_
 - **Together with the best five:** 22.9% a year against 23.9%, worst drop 12% against 18% (August 2019 to December 2026).
 - **Failed:** more coins for the trend accounts, order flow, crash buying, spike fading, calendar and clock effects, new listings, 13 other coin rankings, and 20 rules on stocks, gold, bonds and oil.
 - Since November 9 both were behind on paper (about 0% and -8%).
-- Trade charts on the phone now work for any coin that Coinbase lists.
+- Trade charts on the phone now work for the extra coins too, from the same prices that account uses.
 
 ## 2026-12-30: Phone kit, so a friend can run his own paper desk on an iPhone
 

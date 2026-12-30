@@ -133,6 +133,21 @@ class NearHighTest(unittest.TestCase):
         self.assertFalse(any(map(NH.is_coin, ("USDC", "BTCUP", "ETHBULL", "FDUSD", "\u5e01"))))
         self.assertTrue(NH.is_stock("NVDAB") and not NH.is_stock("SHIB") and not NH.is_stock("BNB"))
 
+    def test_charts_use_binance_for_the_extra_coins_only(self):
+        from tradedesk import livechart as LC
+        got = []
+
+        def get(url, timeout=6):
+            got.append(url)
+            return [[1700000000000, "1", "2", "0.5", "1.5", "9"]] if "klines" in url else {"price": "0.25"}
+        with mock.patch.object(LC, "_get", side_effect=get), mock.patch.object(LC, "_PRICE", {}):
+            self.assertEqual(LC._fetch("TRX", 3600, 1700000000, 1700003600), [(1700000000, 1.0, 2.0, 0.5, 1.5, 9.0)])
+            self.assertEqual(LC.price("TRX"), 0.25)
+            LC.price("BTC")
+            self.assertRaises(ValueError, LC.price, "../x")
+        self.assertIn("coinbase", got[-1])
+        self.assertTrue(all("binance" in u for u in got[:-1]))
+
     def test_desk_runs_it_and_survives_when_binance_is_down(self):
         class J:
             rows = []

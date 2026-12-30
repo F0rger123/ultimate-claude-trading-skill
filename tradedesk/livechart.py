@@ -23,13 +23,21 @@ def _get(url, timeout=6):
         return json.loads(r.read().decode("utf-8"))
 
 
-def _spot(sym):
-    """Coinbase market of a coin. Accounts such as "coins near their high" also hold coins outside D.PERPS."""
-    if sym in D.PERPS:
-        return D.PERPS[sym]["spot"]
-    if not re.fullmatch(r"[A-Z0-9]{1,12}", sym or ""):
+BINANCE = "https://data-api.binance.vision/api/v3/"  # coins outside D.PERPS: the same prices their account uses
+_IV = {60: "1m", 300: "5m", 900: "15m", 3600: "1h", 21600: "6h", 86400: "1d"}
+
+
+def _known(sym):
+    if sym not in D.PERPS and not re.fullmatch(r"[A-Z0-9]{1,12}", sym or ""):
         raise ValueError("unknown coin")
-    return sym + "-USD"
+    return sym in D.PERPS
+
+
+def _fetch(sym, gran, start, end):
+    if _known(sym):
+        return D.fetch_spot(D.PERPS[sym]["spot"], gran, start, end, sleep=0.0)
+    rows = _get(BINANCE + "klines?symbol=%sUSDT&interval=%s&limit=1000&startTime=%d&endTime=%d" % (sym, _IV[gran], start * 1000, end * 1000 - 1))
+    return [(int(r[0]) // 1000,) + tuple(float(v) for v in r[1:6]) for r in rows]
 
 
 def _px(x):
@@ -44,7 +52,7 @@ def price(sym, max_age=2.0):
         hit = _PRICE.get(sym)
         if hit and now - hit[0] < max_age:
             return hit[1]
-    px = float(_get(TICKER % _spot(sym))["price"])
+    px = float(_get(TICKER % D.PERPS[sym]["spot"] if _known(sym) else BINANCE + "ticker/price?symbol=%sUSDT" % sym)["price"])
     with _LOCK:
         _PRICE[sym] = (now, px)
     return px
@@ -66,7 +74,7 @@ def candles(sym, gran, start, end, max_age=20.0):
         hit = _CANDLES.get(key)
         if hit and now - hit[0] < max_age and hit[1] and hit[1][-1][0] + gran >= end - gran:
             return hit[1]
-    bars = D.fetch_spot(_spot(sym), gran, start, end + gran, sleep=0.0)
+    bars = _fetch(sym, gran, start, end + gran)
     with _LOCK:
         if len(_CANDLES) > 64:
             _CANDLES.clear()
