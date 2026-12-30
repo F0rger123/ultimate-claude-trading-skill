@@ -18,6 +18,7 @@ import subprocess
 import sys
 import time
 
+from . import data as D
 from . import paper as PA
 from . import portfolio as P
 from . import rotation as ROT
@@ -241,6 +242,10 @@ def run_tests(state_dir, log=print, markets_for=None):
             now = int(time.time())
             c = rec["spec"]
             try:
+                if not markets_for and os.path.exists(os.path.join(state_dir, "kit.json")):  # a new kit has no 5-minute prices yet
+                    from . import kit as K
+                    D.ensure(K.DATA, K.SPOTS, 300 if c["cadence"] == "fast" else 3600, K.FAST_DAYS if c["cadence"] == "fast" else K.SLOW_DAYS,
+                             log=lambda share: os.utime(lock))
                 if c["cadence"] not in mk:
                     mk[c["cadence"]] = markets_for(c["cadence"]) if markets_for else (
                         PA._markets(300, now, False, now - (730 + PA.FAST_WARMUP_DAYS) * DAY)[0] if c["cadence"] == "fast"

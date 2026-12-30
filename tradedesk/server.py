@@ -21,8 +21,9 @@ LIVE_CONFIRM = "I understand real money is at risk"
 
 
 class Api:
-    def __init__(self, state_dir):
+    def __init__(self, state_dir, keeper=None):
         self.dir = state_dir
+        self.keeper = keeper  # the phone kit's update loop (tradedesk/kit.py), or None on a normal desk
         self.j = Journal(os.path.join(state_dir, "journal.sqlite"))
         self.rules_path = os.path.join(state_dir, "rules.json")
 
@@ -262,6 +263,35 @@ class Api:
         except ValueError as e:
             return 400, {"error": str(e)}
 
+    # ---- the phone kit (tradedesk/kit.py) and the fair test (tradedesk/fairtest.py)
+    def kit(self, q):
+        from . import kit as K
+        if not self.keeper:
+            return {"kit": False}
+        return dict(self.keeper.status(), kit=True, replay_from=K.info(self.dir).get("replay_from"), made=K.info(self.dir).get("made"),
+                    shelf=K.shelf(self.dir), have_phone=bool(K.info(self.dir).get("phone")))
+
+    def phone(self, q):
+        from . import kit as K
+        if not self.keeper:
+            raise ValueError("not found")
+        return K.phone_view(self.dir)
+
+    def fair(self, q):
+        from . import fairtest as FT
+        return FT.listing(self.dir)
+
+    def post_kit(self, body, action):
+        from . import fairtest as FT
+        from . import kit as K
+        if not self.keeper:
+            return 404, {"error": "not found"}
+        i = str(body.get("id", ""))
+        try:
+            return 200, {"add": lambda: K.add(self.dir, i), "stop": lambda: K.stop(self.dir, i), "fair": lambda: FT.ask(self.dir, i)}[action]()
+        except ValueError as e:
+            return 400, {"error": str(e)}
+
     # ---- the owner's own paper trades (never a real order: see tradedesk/manual.py)
     def post_trade_close(self, body):
         from . import livechart as LC
@@ -319,6 +349,8 @@ class Api:
         cur = R.load_rules(self.rules_path)
         new = dict(cur)
         new.update(body.get("rules", body))
+        if self.keeper and new.get("live_enabled"):
+            return 400, {"error": "this kit is paper only"}
         if new.get("live_enabled") and not cur["live_enabled"] and body.get("confirm") != LIVE_CONFIRM:
             return 400, {"error": "to unlock live, send confirm: '%s'" % LIVE_CONFIRM}
         R.save_rules(self.rules_path, new)
@@ -334,6 +366,11 @@ class Api:
 
 
 _SEEN = {}
+# The phone page. These files hold no data and no key, so they load without one; every /api call still needs it.
+WEB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "web")
+PAGES = {"/": ("index.html", "text/html; charset=utf-8"), "/app.js": ("app.js", "text/javascript; charset=utf-8"),
+         "/app.css": ("app.css", "text/css; charset=utf-8"), "/icon.png": ("icon.png", "image/png"),
+         "/apple-touch-icon.png": ("icon.png", "image/png"), "/favicon.ico": ("icon.png", "image/png")}
 
 
 def make_handler(api, token):
@@ -342,7 +379,8 @@ def make_handler(api, token):
               "/api/accounts": api.accounts, "/api/rotation": api.rotation,
               "/api/charts": api.charts, "/api/account": api.account, "/api/alerts": api.alerts,
               "/api/weekly": api.weekly, "/api/trade_chart": api.trade_chart, "/api/price": api.price, "/api/signals": api.signals,
-              "/api/imports": api.imports, "/api/catalog": api.catalog}
+              "/api/imports": api.imports, "/api/catalog": api.catalog, "/api/kit": api.kit, "/api/phone": api.phone,
+              "/api/fair": api.fair}
 
     class H(BaseHTTPRequestHandler):
         def _auth(self):
@@ -381,10 +419,24 @@ def make_handler(api, token):
             self.end_headers()
             self.wfile.write(b)
 
+        def _page(self, name, kind):
+            with open(os.path.join(WEB, name), "rb") as f:
+                b = f.read()
+            self.send_response(200)
+            for k, v in (("Content-Type", kind), ("Content-Length", str(len(b))), ("Cache-Control", "no-cache"),
+                         ("Referrer-Policy", "no-referrer"), ("X-Content-Type-Options", "nosniff"), ("X-Frame-Options", "DENY"),
+                         ("Content-Security-Policy", "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+                          "img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")):
+                self.send_header(k, v)
+            self.end_headers()
+            self.wfile.write(b)
+
         def do_GET(self):
             u = urlparse(self.path)
             if u.path == "/health":
                 return self._send(200, {"ok": True})
+            if u.path in PAGES:
+                return self._page(*PAGES[u.path])
             if not self._auth():
                 return self._send(401, {"error": "bad token"})
             self._seen()
@@ -440,6 +492,8 @@ def make_handler(api, token):
                 return self._send(*api.post_trade_close(body))
             if u.path == "/api/trade/open":
                 return self._send(*api.post_trade_open(body))
+            if u.path in ("/api/kit/add", "/api/kit/stop", "/api/kit/fair"):
+                return self._send(*api.post_kit(body, u.path.rsplit("/", 1)[1]))
             if u.path in ("/api/import/start", "/api/import/delete", "/api/import/retest"):
                 return self._send(*api.post_import_action(body, u.path.rsplit("/", 1)[1]))
             self._send(404, {"error": "not found"})

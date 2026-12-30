@@ -1,0 +1,163 @@
+[
+ {
+  "id": "pb_4h_volume_confirmed_donchian",
+  "name": "4-hour breakout with volume",
+  "cls": "lib_4h_volume_donchian",
+  "params": {},
+  "cadence": "slow",
+  "mode": "perp",
+  "equity": 10000.0,
+  "best": true,
+  "about": "Follows a break of the last 30 four-hour candles when volume is high.",
+  "tests": {
+   "main": 22.6,
+   "old": 33.4,
+   "other": 8.9
+  }
+ },
+ {
+  "id": "pb_quiet_break_v2_weekdays",
+  "name": "Quiet Break, weekdays",
+  "cls": "rules",
+  "params": {
+   "adx_min": 22,
+   "weekday_only": 1,
+   "rules": {
+    "tf": "1h",
+    "long": [
+     "close > highest(48)[1]",
+     "atr_pct(14) < 0.015",
+     "close > ema(200)@4h[1]"
+    ],
+    "short": [
+     "close < lowest(48)[1]",
+     "atr_pct(14) < 0.015",
+     "close < ema(200)@4h[1]"
+    ],
+    "exit_long": [
+     "close crosses_below ema(30)"
+    ],
+    "exit_short": [
+     "close crosses_above ema(30)"
+    ],
+    "stop_atr": 3.5,
+    "max_hold_bars": 240
+   }
+  },
+  "cadence": "slow",
+  "mode": "perp",
+  "equity": 10000.0,
+  "best": true,
+  "about": "Waits for a quiet market, then follows a break of the last 48 hours. Weekdays only.",
+  "tests": {
+   "main": 30.6,
+   "old": 23.1,
+   "other": 6.7
+  }
+ },
+ {
+  "id": "pb_4h_atr_trailing_trend",
+  "name": "4-hour trend",
+  "cls": "lib_4h_atr_trail",
+  "params": {},
+  "cadence": "slow",
+  "mode": "perp",
+  "equity": 10000.0,
+  "best": true,
+  "about": "Follows new 4-hour highs and lows in the direction of the trend.",
+  "tests": {
+   "main": 35.0,
+   "old": 29.1,
+   "other": 2.0
+  }
+ },
+ {
+  "id": "pb_4h_atr_trail_wkday",
+  "name": "4-hour trend, weekdays",
+  "cls": "lib_4h_atr_trail",
+  "params": {
+   "weekday_only": 1
+  },
+  "cadence": "slow",
+  "mode": "perp",
+  "equity": 10000.0,
+  "best": true,
+  "about": "The same trend rules, with new trades on weekdays only.",
+  "tests": {
+   "main": 33.2,
+   "old": 28.3,
+   "other": 3.7
+  }
+ },
+ {
+  "id": "pb_4h_atr_trail_slow",
+  "name": "4-hour trend, slower",
+  "cls": "lib_4h_atr_trail",
+  "params": {
+   "new_close_lookback": 16,
+   "stop_atr": 3.5
+  },
+  "cadence": "slow",
+  "mode": "perp",
+  "equity": 10000.0,
+  "best": true,
+  "about": "The same trend rules with a longer look back and a wider stop.",
+  "tests": {
+   "main": 29.9,
+   "old": 21.8,
+   "other": 3.3
+  }
+ },
+ {
+  "id": "pb_fast_mtf",
+  "name": "4 timeframes agree (original)",
+  "cls": "mtf_quick",
+  "params": {},
+  "cadence": "fast",
+  "mode": "perp",
+  "equity": 10000.0,
+  "best": false,
+  "about": "The 1-hour, 30, 15 and 5 minute signals must all agree, with volume.",
+  "honest": "Lost most of the account in every long test. Here to learn from, not to copy."
+ },
+ {
+  "id": "pb_mtf_st14",
+  "name": "4 timeframes agree, sturdy",
+  "cls": "mtf_quick",
+  "params": {
+   "chop_mode": 1,
+   "exit_tf": 3600,
+   "entry_confirm": 3,
+   "trend_gate_h": 4,
+   "vol_k": 1.8,
+   "stop_atr": 2.5,
+   "adx_min": 30,
+   "weekday_only": 1,
+   "st_n": 14
+  },
+  "cadence": "fast",
+  "mode": "perp",
+  "equity": 10000.0,
+  "best": false,
+  "about": "The same idea with stricter filters, the 4-hour trend and a wider stop.",
+  "honest": "Strong on Bitcoin, Ethereum and Solana since 2022 (about +52% a year), but it lost money on older years and on other coins."
+ },
+ {
+  "id": "pb_mtf_break_4h",
+  "name": "4 timeframes agree, breakouts",
+  "cls": "mtf_quick",
+  "params": {
+   "range_break_d": 10,
+   "exit_tf": 1800,
+   "weekday_only": 1,
+   "stop_atr": 2.0,
+   "trend_gate_h": 4
+  },
+  "cadence": "fast",
+  "mode": "perp",
+  "equity": 10000.0,
+  "best": false,
+  "about": "Only takes breaks of the 10-day range, in the direction of the 4-hour trend, on weekdays.",
+  "honest": "About +50% a year on the main coins since 2022 and 14 to 18% in older years, but it lost 12 to 15% a year on other coins."
+ }
+]

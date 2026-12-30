@@ -9,6 +9,8 @@
   status       ladder and journal summary
   study        why paper accounts win or lose, and improved versions to test (writes paper/study.json)
   import-test  test strategies imported from the phone over two years (paper only)
+  kit          one-command paper desk with a phone page for iPhone or any browser (docs/PHONE_KIT.md)
+  fairtest     is a strategy good or lucky? three price sets, random dates, moved settings (--file my_strategy.json)
   frozen       results since the owner froze their settings (state/paper/frozen.json)
   longterm     2-year results with fees for every running account (paper/longterm.json)
   rotate       weekly paper shake-up: retire the bottom 3 accounts, start 3 new ones (--dry-run, --force)
@@ -40,7 +42,16 @@ def main(argv=None):
     p.add_argument("--force", action="store_true", help="rotate: run even if this week already ran")
     p.add_argument("--dry-run", action="store_true", help="rotate: rank and test, change nothing")
     p.add_argument("--replace", default="", help="rotate: comma-separated account ids the owner wants replaced now")
+    p.add_argument("--file", default=None, help="fairtest: a strategy file (docs/IMPORT_FORMAT.md)")
+    p.add_argument("--no-phone", action="store_true", help="kit: this computer only, do not offer the phone link")
+    p.add_argument("--no-browser", action="store_true", help="kit: do not open the page")
     a = p.parse_args(argv)
+    if a.cmd == "kit":  # its own folder and port, so it never touches another desk on this computer
+        given = argv if argv is not None else sys.argv[1:]
+        from . import kit as K
+        return K.main(None if not any(x.startswith("--state") for x in given) else a.state,
+                      a.port if any(x.startswith("--port") for x in given) else None, phone=not a.no_phone,
+                      browser=not a.no_browser)
     syms = [s.strip().upper() for s in a.symbols.split(",") if s.strip()]
 
     if a.cmd == "data":
@@ -97,6 +108,9 @@ def main(argv=None):
     elif a.cmd == "import-test":
         from . import imports as IM
         IM.run_tests(a.state)
+    elif a.cmd == "fairtest":
+        from . import fairtest as FT
+        FT.main(a.state, a.file)
     elif a.cmd == "desk":
         from .desk import Desk
         Desk(a.state).run()

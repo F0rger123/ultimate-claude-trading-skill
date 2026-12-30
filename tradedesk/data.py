@@ -160,3 +160,52 @@ def gaps(bars, gran):
     if len(bars) < 2:
         return 0
     return sum(max(0, (b[0] - a[0]) // gran - 1) for a, b in zip(bars, bars[1:]))
+
+
+def ensure(root, products, gran, days, now=None, log=lambda *a: None):
+    """Make sure each product has at least `days` of candles on disk, downloading side by side when it does not.
+    A lock file keeps two programs from downloading the same thing; the second one waits for the first."""
+    from concurrent.futures import ThreadPoolExecutor
+    now = int(now or time.time())
+    lock = os.path.join(root, "download-%d.lock" % gran)
+    os.makedirs(root, exist_ok=True)
+
+    def short():
+        out = []
+        for p in products:
+            f = cache_path(root, p, gran)
+            if not os.path.exists(f):
+                out.append(p)
+                continue
+            b = load(f)
+            if not b or b[0][0] > now - (days - 2) * 86400:
+                out.append(p)
+        return out
+    while True:
+        need = short()
+        if not need:
+            return
+        try:
+            os.close(os.open(lock, os.O_CREAT | os.O_EXCL))
+            break
+        except FileExistsError:
+            try:
+                if time.time() - os.path.getmtime(lock) > 120:  # its owner was switched off
+                    os.remove(lock)
+                    continue
+            except OSError:
+                continue
+            time.sleep(3)
+    try:
+        end, done = now - now % gran, {}
+
+        def one(p):
+            def tick(t, z):
+                done[p] = 1 - (z - t) / (days * 86400.0)
+                os.utime(lock)
+                log(sum(done.values()) / len(need))
+            save(cache_path(root, p, gran), fetch_spot(p, gran, end - days * 86400, end, progress=tick))
+        with ThreadPoolExecutor(3) as ex:
+            list(ex.map(one, need))
+    finally:
+        os.remove(lock)
