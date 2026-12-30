@@ -1,0 +1,458 @@
+{
+ "pb_fast_mtf": {
+  "no pause": {
+   "dev": [
+    -83.1,
+    99.9
+   ],
+   "old": [
+    -84.6,
+    99.9
+   ],
+   "other": [
+    -94.9,
+    100.0
+   ]
+  },
+  "straight move, 14 days": {
+   "dev": [
+    -62.1,
+    98.7
+   ],
+   "old": [
+    -69.7,
+    99.2
+   ],
+   "other": [
+    -80.5,
+    99.9
+   ]
+  },
+  "volatility rising": {
+   "dev": [
+    -65.6,
+    99.0
+   ],
+   "old": [
+    -67.6,
+    99.0
+   ],
+   "other": [
+    -74.9,
+    99.7
+   ]
+  },
+  "volatility above its year's middle": {
+   "dev": [
+    -69.2,
+    99.4
+   ],
+   "old": [
+    -64.4,
+    98.4
+   ],
+   "other": [
+    -72.8,
+    99.6
+   ]
+  },
+  "moved 10% in 30 days": {
+   "dev": [
+    -66.8,
+    99.2
+   ],
+   "old": [
+    -82.2,
+    99.9
+   ],
+   "other": [
+    -79.9,
+    99.9
+   ]
+  },
+  "last 3 days busier than usual": {
+   "dev": [
+    -70.3,
+    99.5
+   ],
+   "old": [
+    -82.1,
+    99.9
+   ],
+   "other": [
+    -87.4,
+    100.0
+   ]
+  },
+  "3-day move bigger than usual": {
+   "dev": [
+    -64.2,
+    98.8
+   ],
+   "old": [
+    -80.8,
+    99.9
+   ],
+   "other": [
+    -87.7,
+    100.0
+   ]
+  },
+  "7-day move bigger than usual": {
+   "dev": [
+    -69.6,
+    99.4
+   ],
+   "old": [
+    -69.4,
+    99.2
+   ],
+   "other": [
+    -84.1,
+    100.0
+   ]
+  }
+ },
+ "pb_mtf_st14": {
+  "no pause": {
+   "dev": [
+    51.6,
+    22.2
+   ],
+   "old": [
+    -1.3,
+    50.4
+   ],
+   "other": [
+    -6.9,
+    50.3
+   ]
+  },
+  "straight move, 14 days": {
+   "dev": [
+    49.1,
+    21.9
+   ],
+   "old": [
+    1.7,
+    32.2
+   ],
+   "other": [
+    0.3,
+    41.7
+   ]
+  },
+  "volatility rising": {
+   "dev": [
+    14.0,
+    21.6
+   ],
+   "old": [
+    -5.4,
+    31.7
+   ],
+   "other": [
+    -5.8,
+    32.8
+   ]
+  },
+  "volatility above its year's middle": {
+   "dev": [
+    5.2,
+    20.4
+   ],
+   "old": [
+    -6.8,
+    37.7
+   ],
+   "other": [
+    -11.0,
+    38.0
+   ]
+  },
+  "moved 10% in 30 days": {
+   "dev": [
+    25.5,
+    19.7
+   ],
+   "old": [
+    -6.7,
+    50.3
+   ],
+   "other": [
+    2.1,
+    24.8
+   ]
+  },
+  "last 3 days busier than usual": {
+   "dev": [
+    11.8,
+    21.6
+   ],
+   "old": [
+    -0.1,
+    38.8
+   ],
+   "other": [
+    -7.4,
+    42.7
+   ]
+  },
+  "3-day move bigger than usual": {
+   "dev": [
+    35.4,
+    12.7
+   ],
+   "old": [
+    -0.2,
+    44.9
+   ],
+   "other": [
+    -8.2,
+    38.7
+   ]
+  },
+  "7-day move bigger than usual": {
+   "dev": [
+    24.5,
+    28.1
+   ],
+   "old": [
+    -6.5,
+    39.8
+   ],
+   "other": [
+    -2.7,
+    35.3
+   ]
+  }
+ },
+ "pb_mtf_quick_261123": {
+  "no pause": {
+   "dev": [
+    13.6,
+    29.3
+   ],
+   "old": [
+    -10.2,
+    42.7
+   ],
+   "other": [
+    -5.3,
+    40.5
+   ]
+  },
+  "straight move, 14 days": {
+   "dev": [
+    16.0,
+    18.5
+   ],
+   "old": [
+    -10.3,
+    40.0
+   ],
+   "other": [
+    -9.6,
+    49.4
+   ]
+  },
+  "volatility rising": {
+   "dev": [
+    5.5,
+    28.2
+   ],
+   "old": [
+    -12.6,
+    47.3
+   ],
+   "other": [
+    -5.0,
+    22.9
+   ]
+  },
+  "volatility above its year's middle": {
+   "dev": [
+    7.3,
+    26.3
+   ],
+   "old": [
+    -16.9,
+    52.5
+   ],
+   "other": [
+    -8.2,
+    38.6
+   ]
+  },
+  "moved 10% in 30 days": {
+   "dev": [
+    9.0,
+    29.9
+   ],
+   "old": [
+    -15.7,
+    55.7
+   ],
+   "other": [
+    -0.0,
+    33.8
+   ]
+  },
+  "last 3 days busier than usual": {
+   "dev": [
+    13.4,
+    24.5
+   ],
+   "old": [
+    -13.1,
+    48.2
+   ],
+   "other": [
+    0.1,
+    27.9
+   ]
+  },
+  "3-day move bigger than usual": {
+   "dev": [
+    18.3,
+    17.4
+   ],
+   "old": [
+    -13.0,
+    44.3
+   ],
+   "other": [
+    -6.6,
+    30.8
+   ]
+  },
+  "7-day move bigger than usual": {
+   "dev": [
+    12.4,
+    22.5
+   ],
+   "old": [
+    -11.2,
+    43.2
+   ],
+   "other": [
+    -6.8,
+    32.3
+   ]
+  }
+ },
+ "pb_mtf_break_4h": {
+  "no pause": {
+   "dev": [
+    49.2,
+    15.0
+   ],
+   "old": [
+    13.6,
+    30.4
+   ],
+   "other": [
+    -14.9,
+    56.3
+   ]
+  },
+  "straight move, 14 days": {
+   "dev": [
+    21.8,
+    15.2
+   ],
+   "old": [
+    7.8,
+    33.3
+   ],
+   "other": [
+    -8.6,
+    45.7
+   ]
+  },
+  "volatility rising": {
+   "dev": [
+    18.2,
+    14.3
+   ],
+   "old": [
+    -8.3,
+    29.8
+   ],
+   "other": [
+    -6.7,
+    29.4
+   ]
+  },
+  "volatility above its year's middle": {
+   "dev": [
+    16.9,
+    14.5
+   ],
+   "old": [
+    -2.7,
+    16.0
+   ],
+   "other": [
+    -7.5,
+    30.5
+   ]
+  },
+  "moved 10% in 30 days": {
+   "dev": [
+    31.7,
+    12.8
+   ],
+   "old": [
+    2.9,
+    27.9
+   ],
+   "other": [
+    -15.1,
+    50.0
+   ]
+  },
+  "last 3 days busier than usual": {
+   "dev": [
+    16.6,
+    16.7
+   ],
+   "old": [
+    -10.6,
+    36.7
+   ],
+   "other": [
+    -9.8,
+    41.9
+   ]
+  },
+  "3-day move bigger than usual": {
+   "dev": [
+    35.6,
+    15.1
+   ],
+   "old": [
+    -5.5,
+    25.9
+   ],
+   "other": [
+    -13.4,
+    47.6
+   ]
+  },
+  "7-day move bigger than usual": {
+   "dev": [
+    16.9,
+    23.1
+   ],
+   "old": [
+    6.0,
+    28.4
+   ],
+   "other": [
+    -15.9,
+    52.0
+   ]
+  }
+ }
+}

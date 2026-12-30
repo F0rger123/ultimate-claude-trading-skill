@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-30: The best five become the main number; pausing on 48 other signals tested
+
+- **Main number:** the owner made "Best five" the phone's main balance. The other accounts keep trading on paper as watch-only. Set with `"main": true` in `combos.json`; the weekly summary now leads with it too.
+- **Pause when the market is quiet** (`research/pause_test.py`): seven ways, on four fast accounts and the best five. None passed. The original 5-minute method still lost 62% to 87% a year with every pause. Closest: the sturdy version (Supertrend 14) trading only after a straight 14-day move, +49.1%, +1.7% and +0.3% a year against +51.6%, -1.3% and -6.9%.
+- **Other signals on the best five** (`research/signal_test.py`, data from `research/get_signals.py`): fear and greed, stock-market fear, Nasdaq, the dollar, stablecoin money, funding, price against average cost, active addresses, exchange flows, volume, coins agreeing, and short pauses after losses. 48 rules, none passed; 38 lowered the return on all three price sets. A likely reason: big moves often start from quiet or losing spells, so a pause misses some of them (not tested directly).
+- The 30-day market-direction rule (Dec 27) is still the only sit-out rule here that made the worst drop smaller on every set for almost no lost return. It already runs as "Best five + market direction".
+
 ## 2026-12-30: Why the desk keeps losing, and seven days with one winner
 
 - **Not a bug.** 82 trades closed in 7 days and 1 won. Every 5-minute candle and every fast trade matches the exchange. Only about 30 were separate bets; prices ended the week almost where they began.

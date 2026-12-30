@@ -57,6 +57,20 @@ class ComboTest(unittest.TestCase):
         only = PA.accounts(self.dir, PA.CB.specs(self.dir))
         self.assertEqual([a["id"] for a in only], ["pb_best"])
 
+    def test_main_number(self):
+        from tradedesk import alerts as AL
+        self.assertIsNone(PA.CB.main_id(self.dir))
+        self.assertNotIn("main", AL.week_report(self.dir, self.t - 86400, self.t + 86400, self.t + 86400))
+        self.write("combos.json", [{"id": "pb_x", "name": "X", "equity": 50000, "parts": ["pb_a"]},
+                                   {"id": "pb_best", "name": "Best", "equity": 50000, "parts": ["pb_a", "pb_b"], "main": True}])
+        self.assertEqual(PA.CB.main_id(self.dir), "pb_best")
+        self.assertEqual([a["main"] for a in PA.accounts(self.dir, PA.CB.specs(self.dir))], [False, True])
+        self.assertFalse(any(a["main"] for a in PA.accounts(self.dir)))
+        r = AL.week_report(self.dir, self.t - 86400, self.t + 86400, self.t + 86400)
+        self.assertAlmostEqual(r["main"]["change"], 6250.0)  # +15% and +10% of $25,000 each
+        self.assertEqual((r["main"]["trades"], r["accounts"]), (2, 2))  # watch-only totals stay as they were
+        self.assertEqual(PA.account_summary(PA.load_book(self.dir, "pb_best"), False)["strategies_running"], 2)
+
     def test_detail_page_and_retired_part(self):
         d = PA.account_detail(self.dir, "pb_best")
         self.assertEqual(d["stats"]["closed"], 2)

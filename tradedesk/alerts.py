@@ -192,6 +192,13 @@ def week_report(state_dir, start, end, now=None, books=None, run=None):
            "biggest_loss": t_row(min(trades, key=lambda x: x["pnl"])) if any(x["pnl"] <= 0 for x in trades) else None,
            "open_now": sum(len(bk["open"]) for bk in books),
            "since_start": round(sum(bk["equity"] - bk["start_equity"] for bk in books), 2)}
+    main = PA.CB.main_id(state_dir)
+    bk = PA.load_book(state_dir, main) if main else None
+    if bk:  # the owner's main number, apart from the watch-only totals above
+        a, b = _eq_at(bk, start), _eq_at(bk, end) if end < now else bk["equity"]
+        closed = [x for x in bk["trades"] if start <= int(x["t1"]) < end]
+        out["main"] = {"id": main, "name": bk["name"], "equity_start": round(a, 2), "equity_end": round(b, 2), "change": round(b - a, 2),
+                       "change_pct": round((b - a) / a, 5) if a else 0.0, "trades": len(closed), "wins": sum(1 for x in closed if x["pnl"] > 0)}
     if run:
         out["shakeup"] = {"cut": [{"name": r["name"], "pnl_pct": r["pnl_pct"], "days": r.get("days")} for r in run["cut"]],
                           "added": [{"name": s["name"], "note": s.get("note", "")} for s in run["added"]],
@@ -257,12 +264,14 @@ def maybe_weekly(state_dir, now=None, books=None):
     store = load(state_dir)
     sh = rep.get("shakeup") or {}
     cuts, adds = len(sh.get("cut", [])), len(sh.get("added", []))
-    title = "Weekly summary: %s (%+.1f%%)" % (_usd(rep["change"]), 100 * rep["change_pct"])
-    body = "%d accounts, %d trades (%d won). %s Tap for the full week." % (
+    top = rep.get("main") or rep
+    title = "Weekly summary: %s (%+.1f%%)" % (_usd(top["change"]), 100 * top["change_pct"])
+    body = "%s%d accounts, %d trades (%d won). %s Tap for the full week." % (
+        "%s: %d trades (%d won). Watch-only: %s, " % (top["name"], top["trades"], top["wins"], _usd(rep["change"])) if rep.get("main") else "",
         rep["accounts"], rep["trades"], rep["wins"],
         ("Shake-up: cut %d, added %d." % (cuts, adds)) if rep.get("shakeup") is not None else "No shake-up ran.")
-    _add(store, {"kind": "weekly", "title": title, "body": body, "week": wk, "pnl": rep["change"],
-                 "pct": rep["change_pct"]}, now)
+    _add(store, {"kind": "weekly", "title": title, "body": body, "week": wk, "pnl": top["change"],
+                 "pct": top["change_pct"]}, now)
     _save(_path(state_dir, "alerts.json"), store)
     return rep
 

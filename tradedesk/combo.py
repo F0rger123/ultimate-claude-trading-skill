@@ -6,6 +6,7 @@ same trades are already counted there. Setup: state/paper/combos.json, a list of
 {"id": "pb_...", "name": ..., "equity": 50000, "parts": [account ids], "note": ..., "added": time}.
 With "market_days": N the parts are private copies of those accounts that skip trades against the market's direction
 over the last N days (gauge.py). The copies are replayed from the same first day and appear only inside this account.
+"main": true marks the one account whose balance is the phone's main number; the desk's other accounts are watch-only.
 """
 import json
 import os
@@ -28,6 +29,11 @@ def specs(state_dir):
     except (OSError, ValueError):
         return []
     return [dict(c, cls=Combo, mode="perp", cadence=c.get("cadence", "slow"), category=CATEGORY, protected=True) for c in raw]
+
+
+def main_id(state_dir):
+    """The combined account that is the owner's main number, or None (then the desk total is)."""
+    return next((c["id"] for c in specs(state_dir) if c.get("main")), None)
 
 
 def _copy_id(book_id, days):

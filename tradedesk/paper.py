@@ -528,7 +528,7 @@ def account_summary(bk, kill_switch):
             "pnl_today": eq - (prior[-1] if prior else bk["start_equity"]),
             "win_rate": len(wins) / len(closed) if closed else None,
             "profit_factor": (sum(x["pnl"] for x in wins) / gl) if gl > 0 else None, "max_drawdown": mdd,
-            "open_trades": account_trades(bk, "open"), "strategies_running": 1, "kill_switch": kill_switch,
+            "open_trades": account_trades(bk, "open"), "strategies_running": len(bk.get("parts") or [1]), "kill_switch": kill_switch,
             "updated": bk.get("updated"), "events": []}
 
 
@@ -624,7 +624,7 @@ def accounts(state_dir, specs=None):
                     "win_rate": len(wins) / len(bk["trades"]) if bk["trades"] else None,
                     "spark": spark, "backtest": bk.get("backtest"), "protected": bool(b.get("protected")),
                     "added": b.get("added"), "start": bk.get("start"), "projection": projection(bk),
-                    "category": category(b), "family": b.get("family")})
+                    "category": category(b), "family": b.get("family"), "main": bool(b.get("main"))})
     return out
 
 
