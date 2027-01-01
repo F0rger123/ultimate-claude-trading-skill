@@ -1,5 +1,16 @@
 # Changelog
 
+## 2027-01-01 (later): seven agents with no memory of earlier audits
+
+Five invented rules on prices up to 2024 and two audited the desk. Every rule was then run on 2025 and 2026, which it had not seen. Full table: [`research/fresh_eyes/README.md`](research/fresh_eyes/README.md). No account changed.
+
+- **Two of seven rules survived:** shorting coins with the biggest one-day jumps while most coins fall (+50.4% a year in 2025-26, after stock tokens were removed from the data), and a chess-style coin league (+36.4%). Both lost money since November 9, and on large coins alone they made +12.5% and -3.7% a year.
+- **US closed-end funds** away from their published value made +11.6% a year, under the 15% bar.
+- **Rebuilding the best five did not help:** +9.4% a year against +21.8%.
+- **Most of the desk's profit is replay** from before each account joined. Since joining, the accounts together lost about $2,000.
+- **Account size:** the main account needs about $15,000 to behave like the paper record. At $10,000 it made +0.8% since November 9, and at $2,000 it could not trade.
+- **Known, not fixed yet:** fast accounts load 30 days of history where the 4-hour filter needs 33.
+
 ## 2027-01-01: about 40 more small changes, and an exam on coins never used before
 
 `research/small_changes_test.py` tries changes no earlier test covered on two versions of the owner's method: breakouts with weekdays, stop 2.0 and the 4-hour trend, and Supertrend 14. Four sets of four separate years; the new one is XRP, DOGE and ADA. Rule written first. Results in `reports/luck/small_changes.json`. No account changed.
