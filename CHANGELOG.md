@@ -1,5 +1,15 @@
 # Changelog
 
+## 2027-01-01: about 40 more small changes, and an exam on coins never used before
+
+`research/small_changes_test.py` tries changes no earlier test covered on two versions of the owner's method: breakouts with weekdays, stop 2.0 and the 4-hour trend, and Supertrend 14. Four sets of four separate years; the new one is XRP, DOGE and ADA. Rule written first. Results in `reports/luck/small_changes.json`. No account changed.
+
+- **Nothing passed the full rule. One came close: skip a trade when the coin's last 24 hours had more volume on candles against it.** On the breakout version it beat its starting point on all four sets: +52.0 against +49.2, +15.2 against +13.6, -10.6 against -14.9 and +13.1 against +11.9% a year. Averaged over the sets it beat all 24 coin flips that skip as few trades, but on the usual coins one flip did better, and the rule asked for none. It skips about 1 trade in 20. 20 and 30 hours look similar; 6, 12, 16, 36 and 48 each fail on at least one set.
+- **Adding to winners is only a bigger bet.** It raised the return on the usual coins (up to +59.3%), but making every trade 1.25 or 1.5 times as big did as well, and on the older years and other coins it mostly lost more.
+- **Selling half early costs a lot:** at twice the starting risk +49.2% becomes +31.3% a year, at four times +39.4%. Break-even at 1R: +21.5%.
+- Failed on the usual coins: stops at the Supertrend line, behind the last 12 hours or from the 1-hour range, high volume over the last hour or 4 hours, only fresh signals, waiting for Bitcoin, one trade per direction, sizing by trend strength.
+- **The new coins lowered the grade of Supertrend 14:** -9.3% a year there, after -1.3% and -6.9% on the other two exams. The breakout version made +11.9% there and +13.6% in the older years, and lost 14.9% on LTC, LINK and AVAX.
+
 ## 2026-12-30 (later): About 90 new ideas, two of them work
 
 The owner asked for ideas unlike the earlier audits. Full table: [`research/new_ideas/README.md`](research/new_ideas/README.md).
